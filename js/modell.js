@@ -107,8 +107,71 @@ export function simuliere(eingabe) {
   let zulageSumme = 0, zulageReal = 0, eingezahltReal = 0;
   for (let t = 1; t <= T; t++) {
     const z = zulageImJahr(e, t);
-    zulageSumme += z; zulageReal += z / deflator(t); eingezahltReal += beitrag / deflator(t);
+    zulageSumme += z; zulageReal += z / deflator(t); eingezahltReal += beitrag / deflator(t - 1);
   }
   return { band, ende: { mit: quantile(endeMit), ohne: quantile(endeOhne) },
     eingezahltReal, zulageSumme, zulageReal };
+}
+
+// Sparplan mit fester Rendite, nominal
+function sparplan(e, r, { zulagen, kostenSatz }) {
+  const { gefoerdert: bg, frei: bf } = jahresBeitraege(e);
+  let g = 0, f = 0;
+  for (let t = 1; t <= e.jahre; t++) {
+    const k = kostenSatz(t, g + f + bg + bf);
+    const faktor = (1 + r) * (1 - k);
+    g = (g + bg) * faktor + (zulagen ? zulageImJahr(e, t) : 0);
+    f = (f + bf) * faktor;
+  }
+  return { g, f, freiEingezahlt: bf * e.jahre };
+}
+
+// Endwert nach Kosten und Steuer, nominal
+export function deterministisch(eingabe, r, mitZulage) {
+  const e = { ...VORGABEN, ...eingabe };
+  if (mitZulage) {
+    const kostenSatz = e.kostenJahr ?? (() => e.kosten);
+    const { g, f, freiEingezahlt } = sparplan(e, r, { zulagen: true, kostenSatz });
+    return g + f - steuerMit({ gefoerdert: g, frei: f, freiEingezahlt }, e.steuerAlter, e.jahre);
+  }
+  const { g, f } = sparplan(e, r, { zulagen: false, kostenSatz: () => KOSTEN_FREI });
+  const beitrag = jahresBeitraege(e).beitrag;
+  return g + f - steuerOhne(g + f, beitrag * e.jahre, e.aktienquote);
+}
+
+function bisektion(f, lo = -0.2, hi = 0.5) {
+  for (let i = 0; i < 80; i++) {
+    const mitte = (lo + hi) / 2;
+    if (f(mitte) < 0) lo = mitte; else hi = mitte;
+  }
+  return (lo + hi) / 2;
+}
+
+// Rendite, die die Kaufkraft hält
+export function noetigeRendite(eingabe) {
+  const e = { ...VORGABEN, ...eingabe };
+  const { beitrag } = jahresBeitraege(e);
+  let ziel = 0;
+  for (let t = 1; t <= e.jahre; t++) ziel += beitrag / (1 + e.inflation) ** (t - 1);
+  const real = (r, mit) => deterministisch(e, r, mit) / (1 + e.inflation) ** e.jahre - ziel;
+  return { ohne: bisektion((r) => real(r, false)), mit: bisektion((r) => real(r, true)) };
+}
+
+// Zulage als Renditeaufschlag p. a.
+export function zulageAlsRendite(eingabe, r = 0.05) {
+  const e = { ...VORGABEN, ...eingabe };
+  const ohneKosten = () => 0;
+  const summe = ({ g, f }) => g + f;
+  const ziel = summe(sparplan(e, r, { zulagen: true, kostenSatz: ohneKosten }));
+  const rStrich = bisektion((x) => summe(sparplan(e, x, { zulagen: false, kostenSatz: ohneKosten })) - ziel);
+  return rStrich - r;
+}
+
+// Monatliche Auszahlung in Pizzen
+export function rentePizzenProMonat(endwertReal, bisAlter = 85, abAlter = 67, realzins = 0.01) {
+  const n = (bisAlter - abAlter) * 12;
+  if (endwertReal <= 0 || n <= 0) return 0;
+  if (realzins === 0) return endwertReal / n / PIZZA;
+  const i = (1 + realzins) ** (1 / 12) - 1;
+  return (endwertReal * i) / (1 - (1 + i) ** -n) / PIZZA;
 }
