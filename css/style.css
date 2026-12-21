@@ -195,7 +195,12 @@ b { font-weight: 600; }
   .bon { padding: 1.2rem .8rem 1rem; }
   .eingaben { padding: 1.1rem; }
   .ausgabe span + span::before { content: none; }
-  .ausgabe { flex-direction: column; }
+  .ausgabe { flex-direction: column; font-size: .75rem; margin-top: .8rem; }
+  .herausgeber { margin-bottom: .5rem; font-size: .7rem; }
+  .titel { font-size: 2.15rem; }
+  .register a { padding: .55rem .8rem .5rem; }
+  .auftakt { padding-top: 2rem; }
+  .aktionen { margin: 1.2rem 0 1.6rem; }
 }
 .buchung .summe td { font-weight: 700; border-top: 3px double var(--einband); font-size: 1.05rem; }
 
