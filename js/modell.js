@@ -140,8 +140,10 @@ export function deterministisch(eingabe, r, mitZulage) {
   return g + f - steuerOhne(g + f, beitrag * e.jahre, e.aktienquote);
 }
 
-function bisektion(f, lo = -0.2, hi = 0.5) {
-  for (let i = 0; i < 80; i++) {
+// Nullstelle oder null ohne Vorzeichenwechsel
+function bisektion(f, lo = -0.95, hi = 3) {
+  if (f(lo) >= 0 || f(hi) <= 0) return null;
+  for (let i = 0; i < 100; i++) {
     const mitte = (lo + hi) / 2;
     if (f(mitte) < 0) lo = mitte; else hi = mitte;
   }
@@ -166,6 +168,15 @@ export function zulageAlsRendite(eingabe, r = 0.05) {
   const ziel = summe(sparplan(e, r, { zulagen: true, kostenSatz: ohneKosten }));
   const rStrich = bisektion((x) => summe(sparplan(e, x, { zulagen: false, kostenSatz: ohneKosten })) - ziel);
   return rStrich - r;
+}
+
+// Wert aller Zulagen bei Rentenbeginn, real
+export function zulageWertReal(eingabe) {
+  const e = { ...VORGABEN, ...eingabe };
+  const r = portfolio(e.aktienquote).mu, ohneKosten = () => 0;
+  const mit = sparplan(e, r, { zulagen: true, kostenSatz: ohneKosten });
+  const ohne = sparplan(e, r, { zulagen: false, kostenSatz: ohneKosten });
+  return (mit.g + mit.f - ohne.g - ohne.f) / (1 + e.inflation) ** e.jahre;
 }
 
 // Monatliche Auszahlung in Pizzen

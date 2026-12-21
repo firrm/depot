@@ -47,3 +47,35 @@ test('eingezahltReal bewertet Beiträge zum Jahresanfang', async () => {
   const r = simuliere({ ...VORGABEN, jahre: 2, pfade: 10 });
   nah(r.eingezahltReal, 1800 + 1800 / 1.025, 1e-9);
 });
+
+test('Zulagenwert bei Rentenbeginn enthält Zinseszins', async () => {
+  const { zulageWertReal, portfolio } = await import('../js/modell.js');
+  const e = { ...VORGABEN };
+  const mu = portfolio(e.aktienquote).mu;
+  let erwartet = 0;
+  for (let t = 1; t <= e.jahre; t++) erwartet += 540 * (1 + mu) ** (e.jahre - t);
+  nah(zulageWertReal(e), erwartet / (1 + e.inflation) ** e.jahre, 1e-6);
+});
+
+test('ein Prozent Kosten frisst weniger als die ganze Zulage', async () => {
+  const { zulageWertReal } = await import('../js/modell.js');
+  const { kostenUeberLaufzeit } = await import('../js/anbieter.js');
+  const teuer = { kosten_dauerhaft: 0.01, aktion: null };
+  assert.ok(kostenUeberLaufzeit(teuer, VORGABEN).euroReal / zulageWertReal(VORGABEN) < 1);
+});
+
+test('Hürde wird bei großer Kinderzulage nicht abgeschnitten', () => {
+  const e = { ...VORGABEN, kinder: 2, sparrateMonat: 25, jahre: 10 };
+  const r = noetigeRendite(e);
+  assert.ok(r.mit === null || r.mit < -0.2, `mit=${r.mit}`);
+  if (r.mit !== null) {
+    const realEnde = deterministisch(e, r.mit, true) / (1 + e.inflation) ** e.jahre;
+    let ziel = 0;
+    for (let t = 1; t <= e.jahre; t++) ziel += 300 / (1 + e.inflation) ** (t - 1);
+    nah(realEnde, ziel, 1e-3);
+  }
+});
+
+test('Zulage-Rendite wird nicht bei 50 Prozent abgeschnitten', () => {
+  assert.ok(zulageAlsRendite({ ...VORGABEN, kinder: 3, sparrateMonat: 10, jahre: 5 }) > 0.5);
+});

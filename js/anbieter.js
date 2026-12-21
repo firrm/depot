@@ -6,6 +6,20 @@ const PFLICHT = ['name', 'typ', 'status', 'kosten_dauerhaft', 'anlage', 'quelle'
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 const MONATE_GUELTIG = 7;
 
+// Nur https mit sauberer Schreibweise
+function sichereQuelle(text) {
+  try {
+    const url = new URL(text);
+    return url.protocol === 'https:' && url.href === text;
+  } catch { return false; }
+}
+
+// Zeichen für HTML entschärfen
+export function maskiere(text) {
+  return String(text).replace(/[&<>"']/g, (z) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[z]);
+}
+
 // Fehlerliste, leer heißt gültig
 export function pruefe(daten) {
   const fehler = [];
@@ -18,7 +32,7 @@ export function pruefe(daten) {
     if (typeof a.kosten_dauerhaft !== 'number' || a.kosten_dauerhaft < 0 || a.kosten_dauerhaft > 0.02)
       fehler.push(`${wo}: Kosten unplausibel`);
     if (!DATUM.test(a.geprueft_am ?? '')) fehler.push(`${wo}: Prüfdatum ungültig`);
-    if (a.quelle && !/^https:\/\//.test(a.quelle)) fehler.push(`${wo}: Quelle ohne https`);
+    if (a.quelle && !sichereQuelle(a.quelle)) fehler.push(`${wo}: Quelle ungültig`);
     if (a.aktion) {
       if (typeof a.aktion.kosten !== 'number') fehler.push(`${wo}: Aktionskosten fehlen`);
       if (a.aktion.bis !== null && !DATUM.test(a.aktion.bis)) fehler.push(`${wo}: Aktionsende ungültig`);
@@ -31,7 +45,7 @@ export function pruefe(daten) {
 export function kostenplan(anbieter, start = new Date('2027-01-01')) {
   const { aktion, kosten_dauerhaft: dauer } = anbieter;
   return (t, wert) => {
-    if (!aktion) return dauer;
+    if (!aktion || aktion.freiwillig) return dauer;
     const jahresBeginn = new Date(Date.UTC(start.getUTCFullYear() + t - 1, 0, 1));
     if (aktion.bis && jahresBeginn > new Date(aktion.bis)) return dauer;
     if (!aktion.bis_betrag || wert <= aktion.bis_betrag) return aktion.kosten;

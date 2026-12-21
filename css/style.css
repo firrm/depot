@@ -78,19 +78,14 @@ b { font-weight: 600; }
 .einband :focus-visible { outline-color: var(--gelb); }
 
 .einband-innen { padding: clamp(1.25rem, 3vw, 2.25rem) var(--rand) clamp(1rem, 2.5vw, 1.75rem); }
-.herausgeber {
-  font-family: var(--display); font-stretch: 125%; font-weight: 500; font-size: .8rem;
-  letter-spacing: .2em; text-transform: uppercase; color: var(--einband-hell); margin-bottom: .9rem;
-}
 .titel {
   font-stretch: 125%; font-weight: 800; text-transform: uppercase;
   font-size: clamp(2.4rem, 8vw, 5.4rem); line-height: .9; letter-spacing: -.02em;
   color: var(--papier);
-  text-shadow: 0 1px 0 var(--einband-tief), 0 -1px 0 rgb(255 255 255 / .12);
 }
 .ausgabe {
   display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; margin: 1.2rem 0 0;
-  font-family: var(--zahl); font-size: .85rem; color: var(--einband-hell);
+  font-family: var(--display); font-weight: 500; font-size: .88rem; color: var(--einband-hell);
 }
 .ausgabe span + span::before { content: "·"; margin-right: 1.4rem; color: var(--gelb); }
 .ausgabe span:first-child::before { content: none; }
@@ -108,7 +103,7 @@ b { font-weight: 600; }
   background: rgb(255 255 255 / .06);
   transition: background .25s var(--ease), color .25s var(--ease);
 }
-.register a b { font-family: var(--zahl); font-weight: 700; color: var(--gelb); }
+.register a b { font-family: var(--zahl); font-weight: 700; color: var(--gelb-hell); }
 .register a:hover, .register a[aria-current="true"] { background: var(--seite); color: var(--einband); }
 .register a:hover b, .register a[aria-current="true"] b { color: var(--stempel); }
 
@@ -140,6 +135,17 @@ b { font-weight: 600; }
   .seite { grid-template-columns: 5rem minmax(0, 1fr); }
   .seite > :not(.posten) { grid-column: 2; }
   .posten { grid-column: 1; grid-row: 1 / span 2; width: 3.6rem; height: 3.6rem; font-size: 1.3rem; justify-self: start; }
+}
+
+/* Abbildung auf der rechten Seite */
+@media (min-width: 68.75rem) {
+  .seite:has(> .rechts) { grid-template-columns: 5rem minmax(0, 1fr) minmax(0, .85fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 3rem; }
+  .seite:has(> .rechts) > :not(.posten, .rechts) { grid-column: 2; }
+  .seite > .rechts { grid-column: 3; grid-row: 1 / 6; align-self: start; margin-top: 4.2rem; max-width: none; }
+  .seite > .konditionen > div { grid-template-columns: 1fr; gap: .15rem; }
+  .seite > .konditionen dt::after { content: none; }
+  .tausch { justify-content: center; }
+  .schwund ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Auftakt */
@@ -181,7 +187,7 @@ b { font-weight: 600; }
 .buchung tbody th { text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 500; font-stretch: 100%; color: var(--tinte); text-align: left; border-bottom: 1px solid var(--linie); }
 .buchung th:first-child, .buchung td:first-child { text-align: left; }
 .buchung td { text-align: right; padding: .55rem .8rem; border-bottom: 1px solid var(--linie); }
-.buchung tr:nth-child(even) td { background: rgb(31 92 63 / .035); }
+.buchung tbody tr:nth-child(even) > * { background: rgb(31 92 63 / .035); }
 .buchung .gelb { background: linear-gradient(transparent 18%, var(--gelb-hell) 18%, var(--gelb-hell) 82%, transparent 82%) !important; }
 .buchung .luecke td { text-align: center; color: var(--tinte-weich); padding: .2rem; }
 @media (max-width: 30rem) {
@@ -190,18 +196,24 @@ b { font-weight: 600; }
   .buchung td { padding: .5rem .35rem; }
   .buchung tbody th { font-size: .8rem; padding: .5rem .35rem; }
   .ergebnistabelle { table-layout: fixed; }
-  .ergebnistabelle th:first-child { width: 31%; }
+  .ergebnistabelle th:first-child { width: 34%; }
+  .ergebnistabelle tbody th { hyphens: manual; overflow-wrap: normal; }
+  .ergebnistabelle thead th { font-size: .58rem; letter-spacing: .02em; padding-inline: .2rem; }
   .ergebnistabelle td { font-size: .84rem; padding-inline: .2rem; }
   .bon { padding: 1.2rem .8rem 1rem; }
   .eingaben { padding: 1.1rem; }
   .ausgabe span + span::before { content: none; }
   .ausgabe { flex-direction: column; font-size: .75rem; margin-top: .8rem; }
-  .herausgeber { margin-bottom: .5rem; font-size: .7rem; }
   .titel { font-size: 2.15rem; }
   .register a { padding: .55rem .8rem .5rem; }
   .auftakt { padding-top: 2rem; }
   .aktionen { margin: 1.2rem 0 1.6rem; }
 }
+/* Buchungszeilen laufen nach */
+.buchung tr.nachlauf > * { animation: nachlauf .32s var(--ease) both; animation-delay: calc(var(--zeile, 0) * 45ms); }
+@keyframes nachlauf { from { opacity: 0; transform: translateX(-.6rem); } }
+@media (prefers-reduced-motion: reduce) { .buchung tr.nachlauf > * { animation: none; } }
+.kennzahlen dd .wort { font-family: var(--display); font-weight: 700; font-stretch: 100%; }
 .buchung .summe td { font-weight: 700; border-top: 3px double var(--einband); font-size: 1.05rem; }
 
 /* Stempel */
@@ -266,7 +278,7 @@ b { font-weight: 600; }
 .huerde { margin: 1.5rem 0 2rem; padding: 0; display: grid; gap: .8rem; max-width: 46rem; }
 .huerde > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .9rem 1.2rem; background: var(--papier); border: 2px solid var(--tinte); border-radius: 4px; }
 .huerde dt { font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 1rem; }
-.huerde dd { margin: 0; font-family: var(--zahl); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1; }
+.huerde dd { white-space: nowrap; margin: 0; font-family: var(--zahl); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1; }
 .huerde .mit { background: var(--einband); color: var(--papier); border-color: var(--einband); }
 .huerde .teuer dd { color: var(--rot); }
 
@@ -332,7 +344,7 @@ select { font: 700 .95rem var(--zahl); color: var(--tinte); background: var(--se
 .ergebnistabelle td { font-size: clamp(1rem, 2.4vw, 1.35rem); font-weight: 700; }
 .ergebnistabelle .mitzeile td { color: var(--einband); }
 .ergebnistabelle .mitzeile th { font-weight: 800; }
-.ergebnistabelle tr:nth-child(even) td { background: transparent; }
+.ergebnistabelle tbody tr:nth-child(even) > * { background: transparent; }
 .einheit { font-family: var(--display); font-size: .82rem; color: var(--tinte-weich); margin: .7rem 0 0; }
 .bon .stempel.klein { position: absolute; right: 1rem; top: -1.1rem; margin: 0; background: var(--papier); }
 
@@ -346,15 +358,16 @@ select { font: 700 .95rem var(--zahl); color: var(--tinte); background: var(--se
 
 .grafik { margin: 0; }
 .grafik svg { width: 100%; height: auto; display: block; background: var(--papier); border: 2px solid var(--einband); border-radius: 6px; }
-.grafik .achse text { font-family: var(--zahl); font-size: 11px; fill: var(--tinte-weich); }
+.grafik .achse text { font-family: var(--zahl); font-size: 12px; fill: var(--tinte-weich); }
 .grafik .achse line { stroke: var(--linie); }
 .grafik .band-mit { fill: var(--einband); fill-opacity: .18; }
 .grafik .linie-mit { stroke: var(--einband); stroke-width: 3; fill: none; }
 .grafik .band-ohne { fill: var(--tinte); fill-opacity: .07; }
 .grafik .linie-ohne { stroke: var(--tinte-weich); stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
 .grafik .eingezahlt { stroke: var(--rot); stroke-width: 1.5; stroke-dasharray: 2 4; fill: none; }
-.grafik .eingezahlt-text { font-family: var(--display); font-size: 11px; fill: var(--rot); }
+.grafik .eingezahlt-text { font-family: var(--display); font-size: 12px; fill: var(--rot); }
 .legende { display: flex; flex-wrap: wrap; gap: 1.25rem; font-family: var(--display); font-size: .85rem; margin: .6rem 0 0; }
+.legende span { white-space: nowrap; }
 .legende span::before { content: ""; display: inline-block; width: 1.6rem; height: 0; vertical-align: middle; margin-right: .45rem; }
 .l-mit::before { border-top: 3px solid var(--einband); }
 .l-ohne::before { border-top: 2px dashed var(--tinte-weich); }
@@ -363,31 +376,55 @@ select { font: 700 .95rem var(--zahl); color: var(--tinte); background: var(--se
 .stand { font-family: var(--display); font-weight: 500; font-size: .9rem; color: var(--tinte-weich); }
 .stand.veraltet { color: var(--rot); font-weight: 800; }
 .vergleich { margin-top: 1rem; max-width: 60rem; }
-.anbieterliste { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
-.anbieter {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; align-items: center;
-  padding: .8rem 1rem; background: var(--papier); border: 2px solid var(--einband); border-radius: 6px;
-  cursor: pointer; text-align: left; width: 100%; font: inherit; color: inherit;
-  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+.kontobuch { font-size: .95rem; }
+.kontobuch thead th:first-child { text-align: left; }
+.kontobuch tbody th { padding: .75rem .8rem; vertical-align: top; }
+.kontobuch td { vertical-align: top; padding-top: .85rem; }
+.anbieter-wahl {
+  font: 800 1.02rem/1.2 var(--display); font-stretch: 112%; color: var(--einband); text-align: left;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--linie); text-underline-offset: .2em;
 }
-.anbieter:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgb(21 63 43 / .5); }
-.anbieter[aria-pressed="true"] { background: var(--einband); color: var(--papier); }
-.anbieter[aria-pressed="true"] .a-meta { color: var(--einband-hell); }
-.anbieter[aria-pressed="true"] .a-balken { background: var(--gelb); }
-.a-name { font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 1.05rem; }
-.a-wert { font-family: var(--zahl); font-weight: 700; font-size: 1.05rem; text-align: right; white-space: nowrap; }
-.a-meta { grid-column: 1 / -1; font-size: .88rem; color: var(--tinte-weich); line-height: 1.4; }
-.a-skala { grid-column: 1 / -1; position: relative; height: .7rem; background: var(--seite-tief); border-radius: 2px; }
+.anbieter-wahl:hover { color: var(--stempel); text-decoration-color: currentColor; }
+.anbieter-wahl[aria-pressed="true"]::after { content: " ✓"; color: var(--stempel); }
+.kontobuch tr.gewaehlt > * { background: var(--einband-hell) !important; }
+.a-name { font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 1rem; }
+.a-typ { display: block; font-family: var(--display); font-size: .78rem; color: var(--tinte-weich); margin-top: .15rem; }
+.a-hinweis { display: block; font-family: var(--text); font-size: .9rem; line-height: 1.4; color: var(--tinte-weich); margin-top: .3rem; max-width: 46ch; }
+.kontobuch td small { display: block; font-family: var(--display); font-size: .76rem; color: var(--tinte-weich); white-space: normal; }
+.a-kosten { white-space: nowrap; }
+.a-wert { font-weight: 700; white-space: nowrap; min-width: 9rem; }
+.a-anteil { font-weight: 700; }
+.a-skala { display: block; position: relative; height: .55rem; margin-top: .45rem; background: var(--seite-tief); border-radius: 2px; }
 .a-balken { position: absolute; left: 0; top: 0; bottom: 0; background: var(--rot); border-radius: 2px; max-width: 100%; }
 .a-zulage { position: absolute; top: -.3rem; bottom: -.3rem; width: 3px; background: var(--gelb); box-shadow: 0 0 0 1px var(--tinte); }
-.zulage-legende { font-family: var(--display); font-size: .88rem; margin: 0 0 1rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-.zulage-legende i { display: inline-block; width: 3px; height: 1.1rem; background: var(--gelb); box-shadow: 0 0 0 1px var(--tinte); }
-
-.angekuendigt-titel { font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 1.05rem; margin: 2.2rem 0 .3rem; }
-.angekuendigt { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .45rem; }
-.angekuendigt li { padding: .65rem 1rem; border: 2px dashed var(--linie); border-radius: 6px; color: var(--tinte-weich); font-size: .92rem; }
-.angekuendigt b { font-family: var(--display); font-weight: 800; color: var(--tinte); }
-.angekuendigt a { font-size: .85rem; }
+.zulage-legende { font-family: var(--display); font-size: .88rem; margin: 0 0 1rem; display: flex; align-items: flex-start; gap: .6rem; }
+.zulage-legende i { flex: none; display: inline-block; width: 3px; height: 1.1rem; background: var(--gelb); box-shadow: 0 0 0 1px var(--tinte); }
+.kontobuch .angekuendigt > * > * { background: transparent !important; color: var(--tinte-weich); }
+.kontobuch .zwischenkopf th {
+  text-align: left; padding: 1.4rem .8rem .5rem; border-top: 3px double var(--einband); border-bottom: 1px dashed var(--linie);
+  font: 800 .95rem var(--display); font-stretch: 112%; letter-spacing: 0; text-transform: none; color: var(--tinte);
+}
+.kontobuch .zwischenkopf small { display: block; font-weight: 500; font-size: .82rem; color: var(--tinte-weich); margin-top: .2rem; }
+.kontobuch .angekuendigt td { text-align: left; border-bottom-style: dashed; }
+.kontobuch .angekuendigt th { border-bottom-style: dashed; }
+.kontobuch .angekuendigt .a-hinweis { margin: 0; max-width: 60ch; }
+.kontobuch td small.a-einheit { display: inline; font-size: .78rem; }
+@media (max-width: 40rem) {
+  .kontobuch thead { display: none; }
+  .kontobuch tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .8rem; border-bottom: 1px solid var(--linie); }
+  .kontobuch tbody th { grid-column: 1 / -1; border: 0; padding-bottom: .2rem; }
+  .kontobuch td { border: 0; padding: .2rem .8rem .3rem; text-align: left; }
+  .kontobuch td.a-kosten { grid-column: 1; white-space: normal; }
+  .kontobuch td.a-anteil { grid-column: 2; grid-row: 2; text-align: right; }
+  .kontobuch td.a-anteil::after { content: " der Zulage"; font-weight: 400; font-family: var(--display); font-size: .78rem; }
+  .kontobuch td.a-wert { grid-column: 1 / -1; min-width: 0; padding-bottom: .9rem; }
+  .kontobuch .angekuendigt td { grid-column: 1 / -1; padding-bottom: .8rem; }
+  .kontobuch .zwischenkopf th { padding-top: 1.2rem; }
+  .kontobuch tbody tr > * { background: transparent !important; }
+  .kontobuch tbody:not(.angekuendigt) tr:nth-child(even) { background: rgb(31 92 63 / .035); }
+  .kontobuch tbody tr.gewaehlt { background: var(--einband-hell); }
+}
 
 /* Merkposten */
 .merkposten { margin: 0; padding: 0; list-style: none; counter-reset: m; display: grid; gap: 1.1rem; }

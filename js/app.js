@@ -1,14 +1,16 @@
 import {
   VORGABEN, PIZZA, simuliere, noetigeRendite, zulageAlsRendite, rentePizzenProMonat, jahresBeitraege, zulageImJahr,
+  zulageWertReal,
 } from './modell.js';
 import { FOERDERUNG } from './foerderung.js';
-import { pruefe, kostenUeberLaufzeit, kostenplan, stand, freigegeben, bestaetigte } from './anbieter.js';
+import { pruefe, kostenUeberLaufzeit, kostenplan, stand, freigegeben, bestaetigte, maskiere } from './anbieter.js';
 import { zeichneBand } from './grafik.js';
 
 const START_JAHR = 2027;
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
 const prozent = (x, stellen = 1) => `${(x * 100).toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })} %`;
 const pizzen = (euro) => zahl.format(euro / PIZZA);
+const satz = (x) => prozent(x, Math.round(x * 1e5) % 10 ? 3 : 2);
 
 const $ = (sel, wurzel = document) => wurzel.querySelector(sel);
 const $$ = (sel, wurzel = document) => [...wurzel.querySelectorAll(sel)];
@@ -16,6 +18,7 @@ const form = $('#eingaben');
 
 let anbieterDaten = null;
 let gewaehlt = null;
+let letzteGrafik = null;
 
 // Formular in Eingaben übersetzen
 function leseEingaben() {
@@ -83,7 +86,8 @@ function zeigeAuszug(e, r) {
       tbody.append(luecke);
     }
     const tr = document.createElement('tr');
-    if (t === e.jahre) tr.className = 'summe';
+    tr.className = t === e.jahre ? 'summe nachlauf' : 'nachlauf';
+    tr.style.setProperty('--zeile', String(i));
     const z = zulageImJahr(e, t);
     tr.innerHTML = `<td>${START_JAHR - 1 + t}</td><td>${pizzen(beitrag)}</td>`
       + `<td class="gelb">${z ? `+${pizzen(z)}` : '0'}</td>`
@@ -114,89 +118,105 @@ function rechne() {
   setze('zulage', r.zulageSumme > 0
     ? `${zahl.format(r.zulageSumme)} €<small>real ${pizzen(r.zulageReal)} Pizzen</small>`
     : '0 €');
-  setze('huerde', `${prozent(huerde.mit)}<small>ohne Zulage ${prozent(huerde.ohne)}, Inflation ${prozent(e.inflation)}</small>`);
+  const vergleich = `ohne Zulage ${prozent(huerde.ohne)}, Inflation ${prozent(e.inflation)}`;
+  setze('huerde', huerde.mit === null || huerde.mit <= 0
+    ? `unter 0 %<small>Die Zulagen allein halten deine Kaufkraft. ${vergleich}</small>`
+    : `${prozent(huerde.mit)}<small>${vergleich}</small>`);
   const aufschlag = r.zulageSumme > 0 ? zulageAlsRendite(e) : 0;
-  setze('zulagerendite', `+${(aufschlag * 100).toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} Prozentpunkte<small>Rendite pro Jahr, vor Kosten und Steuer</small>`);
-  setze('rente', `${zahl.format(rentePizzenProMonat(r.ende.mit.p50))} Pizzen im Monat<small>Auszahlplan von 67 bis 85</small>`);
+  setze('zulagerendite', `+${(aufschlag * 100).toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} <span class="wort">Prozentpunkte</span><small>Rendite pro Jahr, vor Kosten und Steuer</small>`);
+  setze('rente', `${zahl.format(rentePizzenProMonat(r.ende.mit.p50))} <span class="wort">Pizzen im Monat</span><small>Auszahlplan von 67 bis 85</small>`);
 
   zeigeAuszug(e, r);
   zeigeHinweis(e);
 
   const eingezahlt = eingezahltVerlauf(e);
-  zeichneBand($('#grafik'), r.band, { startJahr: START_JAHR, eingezahlt });
-  $('#grafik-text').textContent = `Im mittleren Verlauf wächst das Vorsorgedepot bis ${START_JAHR - 1 + e.jahre} auf ${pizzen(r.band.mit.p50.at(-1))} Pizzen, `
+  letzteGrafik = [r.band, { startJahr: START_JAHR, eingezahlt }];
+  zeichneBand($('#grafik'), ...letzteGrafik);
+  $('#grafik-text').textContent = `Im mittleren Verlauf wächst das Vorsorgedepot bis ${START_JAHR - 1 + e.jahre} vor Steuer auf ${pizzen(r.band.mit.p50.at(-1))} Pizzen, `
     + `ohne Zulage auf ${pizzen(r.band.ohne.p50.at(-1))}. Eingezahlt sind real ${pizzen(r.eingezahltReal)} Pizzen.`;
   stempeln($('#stempel'), gewaehlt ? `Gerechnet mit ${gewaehlt.name}` : 'Gerechnet');
 
-  zeigeVergleich(e, r);
+  zeigeVergleich(e);
 }
 
-// Anbieter nach Kosten zeigen
-function zeigeVergleich(e, r) {
+// Anbieter als Kontobuch zeigen
+function zeigeVergleich(e) {
   const ziel = $('#vergleich');
   if (!anbieterDaten) return;
   const liste = anbieterDaten.anbieter;
   const basis = { ...e, kostenJahr: undefined };
-  const zulagePizzen = r.zulageReal / PIZZA;
+  const zulagePizzen = zulageWertReal(basis) / PIZZA;
   ziel.replaceChildren();
 
   const best = bestaetigte(liste)
     .map((a) => ({ a, k: kostenUeberLaufzeit(a, basis) }))
     .sort((x, y) => x.k.pizzen - y.k.pizzen);
+  const offen = liste.filter((a) => a.status !== 'bestaetigt');
+  const zeigeBest = freigegeben(liste);
 
-  if (freigegeben(liste)) {
-    const skala = Math.max(zulagePizzen, ...best.map((b) => b.k.pizzen)) * 1.08 || 1;
+  if (zeigeBest) {
     const legende = document.createElement('p');
     legende.className = 'zulage-legende';
-    legende.innerHTML = `<i aria-hidden="true"></i> Gelbe Marke: deine Zulagen über ${e.jahre} Jahre, real ${zahl.format(zulagePizzen)} Pizzen. Roter Balken: was dich die Kosten kosten. Tippe einen Anbieter an, um mit ihm zu rechnen.`;
+    legende.innerHTML = `<i aria-hidden="true"></i> <span>Gelbe Marke: Wert deiner Zulagen bei Rentenbeginn, <b>${zahl.format(zulagePizzen)} Pizzen</b>. Roter Balken: was dich die Kosten über ${e.jahre} Jahre kosten. Tippe einen Anbieter an, um mit ihm zu rechnen.</span>`;
     ziel.append(legende);
-    const ul = document.createElement('ul');
-    ul.className = 'anbieterliste';
-    for (const { a, k } of best) {
-      const li = document.createElement('li');
-      const knopf = document.createElement('button');
-      knopf.type = 'button';
-      knopf.className = 'anbieter';
-      knopf.setAttribute('aria-pressed', String(gewaehlt?.name === a.name));
-      const anteil = k.pizzen / zulagePizzen;
-      const aktion = a.aktion ? ` · Aktion ${prozent(a.aktion.kosten, 2)}${a.aktion.bis ? ` bis ${datum(a.aktion.bis)}` : ''}${a.aktion.bis_betrag ? `, bis ${zahl.format(a.aktion.bis_betrag)} €` : ''}` : '';
-      knopf.innerHTML = `<span class="a-name">${a.name}</span>`
-        + `<span class="a-wert">${zahl.format(k.pizzen)} Pizzen</span>`
-        + `<span class="a-skala" aria-hidden="true"><span class="a-balken" style="width:${(k.pizzen / skala) * 100}%"></span><span class="a-zulage" style="left:${(zulagePizzen / skala) * 100}%"></span></span>`
-        + `<span class="a-meta">${a.typ} · danach ${prozent(a.kosten_dauerhaft, 2)} pro Jahr${aktion}`
-        + `${a.bedingungen ? ` · ${a.bedingungen}` : ''}`
-        + `${zulagePizzen > 0 ? ` · frisst ${Math.round(anteil * 100)} % der Zulage` : ''}</span>`;
-      knopf.addEventListener('click', () => waehle(a));
-      li.append(knopf);
-      ul.append(li);
-    }
-    ziel.append(ul);
   } else {
-    ziel.innerHTML = '<p class="hinweis">Der volle Vergleich folgt im Januar 2027, sobald genug Anbieter ihre Kosten selbst veröffentlicht haben. Bis dahin hilft dir die Liste unter „Worauf achten“.</p>';
+    const p = document.createElement('p');
+    p.className = 'hinweis';
+    p.textContent = 'Der volle Vergleich folgt im Januar 2027, sobald genug Anbieter ihre Kosten selbst veröffentlicht haben. Bis dahin hilft dir die Liste unter „Worauf achten“.';
+    ziel.append(p);
   }
 
-  const offen = liste.filter((a) => a.status !== 'bestaetigt');
-  if (offen.length) {
-    const h = document.createElement('h3');
-    h.className = 'angekuendigt-titel';
-    h.textContent = 'Angekündigt, noch nicht bestätigt';
-    const p = document.createElement('p');
-    p.textContent = 'Diese Anbieter nennen ihre dauerhaften Kosten noch nicht vollständig auf der eigenen Seite. Deshalb stehen sie nicht im Vergleich.';
-    const ul = document.createElement('ul');
-    ul.className = 'angekuendigt';
-    for (const a of offen) {
-      const li = document.createElement('li');
-      li.innerHTML = `<b>${a.name}</b> · ${a.typ}${a.notiz ? ` · ${a.notiz}` : ''} <a href="${a.quelle}" rel="noopener">Quelle</a>`;
-      ul.append(li);
+  const tabelle = document.createElement('table');
+  tabelle.className = 'buchung kontobuch';
+  tabelle.innerHTML = '<caption class="unsichtbar">Anbieter nach Kosten über deine Laufzeit</caption>'
+    + '<thead><tr><th scope="col">Anbieter</th><th scope="col">Kosten pro Jahr</th>'
+    + '<th scope="col">kostet dich</th><th scope="col">von der Zulage</th></tr></thead>';
+
+  if (zeigeBest) {
+    const skala = Math.max(zulagePizzen, ...best.map((b) => b.k.pizzen)) * 1.08 || 1;
+    const tbody = document.createElement('tbody');
+    for (const { a, k } of best) {
+      const tr = document.createElement('tr');
+      if (gewaehlt?.name === a.name) tr.className = 'gewaehlt';
+      const anteil = zulagePizzen > 0 ? `${zahl.format((k.pizzen / zulagePizzen) * 100)} %` : '–';
+      tr.innerHTML = `<th scope="row"><button type="button" class="anbieter-wahl" data-name="${maskiere(a.name)}" aria-pressed="${gewaehlt?.name === a.name}">${maskiere(a.name)}</button>`
+        + `<span class="a-typ">${maskiere(a.typ)}</span><span class="a-hinweis">${maskiere(a.hinweis ?? '')}</span></th>`
+        + `<td class="a-kosten">${satz(a.kosten_dauerhaft)}${aktionText(a)}</td>`
+        + `<td class="a-wert">${zahl.format(k.pizzen)} <small class="a-einheit">Pizzen</small><span class="a-skala" aria-hidden="true"><span class="a-balken" style="width:${(k.pizzen / skala) * 100}%"></span><span class="a-zulage" style="left:${(zulagePizzen / skala) * 100}%"></span></span></td>`
+        + `<td class="a-anteil">${anteil}</td>`;
+      tr.querySelector('button').addEventListener('click', () => waehle(a));
+      tbody.append(tr);
     }
-    ziel.append(h, p, ul);
+    tabelle.append(tbody);
   }
+
+  if (offen.length) {
+    const tbody = document.createElement('tbody');
+    tbody.className = 'angekuendigt';
+    tbody.innerHTML = '<tr class="zwischenkopf"><th scope="rowgroup" colspan="4">Angekündigt, noch nicht bestätigt <small>Dauerhafte Kosten fehlen auf der Anbieterseite, deshalb ohne Rechnung.</small></th></tr>';
+    for (const a of offen) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<th scope="row"><span class="a-name">${maskiere(a.name)}</span><span class="a-typ">${maskiere(a.typ)}</span></th>`
+        + `<td colspan="3"><span class="a-hinweis">${maskiere(a.hinweis ?? '')} <a href="${maskiere(a.quelle)}" rel="noopener">Quelle</a></span></td>`;
+      tbody.append(tr);
+    }
+    tabelle.append(tbody);
+  }
+  ziel.append(tabelle);
 
   const quellen = document.createElement('p');
   quellen.className = 'quelle';
-  quellen.innerHTML = 'Quellen: ' + best.map(({ a }) => `<a href="${a.quelle}" rel="noopener">${a.name}</a>`).join(' · ')
-    + '. Kosten = alle laufenden Kosten des Standardprodukts (Servicegebühr und Fonds) über deine Laufzeit, real, vor Steuer, bei erwarteter Rendite.';
+  quellen.innerHTML = 'Quellen: ' + best.map(({ a }) => `<a href="${maskiere(a.quelle)}" rel="noopener">${maskiere(a.name)}</a>`).join(' · ')
+    + '. „Kostet dich“: alle laufenden Kosten des Standardprodukts über deine Laufzeit, in Pizzen, real, vor Steuer, bei erwarteter Rendite. Freiwillige Erstattungen ohne Enddatum sind nicht eingerechnet.';
   ziel.append(quellen);
+}
+
+function aktionText(a) {
+  if (!a.aktion) return '';
+  if (a.aktion.freiwillig) return `<small>derzeit erstattet auf ${satz(a.aktion.kosten)}, ohne Zusage</small>`;
+  const bis = a.aktion.bis ? ` bis ${datum(a.aktion.bis)}` : '';
+  const betrag = a.aktion.bis_betrag ? `, bis ${zahl.format(a.aktion.bis_betrag)} €` : '';
+  return `<small>Aktion ${satz(a.aktion.kosten)}${bis}${betrag}</small>`;
 }
 
 function datum(iso) {
@@ -211,7 +231,13 @@ function waehle(a) {
   }
   zeigeRegler();
   rechne();
-  if (gewaehlt) $('#rechner').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (!gewaehlt) {
+    $(`.anbieter-wahl[data-name="${CSS.escape(a.name)}"]`)?.focus();
+    return;
+  }
+  const titel = $('#rechner-t');
+  titel.focus({ preventScroll: true });
+  $('#rechner').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 async function ladeAnbieter() {
@@ -224,7 +250,7 @@ async function ladeAnbieter() {
     if (fehler.length) throw new Error(fehler[0]);
     anbieterDaten = daten;
     const s = stand(daten.anbieter);
-    standText.textContent = `Stand der Anbieterdaten: ${s.datum.toLocaleDateString('de-DE')}. Jeder Eintrag ist auf der Seite des Anbieters geprüft.`;
+    standText.textContent = `Stand der Anbieterdaten: ${s.datum.toLocaleDateString('de-DE')}. Bestätigte Kosten stammen von der Seite des Anbieters.`;
     if (s.veraltet) {
       standText.classList.add('veraltet');
       standText.textContent += ' Achtung: Diese Daten sind älter als sieben Monate und möglicherweise veraltet.';
@@ -241,6 +267,11 @@ function fuelleHuerde() {
   const teuer = noetigeRendite({ ...VORGABEN, kosten: 0.01 });
   const werte = { ohne: h.ohne, mit: h.mit, teuer: teuer.mit };
   for (const [k, v] of Object.entries(werte)) $(`[data-wert="${k}"]`).textContent = prozent(v);
+  const wert = zulageWertReal(VORGABEN) / PIZZA;
+  const kosten = kostenUeberLaufzeit({ kosten_dauerhaft: 0.01, aktion: null }, VORGABEN).pizzen;
+  $('[data-wert="zulagewert"]').textContent = zahl.format(Math.round(wert / 100) * 100);
+  $('[data-wert="kosten1"]').textContent = zahl.format(Math.round(kosten / 100) * 100);
+  $('[data-wert="anteil1"]').textContent = `${zahl.format(Math.round((kosten / wert) * 100))} %`;
 }
 
 function beobachteRegister() {
@@ -266,6 +297,9 @@ form.addEventListener('input', (ereignis) => {
   warte = setTimeout(rechne, 150);
 });
 form.addEventListener('submit', (e) => e.preventDefault());
+
+// Grafik bei Breitenwechsel neu zeichnen
+new ResizeObserver(() => { if (letzteGrafik) zeichneBand($('#grafik'), ...letzteGrafik); }).observe($('#grafik'));
 
 zeigeRegler();
 fuelleHuerde();

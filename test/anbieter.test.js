@@ -62,3 +62,17 @@ test('Freigabe braucht acht Bestätigte in drei Typen', () => {
   const unbestaetigt = acht(['Neobroker', 'Direktbank', 'Sparkasse']).map((a, i) => (i ? a : { ...a, status: 'angekuendigt' }));
   assert.equal(freigegeben(unbestaetigt), false);
 });
+
+test('freiwillige Erstattung zählt nicht als Dauerkosten', () => {
+  const freiwillig = { ...basis, aktion: { kosten: 0, bis: null, bis_betrag: null, freiwillig: true } };
+  assert.equal(kostenUeberLaufzeit(freiwillig, VORGABEN).euroReal, kostenUeberLaufzeit(basis, VORGABEN).euroReal);
+});
+
+test('Texte aus den Daten werden maskiert', async () => {
+  const { maskiere } = await import('../js/anbieter.js');
+  assert.equal(maskiere('<b>"x" & y</b>'), '&lt;b&gt;&quot;x&quot; &amp; y&lt;/b&gt;');
+});
+
+test('Quelle muss eine gültige https-Adresse sein', () => {
+  assert.notDeepEqual(pruefe({ schema: 1, anbieter: [{ ...basis, quelle: 'https://exa mple.org/"x' }] }), []);
+});
