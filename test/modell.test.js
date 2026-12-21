@@ -69,3 +69,9 @@ test('nicht geförderter Teil wird milder besteuert', () => {
   const r = simuliere({ ...VORGABEN, sparrateMonat: 300, steuerAlter: 0.3 });
   assert.ok(r.ende.mit.p50 > 0.7 * r.band.mit.p50.at(-1));
 });
+
+test('simuliere nutzt einen Kostenplan je Jahr', () => {
+  const basis = { ...VORGABEN, aktienquote: 0, sigmaOverride: 0, inflation: 0, steuerAlter: 0, jahre: 2, pfade: 10 };
+  const r = simuliere({ ...basis, kostenJahr: (t) => (t === 1 ? 0 : 0.5) });
+  nah(r.ende.mit.p50, ((1800 * 1.03 + 540) + 1800) * 1.03 * 0.5 + 540, 1e-6);
+});

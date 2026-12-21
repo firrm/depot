@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
+<meta name="description" content="Das neue Altersvorsorgedepot ab 2027: was es ist, was die Zulage bringt, ein Rechner in Pizzen und ein Anbietervergleich nach Kosten. Vom Lehrstuhl FiRRM, TU Dortmund.">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f5c3f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f2b705'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d7301f'/%3E%3C/svg%3E">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <defs>
+    <symbol id="pizza" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="#e9b45a"/>
+      <circle cx="32" cy="32" r="25" fill="#d7301f"/>
+      <circle cx="32" cy="32" r="25" fill="none" stroke="#f4d58a" stroke-width="2" stroke-dasharray="3 5"/>
+      <g fill="#fff6e0"><circle cx="22" cy="24" r="5"/><circle cx="41" cy="22" r="4"/><circle cx="37" cy="40" r="5.5"/><circle cx="21" cy="40" r="3.5"/></g>
+      <g fill="#1f5c3f"><path d="M30 30c3-4 7-3 6 1-3 1-5 1-6-1z"/><path d="M44 33c2-3 6-2 5 1-2 1-4 1-5-1z"/></g>
+    </symbol>
+    <symbol id="pizza-angebissen" viewBox="0 0 64 64">
+      <path d="M32 2a30 30 0 1 0 30 30H32z" fill="#e9b45a"/>
+      <path d="M32 7a25 25 0 1 0 25 25H32z" fill="#d7301f"/>
+      <g fill="#fff6e0"><circle cx="22" cy="24" r="5"/><circle cx="37" cy="40" r="5.5"/><circle cx="21" cy="40" r="3.5"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="einband">
+  <div class="einband-innen">
+    <p class="herausgeber">Lehrstuhl FiRRM · TU Dortmund</p>
+    <h1 class="titel">Das Vorsorge&shy;depot</h1>
+    <p class="ausgabe"><span>Ausgabe Dezember 2026</span> <span>gilt ab 1. Januar 2027</span> <span>Währung: Pizzen zu 10 €</span></p>
+  </div>
+  <nav class="register" aria-label="Posten">
+    <ol>
+      <li><a href="#was"><b>1</b> Was ist das?</a></li>
+      <li><a href="#verschieben"><b>2</b> Verschieben</a></li>
+      <li><a href="#inflation"><b>3</b> Inflation</a></li>
+      <li><a href="#risiko"><b>4</b> Risiko</a></li>
+      <li><a href="#zulage"><b>5</b> Zulage</a></li>
+      <li><a href="#rechner"><b>6</b> Rechner</a></li>
+      <li><a href="#anbieter"><b>7</b> Anbieter</a></li>
+      <li><a href="#achten"><b>8</b> Worauf achten</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="inhalt">
+
+<section class="seite auftakt" aria-labelledby="frage">
+  <div class="lesespalte">
+    <h2 id="frage" class="gross">Eine Pizza heute – oder mehr als eine morgen?</h2>
+    <p class="vorspann">Sparen heißt: heute auf etwas verzichten, um es später zu bekommen. Das lohnt sich nur, wenn dein Geld schneller wächst als die Preise. Ab 2027 legt dir der Staat dafür etwas drauf – im neuen Altersvorsorgedepot.</p>
+    <p>Diese Seite erklärt in fünf Posten, wie das zusammenhängt, rechnet deine eigene Zeile durch und zeigt, welche Anbieter dir die Zulage nicht über Gebühren wieder abnehmen. Alle Beträge stehen in Pizzen zu heutigen Preisen, damit du sofort siehst, was dein Geld später noch wert ist.</p>
+    <p class="aktionen"><a class="knopf" href="#rechner">Selbst rechnen</a> <a class="leise" href="#was">Erst lesen</a></p>
+  </div>
+  <figure class="auszug" aria-labelledby="auszug-titel">
+    <figcaption id="auszug-titel">Auszug: 150 € im Monat, 75 % Aktien, mittlerer Verlauf, in Pizzen</figcaption>
+    <table class="buchung" id="auszug">
+      <thead><tr><th scope="col">Jahr</th><th scope="col">Einzahlung</th><th scope="col">Zulage</th><th scope="col">Stand real*</th></tr></thead>
+      <tbody>
+        <tr><td>2027</td><td>180</td><td class="gelb">+54</td><td>237</td></tr>
+        <tr><td>2028</td><td>180</td><td class="gelb">+54</td><td>476</td></tr>
+        <tr><td>2029</td><td>180</td><td class="gelb">+54</td><td>713</td></tr>
+        <tr class="luecke"><td colspan="4">…</td></tr>
+        <tr class="summe"><td>2056</td><td>180</td><td class="gelb">+54</td><td>≈ 7.912</td></tr>
+      </tbody>
+    </table>
+    <p class="anm">* Kaufkraft heute, vor Steuer im Alter.</p>
+    <p class="stempel">Gerechnet 21.12.2026<br><small>in Pizzen</small></p>
+  </figure>
+</section>
+
+<section class="seite" id="was" aria-labelledby="was-t">
+  <p class="posten" aria-hidden="true">1</p>
+  <div class="lesespalte">
+    <h2 id="was-t">Was ist das Alters&shy;vorsorge&shy;depot?</h2>
+    <p>Ab dem 1. Januar 2027 gibt es eine neue, staatlich geförderte Form der privaten Altersvorsorge. Sie ersetzt die Riester-Rente für neue Verträge. Statt einer Versicherung bekommst du ein Depot mit Fonds, meist börsengehandelten Indexfonds (ETFs). Was du einzahlst, wird am Kapitalmarkt angelegt, und der Staat zahlt jedes Jahr eine Zulage dazu.</p>
+    <p>Eine Garantie, dass am Ende mindestens deine Einzahlungen da sind, hat das Standardprodukt nicht. Dafür darf es mehr in Aktien anlegen und hat einen Kostendeckel. Garantieprodukte gibt es daneben weiterhin.</p>
+  </div>
+  <dl class="konditionen">
+    <div><dt>Grundzulage</dt><dd>50 % auf die ersten 360 € Eigenbeitrag, 25 % auf die nächsten 1.440 €, höchstens <b>540 € im Jahr</b></dd></div>
+    <div><dt>Mindestbeitrag</dt><dd>120 € im Jahr, sonst gibt es keine Zulage</dd></div>
+    <div><dt>Kinderzulage</dt><dd>1 € je gespartem Euro, bis 300 € je Kind und Jahr</dd></div>
+    <div><dt>Berufseinsteiger</dt><dd>einmalig 200 €, wenn du zu Beginn des Jahres jünger als 25 bist</dd></div>
+    <div><dt>Einzahlung</dt><dd>bis 6.840 € im Jahr, gefördert werden 1.800 €</dd></div>
+    <div><dt>Kostendeckel</dt><dd>höchstens 1,0 % im Jahr im Standardprodukt</dd></div>
+    <div><dt>Auszahlung</dt><dd>frühestens ab 65, spätestens ab 70; als Auszahlplan bis mindestens 85 oder als lebenslange Rente</dd></div>
+    <div><dt>Steuer</dt><dd>Einzahlungen sind gefördert, die Auszahlungen werden im Alter versteuert</dd></div>
+    <div><dt>Wer bekommt sie?</dt><dd>wer bisher Riester-berechtigt war, vor allem rentenversicherte Beschäftigte und Beamte; neu auch viele Selbstständige und Mitglieder berufsständischer Versorgungswerke</dd></div>
+  </dl>
+  <p class="quelle">Quelle: Bundesfinanzministerium, Fragen und Antworten zur Reform der privaten Altersvorsorge, abgerufen am 21.12.2026.</p>
+</section>
+
+<section class="seite" id="verschieben" aria-labelledby="verschieben-t">
+  <p class="posten" aria-hidden="true">2</p>
+  <div class="lesespalte">
+    <h2 id="verschieben-t">Sparen heißt: Konsum verschieben</h2>
+    <p>Stell dir vor, du lässt heute eine Pizza aus und legst die 10 € zur Seite. Du verzichtest nicht für immer, du verschiebst: Die Pizza willst du später essen. In der Volkswirtschaftslehre heißt das <em>Sparen</em>, in der Finanzwirtschaft <em>Investieren</em>. Gemeint ist dasselbe.</p>
+    <p>Ein guter Tausch ist das nur, wenn du später mindestens so viel Pizza bekommst, wie du heute aufgegeben hast. Am besten mehr: als Belohnung fürs Warten.</p>
+  </div>
+  <figure class="tausch" aria-label="Eine Pizza heute wird zu mehr als einer Pizza später">
+    <div class="tausch-heute"><svg class="pz"><use href="#pizza"/></svg><span>heute</span></div>
+    <div class="tausch-pfeil" aria-hidden="true"></div>
+    <div class="tausch-morgen"><svg class="pz"><use href="#pizza"/></svg><svg class="pz klein"><use href="#pizza-angebissen"/></svg><span>später</span></div>
+  </figure>
+</section>
+
+<section class="seite" id="inflation" aria-labelledby="inflation-t">
+  <p class="posten" aria-hidden="true">3</p>
+  <div class="lesespalte">
+    <h2 id="inflation-t">Die Inflation isst mit</h2>
+    <p>Preise steigen. Bei 2,5 % Inflation im Jahr kosten Pizzen in 30 Jahren etwa doppelt so viel. Wer seine 10 € unters Kopfkissen legt, bekommt dafür nur noch <b class="rot">knapp eine halbe Pizza</b>.</p>
+    <p>Deshalb muss dein Geld mindestens so schnell wachsen wie die Preise, sonst verlierst du Kaufkraft. Alles darüber ist dein echter Gewinn – Fachleute sagen <em>reale Rendite</em>.</p>
+  </div>
+  <figure class="schwund" aria-label="Kaufkraft von 10 Euro bei 2,5 Prozent Inflation: heute eine Pizza, nach 30 Jahren 0,48 Pizzen">
+    <ol>
+      <li><svg class="pz"><use href="#pizza"/></svg><span>heute<br><b>1,00</b></span></li>
+      <li><svg class="pz a78"><use href="#pizza"/></svg><span>in 10 Jahren<br><b>0,78</b></span></li>
+      <li><svg class="pz a61"><use href="#pizza"/></svg><span>in 20 Jahren<br><b>0,61</b></span></li>
+      <li><svg class="pz a48"><use href="#pizza"/></svg><span>in 30 Jahren<br><b class="rot">0,48</b></span></li>
+    </ol>
+  </figure>
+  <details class="studi">
+    <summary>Für Studierende: nominal und real</summary>
+    <div>
+      <p>Die Fisher-Gleichung verbindet nominale Rendite <var>r</var>, Inflation <var>π</var> und reale Rendite <var>r</var><sub>real</sub>:</p>
+      <p class="formel">(1 + <var>r</var>) = (1 + <var>r</var><sub>real</sub>) · (1 + <var>π</var>) &nbsp;⇒&nbsp; <var>r</var><sub>real</sub> ≈ <var>r</var> − <var>π</var></p>
+      <p>Einen nominalen Betrag <var>K</var><sub>T</sub> in <var>T</var> Jahren rechnest du in heutige Kaufkraft um mit <var>K</var><sub>T</sub> / (1 + <var>π</var>)<sup><var>T</var></sup>. Die Seite macht das bei jeder Zahl, deshalb stehen dort Pizzen zu heutigen Preisen.</p>
+      <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc), Teil Finanzmathematik.</p>
+    </div>
+  </details>
+</section>
+
+<section class="seite" id="risiko" aria-labelledby="risiko-t">
+  <p class="posten" aria-hidden="true">4</p>
+  <div class="lesespalte">
+    <h2 id="risiko-t">Mehr Rendite gibt es nur mit mehr Risiko</h2>
+    <p>Sichere Anlagen wie Anleihen bringen wenig. Nach Kosten und Steuern reicht das oft nicht einmal, um die Inflation auszugleichen. Aktien bringen auf lange Sicht mehr, schwanken aber stark. Wie dein Ergebnis ausfällt, hängt dann davon ab, wie die Märkte in deinen 30 Jahren laufen.</p>
+    <p>Je höher die Inflation, desto mehr Rendite brauchst du – und desto mehr Schwankung musst du aushalten.</p>
+  </div>
+  <figure class="vergleichstabelle">
+    <figcaption>150 € im Monat über 30 Jahre, nach Steuer, ohne Zulage. Eingezahlt hast du 3.862 Pizzen (real).</figcaption>
+    <table class="buchung">
+      <thead><tr><th scope="col">Anlage</th><th scope="col">schlechter Verlauf</th><th scope="col">mittlerer</th><th scope="col">guter</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">nur Anleihen</th><td class="rot">3.039</td><td class="rot">3.620</td><td>4.399</td></tr>
+        <tr><th scope="row">halb, halb</th><td class="rot">3.430</td><td>4.920</td><td>7.355</td></tr>
+        <tr><th scope="row">nur Aktien</th><td class="rot">3.082</td><td>6.007</td><td>13.085</td></tr>
+      </tbody>
+    </table>
+    <p class="anm"><span class="rot">Rot</span>: weniger Kaufkraft, als du eingezahlt hast. Schlechter und guter Verlauf: 10 % der simulierten Verläufe liegen darunter bzw. darüber.</p>
+  </figure>
+  <details class="studi">
+    <summary>Für Studierende: Erwartung und Schwankung einer Mischung</summary>
+    <div>
+      <p>Mit Aktienquote <var>w</var>, Erwartungswerten <var>μ</var><sub>A</sub> = 7 %, <var>μ</var><sub>B</sub> = 3 %, Volatilitäten <var>σ</var><sub>A</sub> = 17 %, <var>σ</var><sub>B</sub> = 5 % und Korrelation <var>ρ</var> = 0,1:</p>
+      <p class="formel"><var>μ</var><sub>P</sub> = <var>w</var><var>μ</var><sub>A</sub> + (1 − <var>w</var>)<var>μ</var><sub>B</sub></p>
+      <p class="formel"><var>σ</var><sub>P</sub><sup>2</sup> = <var>w</var><sup>2</sup><var>σ</var><sub>A</sub><sup>2</sup> + (1 − <var>w</var>)<sup>2</sup><var>σ</var><sub>B</sub><sup>2</sup> + 2<var>w</var>(1 − <var>w</var>)<var>ρ</var><var>σ</var><sub>A</sub><var>σ</var><sub>B</sub></p>
+      <p>Die Annahmen sind runde Langfristwerte, keine Prognose. Die Mischung wird jährlich als ein lognormal verteiltes Portfolio simuliert, ohne Umschichtungseffekte.</p>
+      <p class="vorlesung">Vorlesung: Digital Finance (BSc), Portfolio und CAPM.</p>
+    </div>
+  </details>
+</section>
+
+<section class="seite gelbseite" id="zulage" aria-labelledby="zulage-t">
+  <p class="posten" aria-hidden="true">5</p>
+  <div class="lesespalte">
+    <h2 id="zulage-t">Der Staat legt drauf – und senkt die Hürde</h2>
+    <p>Die Zulage kommt dazu, bevor dein Geld überhaupt Rendite gebracht hat. Bei 150 € im Monat sind das <b class="marker">540 € im Jahr, also 54 Pizzen</b>. Deshalb brauchst du weniger Rendite, um deine Kaufkraft zu halten – und damit weniger Risiko.</p>
+  </div>
+  <dl class="huerde">
+    <div><dt>ohne Zulage</dt><dd data-wert="ohne">3,1 %</dd></div>
+    <div class="mit"><dt>mit Zulage</dt><dd data-wert="mit">2,1 %</dd></div>
+    <div class="teuer"><dt>mit Zulage, aber 1 % Kosten</dt><dd data-wert="teuer">3,0 %</dd></div>
+  </dl>
+  <div class="lesespalte">
+    <p>Die Tabelle zeigt, welche Rendite du pro Jahr mindestens brauchst, damit nach Steuer so viel Kaufkraft übrig bleibt, wie du eingezahlt hast (150 € im Monat, 30 Jahre, 2,5 % Inflation). Mit Zulage liegt die Hürde sogar <b>unter der Inflation</b>.</p>
+    <p>Umgerechnet wirkt die Zulage über 30 Jahre wie <b>gut 1,4 Prozentpunkte</b> zusätzliche Rendite pro Jahr. Die Zulage ist bei allen Anbietern gleich hoch. Die Kosten sind es nicht: Ein Anbieter mit 1 % Kosten nimmt dir rund zwei Drittel des Vorteils wieder weg. Deshalb lohnt der <a href="#anbieter">Vergleich</a>.</p>
+    <p>Ganz geschenkt ist die Zulage nicht: Was du im Alter auszahlst, musst du versteuern. Der Rechner berücksichtigt das mit deinem geschätzten Steuersatz im Alter.</p>
+  </div>
+  <details class="studi">
+    <summary>Für Studierende: die Zulage als Rendite</summary>
+    <div>
+      <p>Gesucht ist die Rendite <var>r</var>′, mit der ein Sparplan ohne Zulage denselben Endwert erreicht wie der Sparplan mit Zulage bei Rendite <var>r</var> = 5 %. Mit vorschüssigem Beitrag <var>b</var> und Zulage <var>z</var> zum Jahresende:</p>
+      <p class="formel"><var>V</var><sub>t</sub> = (<var>V</var><sub>t−1</sub> + <var>b</var>)(1 + <var>r</var>) + <var>z</var></p>
+      <p><var>r</var>′ − <var>r</var> ist der Renditeaufschlag. Er wird per Intervallhalbierung gelöst, wie ein interner Zinsfuß. Über 30 Jahre ergibt das etwa 1,4 Prozentpunkte, über 10 Jahre etwa 4,4, weil die Zulage bei kurzer Laufzeit einen größeren Teil des Endwerts ausmacht.</p>
+      <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc), Investitionsrechnung (interner Zinsfuß).</p>
+    </div>
+  </details>
+</section>
+
+<section class="seite rechnerseite" id="rechner" aria-labelledby="rechner-t">
+  <p class="posten" aria-hidden="true">6</p>
+  <div class="lesespalte">
+    <h2 id="rechner-t">Dein Rechner</h2>
+    <p>Stell deine Werte ein. Der Rechner spielt 2.000 mögliche Marktverläufe durch und zeigt dir einen schlechten, einen mittleren und einen guten. Alles in Pizzen zu heutigen Preisen, nach Steuer.</p>
+  </div>
+  <noscript><p class="hinweis">Der Rechner braucht JavaScript. Die Erklärungen funktionieren auch ohne.</p></noscript>
+  <div class="rechner">
+    <form id="eingaben" class="eingaben" aria-label="Eingaben">
+      <div class="feld">
+        <div class="feld-kopf"><label for="e-sparrate">Sparrate pro Monat</label> <output for="e-sparrate" data-zeige="sparrate">150 €</output></div>
+        <input type="range" id="e-sparrate" name="sparrate" min="5" max="300" step="5" value="150">
+      </div>
+      <div class="feld">
+        <div class="feld-kopf"><label for="e-jahre">Jahre bis zur Auszahlung</label> <output for="e-jahre" data-zeige="jahre">30 Jahre</output></div>
+        <input type="range" id="e-jahre" name="jahre" min="5" max="45" step="1" value="30">
+      </div>
+      <div class="feld">
+        <div class="feld-kopf"><label for="e-inflation">Erwartete Inflation</label> <output for="e-inflation" data-zeige="inflation">2,5 %</output></div>
+        <input type="range" id="e-inflation" name="inflation" min="0" max="6" step="0.5" value="2.5">
+      </div>
+      <fieldset class="feld stufen">
+        <legend>Aktienanteil</legend>
+        <div class="stufenwahl">
+          <label><input type="radio" name="aktienquote" value="0"><span>0 %</span></label>
+          <label><input type="radio" name="aktienquote" value="0.25"><span>25 %</span></label>
+          <label><input type="radio" name="aktienquote" value="0.5"><span>50 %</span></label>
+          <label><input type="radio" name="aktienquote" value="0.75" checked><span>75 %</span></label>
+          <label><input type="radio" name="aktienquote" value="1"><span>100 %</span></label>
+        </div>
+      </fieldset>
+      <div class="feld">
+        <div class="feld-kopf"><label for="e-steuer">Steuersatz im Alter</label> <output for="e-steuer" data-zeige="steuer">15 %</output></div>
+        <input type="range" id="e-steuer" name="steuer" min="0" max="42" step="1" value="15">
+        <p class="feldhilfe">Dein durchschnittlicher Steuersatz als Rentnerin oder Rentner. Mit kleiner Rente oft 0–15 %, mit hoher Pension mehr.</p>
+      </div>
+      <div class="feld">
+        <div class="feld-kopf"><label for="e-kosten">Kosten des Anbieters pro Jahr</label> <output for="e-kosten" data-zeige="kosten">0,20 %</output></div>
+        <input type="range" id="e-kosten" name="kosten" min="0" max="1" step="0.01" value="0.2">
+        <p class="feldhilfe">Im <a href="#anbieter">Vergleich</a> kannst du einen Anbieter wählen.</p>
+      </div>
+      <div class="feld zeile">
+        <label for="e-kinder">Kinder mit Kindergeld</label>
+        <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+      </div>
+      <div class="feld zeile">
+        <label class="haken"><input type="checkbox" id="e-unter25" name="unter25"> Ich bin jünger als 25</label>
+      </div>
+    </form>
+
+    <div class="ergebnis" id="ergebnis" aria-live="polite">
+      <div class="bon">
+        <p class="bon-kopf">Mit Rentenbeginn hast du real, nach Steuer:</p>
+        <table class="buchung ergebnistabelle">
+          <thead><tr><th scope="col"></th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
+          <tbody>
+            <tr class="mitzeile"><th scope="row">Vorsorgedepot</th><td data-e="mit.p10">–</td><td data-e="mit.p50">–</td><td data-e="mit.p90">–</td></tr>
+            <tr><th scope="row">Sparplan ohne Zulage</th><td data-e="ohne.p10">–</td><td data-e="ohne.p50">–</td><td data-e="ohne.p90">–</td></tr>
+          </tbody>
+        </table>
+        <p class="einheit">in Pizzen zu je 10 € heute · <span data-e="eingezahlt">–</span> Pizzen eingezahlt</p>
+        <p class="stempel klein" id="stempel" aria-hidden="true">Gerechnet</p>
+      </div>
+      <dl class="kennzahlen">
+        <div><dt>Zulagen insgesamt</dt><dd data-e="zulage">–</dd></div>
+        <div><dt>Nötige Rendite für deine Kaufkraft</dt><dd data-e="huerde">–</dd></div>
+        <div><dt>Zulage wirkt wie</dt><dd data-e="zulagerendite">–</dd></div>
+        <div><dt>Reicht im mittleren Verlauf für</dt><dd data-e="rente">–</dd></div>
+      </dl>
+      <p class="hinweis" id="hinweis-zulage" hidden></p>
+      <figure class="grafik">
+        <figcaption>Dein Depot über die Jahre, real vor Steuer: Linie mittlerer Verlauf, Fläche zwischen schlechtem und gutem.</figcaption>
+        <svg id="grafik" role="img" aria-labelledby="grafik-text" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet"></svg>
+        <p id="grafik-text" class="unsichtbar"></p>
+        <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">ohne Zulage</span></p>
+      </figure>
+    </div>
+  </div>
+  <details class="studi">
+    <summary>Für Studierende: so rechnet der Rechner</summary>
+    <div>
+      <p><b>Sparplan.</b> Jahresbeitrag <var>b</var> = 12 · Sparrate, eingezahlt am Jahresanfang; Zulage <var>z</var> fließt zum Jahresende ein (in der Praxis kommt sie später über die Zulagenstelle). Ohne Schwankung ergibt sich der Endwert eines vorschüssigen Sparplans:</p>
+      <p class="formel"><var>EW</var> = <var>b</var> · (1 + <var>r</var>) · ((1 + <var>r</var>)<sup><var>T</var></sup> − 1) / <var>r</var></p>
+      <p><b>Simulation.</b> Die Jahresrendite ist lognormal: ln(1 + <var>R</var>) ~ N(<var>m</var>, <var>s</var><sup>2</sup>) mit <var>s</var><sup>2</sup> = ln(1 + <var>σ</var><sup>2</sup>/(1 + <var>μ</var>)<sup>2</sup>) und <var>m</var> = ln(1 + <var>μ</var>) − <var>s</var><sup>2</sup>/2. 2.000 Pfade mit festem Startwert des Zufallsgenerators, damit gleiche Eingaben gleiche Bilder liefern. Angezeigt werden das 10-%-, 50-%- und 90-%-Quantil.</p>
+      <p><b>Kosten</b> mindern die Rendite jährlich: (1 + <var>R</var>)(1 − <var>k</var>). Der Vergleichssparplan ohne Zulage hat 0,2 % Kosten.</p>
+      <p><b>Steuer.</b> Im Vorsorgedepot wird der geförderte Teil (Beiträge bis 1.800 € plus Zulagen und deren Erträge) voll mit deinem Steuersatz im Alter belastet; Erträge auf Beiträge über 1.800 € vereinfacht zur Hälfte. Der Sparplan ohne Zulage zahlt am Ende Abgeltungsteuer mit Soli (26,375 %) auf den Gewinn, gemindert um die Teilfreistellung für Aktienfonds (30 % ab 50 % Aktien, 15 % ab 25 %). Sparerpauschbetrag und Günstigerprüfung (Steuererstattung über die Zulage hinaus) sind nicht berücksichtigt; Gutverdiener schneiden deshalb eher besser ab als hier gezeigt.</p>
+      <p><b>Auszahlung.</b> Die Monatsrente in Pizzen nimmt einen Auszahlplan von 67 bis 85 mit 1 % realer Verzinsung an: <var>R</var><sub>Monat</sub> = <var>K</var> · <var>i</var> / (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>).</p>
+      <p class="vorlesung">Vorlesungen: Investition und Finanzierung (BSc), Finanzmathematik; Digital Finance (BSc), Zufallszahlen und Value at Risk.</p>
+    </div>
+  </details>
+</section>
+
+<section class="seite" id="anbieter" aria-labelledby="anbieter-t">
+  <p class="posten" aria-hidden="true">7</p>
+  <div class="lesespalte">
+    <h2 id="anbieter-t">Anbieter nach Kosten</h2>
+    <p>Die Zulage ist überall gleich. Was sich unterscheidet, sind die Kosten – und die nehmen dir Jahr für Jahr einen Teil deines Depots. Hier siehst du, wie viele Pizzen dich die Kosten eines Anbieters über deine Laufzeit kosten, mit deinen Einstellungen aus dem Rechner.</p>
+    <p class="stand" id="stand">Stand der Anbieterdaten: wird geladen …</p>
+  </div>
+  <div id="vergleich" class="vergleich" aria-live="polite">
+    <p class="hinweis">Die Anbieterdaten werden geladen.</p>
+  </div>
+</section>
+
+<section class="seite" id="achten" aria-labelledby="achten-t">
+  <p class="posten" aria-hidden="true">8</p>
+  <div class="lesespalte">
+    <h2 id="achten-t">Worauf du achten solltest</h2>
+    <ol class="merkposten">
+      <li><b>Kosten nach der Aktion.</b> Viele Anbieter werben mit „0 %“, aber nur für ein, zwei Jahre oder bis zu einem Betrag. Entscheidend sind die Kosten danach – über 30 Jahre zählen sie fast allein.</li>
+      <li><b>Bedingungen im Kleingedruckten.</b> Manche Preise gelten nur, wenn du in Werbung einwilligst oder ein Konto beim Anbieter führst.</li>
+      <li><b>Alle laufenden Kosten zusammen.</b> Servicegebühr und Fondskosten addieren sich. Der Deckel von 1 % gilt für das Standardprodukt, nicht für frei gewählte Anlagen.</li>
+      <li><b>Wechseln ist möglich.</b> Du kannst dein Vorsorgevermögen zu einem anderen Anbieter übertragen. Ein teurer Start ist also kein Urteil für 30 Jahre, kostet aber, solange er läuft.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="einband fuss">
+  <div class="fuss-innen">
+    <p><b>Verantwortlich:</b> Lehrstuhl FiRRM, Fakultät Wirtschaftswissenschaften, TU Dortmund. <a href="https://www.wiwi.tu-dortmund.de/">Kontakt über die Fakultät</a> · <a href="https://www.tu-dortmund.de/impressum/">Impressum</a> · <a href="https://www.tu-dortmund.de/datenschutz/">Datenschutz</a></p>
+    <p>Diese Seite erklärt und rechnet mit vereinfachten Annahmen. Sie ist keine Anlageberatung. Sie setzt keine Cookies und speichert keine Eingaben.</p>
+    <p><b>Quellen:</b> <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF, Fragen und Antworten zur Reform der privaten Altersvorsorge</a>; Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156; Anbieterseiten wie im Vergleich verlinkt.</p>
+    <p>Texte <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code und Anbieterdaten MIT-Lizenz.</p>
+  </div>
+</footer>
+</body>
+</html>

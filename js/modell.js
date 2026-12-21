@@ -80,11 +80,12 @@ export function simuliere(eingabe) {
   const bandOhne = Array.from({ length: T + 1 }, () => new Float64Array(n));
   const endeMit = new Float64Array(n), endeOhne = new Float64Array(n);
 
+  const kostenSatz = e.kostenJahr ?? (() => e.kosten);
   for (let p = 0; p < n; p++) {
     let g = 0, f = 0, o = 0;
     for (let t = 1; t <= T; t++) {
       const brutto = Math.exp(m + s * r.normal());
-      const netto = brutto * (1 - e.kosten), nettoFrei = brutto * (1 - KOSTEN_FREI);
+      const netto = brutto * (1 - kostenSatz(t, g + f + beitrag)), nettoFrei = brutto * (1 - KOSTEN_FREI);
       g = (g + beitragG) * netto + zulageImJahr(e, t);
       f = (f + beitragF) * netto;
       o = (o + beitrag) * nettoFrei;

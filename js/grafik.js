@@ -1,0 +1,59 @@
+import { PIZZA } from './modell.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const B = 640, H = 360;
+const RAND = { l: 64, r: 24, o: 34, u: 36 };
+
+function el(name, attrs = {}, text) {
+  const e = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+// Runde Achsenschritte finden
+function schritt(max) {
+  const roh = max / 4, p = 10 ** Math.floor(Math.log10(roh));
+  return [1, 2, 2.5, 5, 10].map((f) => f * p).find((s) => s >= roh);
+}
+
+// Band und Medianlinie zeichnen
+export function zeichneBand(svg, band, { startJahr = 2027, eingezahlt = [] } = {}) {
+  const T = band.mit.p50.length - 1;
+  const inPizzen = (v) => v / PIZZA;
+  const max = Math.max(...band.mit.p90, ...band.ohne.p90, ...eingezahlt) / PIZZA || 1;
+  const s = schritt(max), oben = Math.ceil(max / s) * s;
+  const x = (t) => RAND.l + (t / Math.max(T, 1)) * (B - RAND.l - RAND.r);
+  const y = (p) => H - RAND.u - (p / oben) * (H - RAND.o - RAND.u);
+  const fmt = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+
+  svg.replaceChildren();
+  const achse = el('g', { class: 'achse' });
+  for (let v = 0; v <= oben + 1e-9; v += s) {
+    achse.append(el('line', { x1: RAND.l, x2: B - RAND.r, y1: y(v), y2: y(v) }));
+    achse.append(el('text', { x: RAND.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, fmt.format(v)));
+  }
+  const jahrSchritt = T > 30 ? 10 : T > 12 ? 5 : T > 6 ? 2 : 1;
+  for (let t = 0; t <= T; t += jahrSchritt) {
+    achse.append(el('text', { x: x(t), y: H - 12, 'text-anchor': 'middle' }, String(startJahr - 1 + t)));
+  }
+  achse.append(el('text', { x: RAND.l - 8, y: 16, 'text-anchor': 'end' }, 'Pizzen'));
+  svg.append(achse);
+
+  const flaeche = (b) => {
+    const hin = b.p90.map((v, t) => `${x(t)},${y(inPizzen(v))}`);
+    const her = b.p10.map((v, t) => `${x(t)},${y(inPizzen(v))}`).reverse();
+    return `M${hin.join('L')}L${her.join('L')}Z`;
+  };
+  const linie = (werte) => `M${werte.map((v, t) => `${x(t)},${y(inPizzen(v))}`).join('L')}`;
+
+  svg.append(el('path', { class: 'band-ohne', d: flaeche(band.ohne) }));
+  svg.append(el('path', { class: 'band-mit', d: flaeche(band.mit) }));
+  if (eingezahlt.length) {
+    svg.append(el('path', { class: 'eingezahlt', d: linie(eingezahlt) }));
+    const t = Math.round(T * 0.55);
+    svg.append(el('text', { class: 'eingezahlt-text', x: x(t), y: y(inPizzen(eingezahlt[t])) + 16 }, 'eingezahlt (real)'));
+  }
+  svg.append(el('path', { class: 'linie-ohne', d: linie(band.ohne.p50) }));
+  svg.append(el('path', { class: 'linie-mit', d: linie(band.mit.p50) }));
+}
