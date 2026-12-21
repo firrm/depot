@@ -1,0 +1,64 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { pruefe, kostenUeberLaufzeit, stand, freigegeben } from '../js/anbieter.js';
+import { VORGABEN } from '../js/modell.js';
+
+const basis = {
+  name: 'Test', typ: 'Neobroker', status: 'bestaetigt', kosten_dauerhaft: 0.0015, aktion: null,
+  bedingungen: null, anlage: 'ETF', frei_waehlbar: true, quelle: 'https://example.org', geprueft_am: '2026-12-21',
+};
+
+test('echte anbieter.json ist gültig', () => {
+  const daten = JSON.parse(readFileSync(new URL('../anbieter.json', import.meta.url)));
+  assert.deepEqual(pruefe(daten), []);
+});
+
+test('Eintrag ohne Quelle ist ungültig', () => {
+  const { quelle, ...ohne } = basis;
+  assert.notDeepEqual(pruefe({ schema: 1, anbieter: [ohne] }), []);
+});
+
+test('Status außerhalb der Liste ist ungültig', () => {
+  assert.notDeepEqual(pruefe({ schema: 1, anbieter: [{ ...basis, status: 'vielleicht' }] }), []);
+});
+
+test('ohne Kosten keine Kosten', () => {
+  const r = kostenUeberLaufzeit({ ...basis, kosten_dauerhaft: 0 }, VORGABEN);
+  assert.equal(r.euroReal, 0);
+  assert.equal(r.pizzen, 0);
+});
+
+test('Kosten in Pizzen sind Euro durch zehn', () => {
+  const r = kostenUeberLaufzeit(basis, VORGABEN);
+  assert.ok(r.euroReal > 0);
+  assert.ok(Math.abs(r.pizzen - r.euroReal / 10) < 1e-9);
+});
+
+test('Aktion bis 2028 senkt die Kosten', () => {
+  const mit = kostenUeberLaufzeit({ ...basis, aktion: { kosten: 0, bis: '2028-12-31', bis_betrag: null } }, VORGABEN);
+  assert.ok(mit.euroReal < kostenUeberLaufzeit(basis, VORGABEN).euroReal);
+});
+
+test('Betragsgrenze verkleinert den Aktionsvorteil', () => {
+  const aktion = { kosten: 0, bis: '2040-12-31', bis_betrag: null };
+  const offen = kostenUeberLaufzeit({ ...basis, aktion }, VORGABEN);
+  const begrenzt = kostenUeberLaufzeit({ ...basis, aktion: { ...aktion, bis_betrag: 20000 } }, VORGABEN);
+  assert.ok(begrenzt.euroReal > offen.euroReal);
+});
+
+test('Stand ist veraltet nach sieben Monaten', () => {
+  const liste = [{ ...basis, geprueft_am: '2026-12-01' }, { ...basis, geprueft_am: '2026-12-20' }];
+  assert.equal(stand(liste, new Date('2027-08-02')).veraltet, true);
+  const frisch = stand(liste, new Date('2027-06-30'));
+  assert.equal(frisch.veraltet, false);
+  assert.equal(frisch.datum.toISOString().slice(0, 10), '2026-12-01');
+});
+
+test('Freigabe braucht acht Bestätigte in drei Typen', () => {
+  const acht = (typen) => Array.from({ length: 8 }, (_, i) => ({ ...basis, typ: typen[i % typen.length] }));
+  assert.equal(freigegeben(acht(['Neobroker', 'Direktbank'])), false);
+  assert.equal(freigegeben(acht(['Neobroker', 'Direktbank', 'Sparkasse'])), true);
+  const unbestaetigt = acht(['Neobroker', 'Direktbank', 'Sparkasse']).map((a, i) => (i ? a : { ...a, status: 'angekuendigt' }));
+  assert.equal(freigegeben(unbestaetigt), false);
+});
