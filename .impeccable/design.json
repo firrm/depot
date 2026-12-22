@@ -1,432 +1,400 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T18:01:13+00:00",
+  "generatedAt": "2026-12-22T14:24:52+00:00",
   "title": "Design System: Das Vorsorgedepot",
   "extensions": {
     "colorMeta": {
-      "einband": {
+      "tinte": {
         "role": "primary",
-        "displayName": "Leinen-Einband",
-        "canonical": "#1f5c3f",
+        "displayName": "Tinte",
+        "canonical": "#14214a",
         "tonalRamp": [
-          "#133927",
-          "#236747",
-          "#329566",
-          "#44c085",
-          "#72cfa3",
-          "#a0dfc1",
-          "#c6ecda",
-          "#ecf9f3"
+          "#070b16",
+          "#1b2339",
+          "#344164",
+          "#4d5f8d",
+          "#7182ad",
+          "#97a4c4",
+          "#c2cadd",
+          "#eceef4"
         ]
       },
-      "einband-tief": {
+      "blau": {
         "role": "primary",
-        "displayName": "Einband tief",
-        "canonical": "#153f2b",
+        "displayName": "Kobaltblau",
+        "canonical": "#254ddd",
         "tonalRamp": [
-          "#133927",
-          "#226746",
-          "#329566",
-          "#44c185",
-          "#71d0a3",
-          "#9fdfc1",
-          "#c6ecda",
-          "#ecf9f3"
-        ]
-      },
-      "einband-hell": {
-        "role": "primary",
-        "displayName": "Einband hell",
-        "canonical": "#d6e6d8",
-        "tonalRamp": [
-          "#1d301f",
-          "#345638",
-          "#4b7c51",
-          "#64a06b",
-          "#8ab88f",
-          "#b0cfb4",
-          "#cfe2d2",
-          "#eff5f0"
-        ]
-      },
-      "stempel": {
-        "role": "secondary",
-        "displayName": "Stempelviolett",
-        "canonical": "#5a2ca0",
-        "tonalRamp": [
-          "#22103c",
-          "#3d1e6c",
-          "#582b9c",
-          "#733bc9",
-          "#966bd6",
-          "#b89be3",
-          "#d4c3ee",
-          "#f1ebfa"
+          "#020728",
+          "#081a5d",
+          "#16339e",
+          "#244cdc",
+          "#4b79f5",
+          "#7ba1fb",
+          "#b2caff",
+          "#e7efff"
         ]
       },
       "gelb": {
-        "role": "tertiary",
-        "displayName": "Zulagen-Gelb",
-        "canonical": "#f2b705",
+        "role": "secondary",
+        "displayName": "Gelb",
+        "canonical": "#ffb817",
         "tonalRamp": [
-          "#4b3902",
-          "#876603",
-          "#c39304",
-          "#fabe0a",
-          "#fbce46",
-          "#fcde82",
-          "#fdebb4",
-          "#fef8e6"
+          "#160700",
+          "#3a1c00",
+          "#663500",
+          "#904f00",
+          "#b07600",
+          "#c79d54",
+          "#dfc79f",
+          "#f5ede1"
         ]
       },
-      "gelb-hell": {
-        "role": "tertiary",
-        "displayName": "Gelb hell",
-        "canonical": "#ffe48a",
+      "violett": {
+        "role": "secondary",
+        "displayName": "Violett",
+        "canonical": "#9045c0",
         "tonalRamp": [
-          "#4c3b00",
-          "#8a6a00",
-          "#c79900",
-          "#ffc505",
-          "#ffd342",
-          "#ffe280",
-          "#ffedb2",
-          "#fff9e5"
-        ]
-      },
-      "rot": {
-        "role": "tertiary",
-        "displayName": "Tomatenrot (Verlust)",
-        "canonical": "#c4281a",
-        "tonalRamp": [
-          "#440e09",
-          "#7a1910",
-          "#b02417",
-          "#e23222",
-          "#e96458",
-          "#f0968e",
-          "#f6c0bb",
-          "#fceae8"
-        ]
-      },
-      "seite": {
-        "role": "neutral",
-        "displayName": "Seite",
-        "canonical": "#eef3ea",
-        "tonalRamp": [
-          "#25311c",
-          "#435832",
-          "#607f48",
-          "#7ea460",
-          "#9eba87",
-          "#bdd1ae",
-          "#d8e3ce",
-          "#f2f6ef"
-        ]
-      },
-      "seite-tief": {
-        "role": "neutral",
-        "displayName": "Seite tief",
-        "canonical": "#dfe9da",
-        "tonalRamp": [
-          "#23301d",
-          "#3f5633",
-          "#5b7d4a",
-          "#77a262",
-          "#99b989",
-          "#bacfaf",
-          "#d6e2cf",
-          "#f1f5ef"
+          "#13031d",
+          "#330f48",
+          "#5a217d",
+          "#8034af",
+          "#a162cc",
+          "#bb8fdc",
+          "#d8bfec",
+          "#f3ebf9"
         ]
       },
       "papier": {
         "role": "neutral",
         "displayName": "Papier",
-        "canonical": "#fbfcf8",
+        "canonical": "#fffaf0",
         "tonalRamp": [
-          "#2e3617",
-          "#536029",
-          "#778b3c",
-          "#9bb450",
-          "#b4c67b",
-          "#ccd9a6",
-          "#e0e8c9",
-          "#f5f7ed"
+          "#0c0b09",
+          "#262420",
+          "#45423c",
+          "#646057",
+          "#87837b",
+          "#a7a49e",
+          "#cccac7",
+          "#efeeed"
+        ]
+      },
+      "sekundaer": {
+        "role": "neutral",
+        "displayName": "Schiefer",
+        "canonical": "#4a506a",
+        "tonalRamp": [
+          "#090b11",
+          "#202330",
+          "#3d4155",
+          "#595f7a",
+          "#7c829a",
+          "#9fa4b6",
+          "#c7cad5",
+          "#edeef2"
         ]
       },
       "linie": {
         "role": "neutral",
-        "displayName": "Linie",
-        "canonical": "rgb(31 92 63 / .28)"
-      },
-      "tinte": {
-        "role": "neutral",
-        "displayName": "Tinte",
-        "canonical": "#161616",
+        "displayName": "Sand",
+        "canonical": "#cfc7bc",
         "tonalRamp": [
-          "#262626",
-          "#454545",
-          "#636363",
-          "#828282",
-          "#a1a1a1",
-          "#bfbfbf",
-          "#d9d9d9",
-          "#f2f2f2"
+          "#0c0b09",
+          "#27231f",
+          "#47413a",
+          "#665f56",
+          "#898279",
+          "#a9a49d",
+          "#cdcac6",
+          "#efeeed"
         ]
       },
-      "tinte-weich": {
+      "hell": {
         "role": "neutral",
-        "displayName": "Tinte weich",
-        "canonical": "#3a4a40",
+        "displayName": "Hellblau",
+        "canonical": "#edf0fc",
         "tonalRamp": [
-          "#222b25",
-          "#3d4d43",
-          "#577060",
-          "#73917e",
-          "#95ac9e",
-          "#b8c7bd",
-          "#d4ddd8",
-          "#f1f4f2"
+          "#0a0b0d",
+          "#232428",
+          "#404249",
+          "#5d606a",
+          "#80838c",
+          "#a2a4ab",
+          "#c9cace",
+          "#eeeef0"
+        ]
+      },
+      "marker": {
+        "role": "neutral",
+        "displayName": "Hellgelb",
+        "canonical": "#ffe4a2",
+        "tonalRamp": [
+          "#100a01",
+          "#2e2204",
+          "#52400d",
+          "#755d1a",
+          "#96814b",
+          "#b3a37d",
+          "#d3cab4",
+          "#f1eee7"
+        ]
+      },
+      "verlust": {
+        "role": "tertiary",
+        "displayName": "Verlustrot",
+        "canonical": "#a62232",
+        "tonalRamp": [
+          "#1c0203",
+          "#460910",
+          "#791722",
+          "#ab2736",
+          "#cb5a5e",
+          "#de8a89",
+          "#efbcba",
+          "#fbeae9"
+        ]
+      },
+      "gewinn": {
+        "role": "tertiary",
+        "displayName": "Gewinngrün",
+        "canonical": "#006746",
+        "tonalRamp": [
+          "#00180f",
+          "#003323",
+          "#004f36",
+          "#006746",
+          "#338968",
+          "#65aa8c",
+          "#9ad1b9",
+          "#e2f6ec"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Titel",
-        "purpose": "Gestreckter Versaltitel im Einband."
+        "displayName": "Einstiegsfrage",
+        "purpose": "Zweizeilige Frage auf dem Handy."
+      },
+      "display-gross": {
+        "displayName": "Einstiegsfrage ab 60rem",
+        "purpose": "Frage links vom Plan."
       },
       "headline": {
-        "displayName": "Überschrift",
-        "purpose": "Posten-Überschriften."
-      },
-      "headline-gross": {
-        "displayName": "Auftaktfrage",
-        "purpose": "Große Frage im ersten Viewport."
+        "displayName": "Kapitel",
+        "purpose": "Titel der aktiven Haltestelle."
       },
       "title": {
-        "displayName": "Titel klein",
-        "purpose": "Kastenköpfe, Konditionsbegriffe, Feldbeschriftungen, Studi-Summary."
+        "displayName": "Untertitel",
+        "purpose": "Weitere Frage im selben Kapitel."
+      },
+      "ziel": {
+        "displayName": "Ziel",
+        "purpose": "Name der Strecke im Einstieg."
       },
       "body": {
-        "displayName": "Fließtext",
-        "purpose": "Lesespalte bis 66ch."
+        "displayName": "Lesetext",
+        "purpose": "Erklärung in der Lesespalte."
       },
-      "body-vorspann": {
+      "vorspann": {
         "displayName": "Vorspann",
-        "purpose": "Einleitender Absatz."
+        "purpose": "Frage zum Beispiel."
       },
       "label": {
-        "displayName": "Label",
-        "purpose": "Bildunterschriften, Quellen, Einheiten, Legenden."
-      },
-      "label-spalte": {
-        "displayName": "Spaltenkopf",
-        "purpose": "Versal-Köpfe der Buchungstabellen."
+        "displayName": "Beschriftung",
+        "purpose": "Quellen, Hilfen und Legenden."
       },
       "zahl": {
-        "displayName": "Zahl",
-        "purpose": "Nur Zahlen, Tabellenziffern."
+        "displayName": "Reglerwert",
+        "purpose": "Zahl und Einheit über der Spur."
+      },
+      "formel": {
+        "displayName": "Formel",
+        "purpose": "Gleichungen im aufgeklappten Abschnitt."
       }
     },
     "shadows": [
       {
-        "name": "knopf",
-        "value": "0 6px 14px -6px rgb(21 63 43 / .55)",
-        "purpose": "Nur primärer Knopf."
-      },
-      {
-        "name": "reglerknopf",
-        "value": "0 2px 5px rgb(21 63 43 / .35)",
-        "purpose": "Nur Daumen der Schieberegler."
+        "name": "fokus",
+        "value": "0 0 0 3px var(--gelb)",
+        "purpose": "Gelber Innenring unter der äußeren Kontur in Tinte."
       }
     ],
     "motion": [
       {
-        "name": "ease",
-        "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Einzige Kurve für Übergänge und Animationen."
+        "name": "anlegen",
+        "value": "0.55s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Zeichnet den Weg der Ersparnis bei erlaubter Bewegung."
       },
       {
-        "name": "druck",
-        "value": "druck .55s var(--ease)",
-        "purpose": "Stempel setzt sich nach jeder Neuberechnung: aus scale(1.45) rotate(-12deg) blur(2px) über scale(.96) auf rotate(-7deg), Deckkraft .88. Bei reduced motion aus."
+        "name": "ertrag",
+        "value": "0.35s ease 0.2s both",
+        "purpose": "Blendet den Ertrag bei erlaubter Bewegung ein."
       },
       {
-        "name": "nachlauf",
-        "value": "nachlauf .32s var(--ease) both; delay calc(var(--zeile) * 45ms)",
-        "purpose": "Buchungszeilen laufen nach einer Rechnung gestaffelt ein (opacity 0, translateX(-.6rem)). Bei reduced motion aus."
-      },
-      {
-        "name": "zustand",
-        "value": ".2s–.25s var(--ease)",
-        "purpose": "Hover/Wahl an Register, Knopf, Segmentschalter, Studi-Winkel."
-      },
-      {
-        "name": "scroll",
-        "value": "scroll-behavior: smooth",
-        "purpose": "Sprünge zu Posten; bei reduced motion auto, auch im Skript."
+        "name": "risiko-pizza",
+        "value": "0.44s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Markiert bei erlaubter Bewegung den gewählten Verlauf."
       }
     ],
     "breakpoints": [
       {
-        "name": "mobil-eng",
-        "value": "max-width: 30rem"
+        "name": "Vereinfachte Risikoskala bis",
+        "value": "23rem"
       },
       {
-        "name": "kontobuch-karten",
-        "value": "max-width: 40rem"
+        "name": "Stufenwahl bis",
+        "value": "28rem"
       },
       {
-        "name": "schwund-4",
-        "value": "min-width: 40rem"
+        "name": "Ergebnisse bis",
+        "value": "34rem"
       },
       {
-        "name": "konditionen-zeile",
-        "value": "min-width: 48rem"
+        "name": "Vier Pizzen ab",
+        "value": "36rem"
       },
       {
-        "name": "randspalte",
-        "value": "min-width: 64rem"
+        "name": "Anbieter mobil bis",
+        "value": "48rem"
       },
       {
-        "name": "rechte-seite",
-        "value": "min-width: 68.75rem"
+        "name": "Zwei Spalten ab",
+        "value": "58rem"
+      },
+      {
+        "name": "Breiter Einstieg ab",
+        "value": "60rem"
+      },
+      {
+        "name": "Nur Kapitelnummern bis",
+        "value": "64rem"
+      },
+      {
+        "name": "Kapitelnamen ab",
+        "value": "64.01rem"
+      },
+      {
+        "name": "Kompakte Pizzabeschriftung von 58rem bis",
+        "value": "68rem"
       }
     ]
   },
   "components": [
     {
-      "name": "Knopf",
+      "name": "Linienplan",
+      "kind": "nav",
+      "refersTo": "linienplan",
+      "description": "Drei gleichrangige Ziele am Pizzaknoten.",
+      "html": "<div class=\"ds-demo\"><nav class=\"ds-linienplan\" aria-label=\"Einstiege\"><svg viewBox=\"0 0 390 156\" aria-hidden=\"true\"><g fill=\"none\" stroke-width=\"10\" stroke-linejoin=\"round\"><path stroke=\"var(--blau)\" d=\"M0 33H92L137 78H225L275 28H390\"/><path stroke=\"var(--gelb)\" d=\"M0 53H82L127 98H228Q245 98 245 112T228 126H83L56 153V156\"/><path stroke=\"var(--papier)\" stroke-width=\"18\" d=\"M139 118L158 137\"/><path stroke=\"var(--violett)\" d=\"M0 73H72L117 118H139L158 137L152 143H87L76 154V156\"/></g><g fill=\"var(--papier)\" stroke=\"currentColor\" stroke-width=\"4\"><circle cx=\"130\" cy=\"98\" r=\"8\"/><circle cx=\"325\" cy=\"28\" r=\"8\"/></g><g transform=\"translate(296 85) rotate(-17)\"><circle r=\"51\" fill=\"#ffbe40\" stroke=\"var(--tinte)\" stroke-width=\"4\"/><circle r=\"42\" fill=\"#ffde88\" stroke=\"#de7517\" stroke-width=\"3\"/><g fill=\"#a24d0a\"><circle r=\"8\" cx=\"-24\" cy=\"-13\"/><circle r=\"9\" cx=\"4\" cy=\"-24\"/><circle r=\"8\" cx=\"23\" cy=\"-3\"/><circle r=\"8\" cx=\"-13\" cy=\"18\"/><circle r=\"7\" cx=\"15\" cy=\"22\"/></g><path d=\"M-50 0H50M0 -50V50\" stroke=\"var(--tinte)\" stroke-width=\"2.5\"/><path fill=\"var(--tinte)\" d=\"M-23 -29Q-9 -34 -13 -14Q-23 -16 -23 -29M4 10Q-4 -1 9 -10Q15 -4 4 10\"/></g></svg><a href=\"#verschieben\"><svg class=\"ds-strecke\" viewBox=\"0 0 93 90\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path stroke=\"var(--gelb)\" d=\"M56 0V90\"/><path stroke=\"var(--violett)\" d=\"M76 0V90\"/><path stroke=\"var(--blau)\" d=\"M0 89L56 45\"/></svg><span>Erklärung<small>Schritt für Schritt verstehen</small></span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></a><a href=\"#rechner\"><svg class=\"ds-strecke\" viewBox=\"0 0 93 90\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path stroke=\"var(--gelb)\" d=\"M56 0V45H0\"/><path stroke=\"var(--violett)\" d=\"M76 0V90\"/></svg><span>Rechner<small>Deine Kaufkraft im Alter</small></span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></a><a href=\"#anbieter\"><svg class=\"ds-strecke\" viewBox=\"0 0 93 90\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path stroke=\"var(--violett)\" d=\"M76 0V11L42 45H0\"/></svg><span>Vergleich<small>Was kosten die Anbieter?</small></span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></a></nav></div>",
+      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--violett:#9045c0;--linie:#cfc7bc;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-linienplan { --halt: 14.359%; position: relative; isolation: isolate; } .ds-linienplan > svg { display: block; width: 100%; } .ds-linienplan a { display: flex; align-items: center; justify-content: space-between; position: relative; min-height: 5.7rem; color: inherit; text-decoration: none; padding: .8rem 5.65% .8rem 23.85%; background: linear-gradient(var(--linie) 0 0) 81% 100% / 70.5% 1px no-repeat; font-size: 1.7rem; line-height: 1.18; font-weight: 750; letter-spacing: -.025em; } .ds-linienplan a svg:last-child, .ds-weiter svg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; } .ds-linienplan small { display: block; font-size: .9375rem; line-height: 1.55; font-weight: 450; letter-spacing: 0; } .ds-linienplan a:first-of-type, .ds-bereiche a:first-child, .ds-kapitel li { --farbe: var(--blau); } .ds-linienplan a:nth-of-type(2), .ds-bereiche a:nth-child(2), .ds-kapitel li:nth-child(5) { --farbe: var(--gelb); } .ds-linienplan a:last-child, .ds-bereiche a:last-child, .ds-kapitel li:nth-child(n+6) { --farbe: var(--violett); } .ds-linienplan a::before { content: \"\"; position: absolute; top: 50%; left: var(--halt); transform: translate(-50%, -50%); z-index: 1; width: 9.5%; aspect-ratio: 1; background: radial-gradient(closest-side, var(--papier) 50%, var(--farbe) 54% 96%, transparent); } .ds-linienplan a:is(:hover, :focus-visible)::before { border-radius: 50%; background: var(--farbe); } .ds-linienplan a:is(:hover, :focus-visible) span { text-decoration: underline; } .ds-linienplan a:last-child { --halt: 10.77%; } .ds-strecke { position: absolute; inset: -0.5px auto auto 0; width: 23.85%; height: calc(100% + 1px); fill: none; stroke-width: 10; } .ds-linienplan{max-width:34rem}.ds-linienplan a{box-sizing:border-box}.ds-linienplan a:active span{text-decoration:underline}"
+    },
+    {
+      "name": "Kapitel und Standort",
+      "kind": "nav",
+      "refersTo": "halt",
+      "description": "Der fünfte Halt zeigt den Rechner. Mobil öffnet „Alle Kapitel“ die Übersicht.",
+      "html": "<div class=\"ds-demo\"><div class=\"ds-weg\"><nav aria-label=\"Bereiche\" class=\"ds-bereiche\"><a href=\"#verschieben\">Erklärung</a><a aria-current=\"location\" href=\"#rechner\">Rechner</a><a href=\"#anbieter\">Vergleich</a></nav><nav aria-label=\"Kapitel\" class=\"ds-kapitel\"><ol><li><a href=\"#verschieben\"><b>1</b> <span>Warum investieren?</span></a></li><li><a href=\"#inflation\"><b>2</b> <span>Inflation</span></a></li><li><a href=\"#risiko\"><b>3</b> <span>Risiko</span></a></li><li><a href=\"#zulage\"><b>4</b> <span>Depot &amp; Zulage</span></a></li><li><a aria-current=\"step\" href=\"#rechner\"><b>5</b> <span>Rechner</span></a></li><li><a href=\"#anbieter\"><b>6</b> <span>Anbieter</span></a></li><li><a href=\"#achten\"><b>7</b> <span>Worauf achten?</span></a></li></ol></nav></div></div>",
+      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--violett:#9045c0;--linie:#cfc7bc;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-linienplan a:first-of-type, .ds-bereiche a:first-child, .ds-kapitel li { --farbe: var(--blau); } .ds-linienplan a:nth-of-type(2), .ds-bereiche a:nth-child(2), .ds-kapitel li:nth-child(5) { --farbe: var(--gelb); } .ds-linienplan a:last-child, .ds-bereiche a:last-child, .ds-kapitel li:nth-child(n+6) { --farbe: var(--violett); } .ds-bereiche, .ds-kapitel ol, .ds-weiter { display: flex; align-items: center; justify-content: space-between; } .ds-bereiche { border-bottom: 1px solid var(--linie); } .ds-bereiche a, .ds-kapitel a, .ds-weiter a { color: inherit; text-decoration: none; font-weight: 670; } .ds-bereiche a { padding-block: .85rem .55rem; border-bottom: .35rem solid transparent; } .ds-bereiche a:is([aria-current], :hover) { border-color: var(--farbe); } .ds-kapitel ol { padding: 1rem 0 0; list-style: none; } .ds-kapitel li { flex: 1; position: relative; } .ds-kapitel li:not(:last-child)::before { content: \"\"; position: absolute; top: 1.25rem; left: 50%; height: .35rem; background: var(--farbe); width: 100%; } .ds-kapitel a { position: relative; display: grid; justify-items: center; padding-block: .3rem; gap: .35rem; } .ds-kapitel b { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: .22rem solid var(--farbe); background: var(--papier); line-height: 1; } .ds-kapitel a:is([aria-current], :hover) b { color: var(--papier); background: var(--tinte); } .ds-kapitel [aria-current] b { outline: 2px solid var(--tinte); outline-offset: 2px; } .ds-kapitel [aria-current] span { font-weight: 800; } @media (max-width: 28rem) { .ds-stufenwahl { font-size: .875rem; } .ds-kapitel b { width: 2rem; height: 2rem; } .ds-kapitel li:not(:last-child)::before { top: 1.13rem; } } .ds-kapitel ol{margin:0}.ds-kapitel b{box-sizing:border-box}.ds-kapitel span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden;white-space:nowrap}.ds-kapitel a:active b{background:var(--tinte);color:var(--papier)}"
+    },
+    {
+      "name": "Selbst rechnen",
       "kind": "button",
       "refersTo": "knopf",
-      "description": "Einzige primäre Aktion, grüne Pille in breiter Versal-Archivo.",
-      "html": "<a class=\"ds-knopf\" href=\"#\">Selbst rechnen</a>",
-      "css": ":root{--einband:#1f5c3f;--einband-tief:#153f2b;--einband-hell:#d6e6d8;--seite:#eef3ea;--seite-tief:#dfe9da;--linie:rgb(31 92 63 / .28);--tinte:#161616;--tinte-weich:#3a4a40;--stempel:#5a2ca0;--rot:#c4281a;--gelb:#f2b705;--gelb-hell:#ffe48a;--papier:#fbfcf8;--display:\"Archivo\",\"Arial Narrow\",sans-serif;--text:\"Source Serif 4\",Georgia,serif;--zahl:\"JetBrains Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-knopf{display:inline-block;padding:.9rem 1.5rem;border-radius:999px;background:var(--einband);color:var(--papier);text-decoration:none;font-family:var(--display);font-stretch:118%;font-weight:800;font-size:1rem;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 6px 14px -6px rgb(21 63 43 / .55);transition:transform .2s var(--ease),background .2s var(--ease)} .ds-knopf:hover{background:var(--einband-tief);transform:translateY(-2px)} .ds-knopf:focus-visible{outline:3px solid var(--stempel);outline-offset:3px}"
+      "description": "Direkter Weg zum Rechner.",
+      "html": "<div class=\"ds-demo\"><a class=\"ds-knopf\" href=\"#rechner\">Selbst rechnen</a></div>",
+      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-weiter a, .ds-knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; gap: .35rem; line-height: 1.25; } #vor, .ds-knopf { background: var(--tinte); color: var(--papier); padding: .8rem 1rem; font-weight: 700; text-decoration: none; } #vor:hover, .ds-knopf:hover { background: var(--blau); } .ds-knopf{box-sizing:border-box}.ds-knopf:active{background:var(--blau)}"
     },
     {
-      "name": "Register",
-      "kind": "nav",
-      "refersTo": "register-reiter",
-      "description": "Sprungleiste der Posten am Einband, Reiter hängen unten gerundet.",
-      "html": "<nav class=\"ds-einband\"><ol class=\"ds-register\"><li><a href=\"#\"><b>1</b> Was ist das?</a></li><li><a href=\"#\" aria-current=\"true\"><b>2</b> Verschieben</a></li><li><a href=\"#\"><b>3</b> Inflation</a></li></ol></nav>",
-      "css": ":root{--einband:#1f5c3f;--einband-tief:#153f2b;--einband-hell:#d6e6d8;--seite:#eef3ea;--seite-tief:#dfe9da;--linie:rgb(31 92 63 / .28);--tinte:#161616;--tinte-weich:#3a4a40;--stempel:#5a2ca0;--rot:#c4281a;--gelb:#f2b705;--gelb-hell:#ffe48a;--papier:#fbfcf8;--display:\"Archivo\",\"Arial Narrow\",sans-serif;--text:\"Source Serif 4\",Georgia,serif;--zahl:\"JetBrains Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-einband{background:var(--einband);border-top:2px solid var(--einband-tief)} .ds-register{list-style:none;margin:0;padding:0 1.25rem;display:flex;gap:.35rem} .ds-register a{display:flex;align-items:baseline;gap:.45rem;padding:.7rem .95rem .65rem;font-family:var(--display);font-weight:500;font-size:.95rem;color:var(--seite);text-decoration:none;border-radius:0 0 6px 6px;background:rgb(255 255 255 / .06);transition:background .25s var(--ease),color .25s var(--ease)} .ds-register b{font-family:var(--zahl);font-weight:700;color:var(--gelb-hell)} .ds-register a:hover,.ds-register a[aria-current=\"true\"]{background:var(--seite);color:var(--einband)} .ds-register a:hover b,.ds-register a[aria-current=\"true\"] b{color:var(--stempel)} .ds-register a:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}"
+      "name": "Rückweg",
+      "kind": "button",
+      "refersTo": "zurueck",
+      "description": "Link zum vorigen Kapitel.",
+      "html": "<div class=\"ds-demo\"><div class=\"ds-weiter\"><a id=\"zurueck\" href=\"#zulage\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg><span>Zulage</span></a></div></div>",
+      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--gelb:#ffb817;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-linienplan a svg:last-child, .ds-weiter svg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; } .ds-bereiche a, .ds-kapitel a, .ds-weiter a { color: inherit; text-decoration: none; font-weight: 670; } .ds-weiter a, .ds-knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; gap: .35rem; line-height: 1.25; } #zurueck svg { transform: rotate(180deg); } #zurueck:hover { text-decoration: underline; } #zurueck:active{text-decoration:underline}"
     },
     {
-      "name": "Buchung",
-      "kind": "custom",
-      "refersTo": "buchung-zelle",
-      "description": "Buchungstabelle mit Mono-Zahlen, gelber Zulagen-Spalte und Doppellinie über der Summe.",
-      "html": "<table class=\"ds-buchung\"><thead><tr><th>Jahr</th><th>Einzahlung</th><th>Zulage</th><th>Stand real</th></tr></thead><tbody><tr><td>2027</td><td>180</td><td class=\"ds-gelb\">+54</td><td>237</td></tr><tr><td>2028</td><td>180</td><td class=\"ds-gelb\">+54</td><td>476</td></tr><tr class=\"ds-summe\"><td>2056</td><td>180</td><td class=\"ds-gelb\">+54</td><td>≈ 7.912</td></tr></tbody></table>",
-      "css": ":root{--einband:#1f5c3f;--einband-tief:#153f2b;--einband-hell:#d6e6d8;--seite:#eef3ea;--seite-tief:#dfe9da;--linie:rgb(31 92 63 / .28);--tinte:#161616;--tinte-weich:#3a4a40;--stempel:#5a2ca0;--rot:#c4281a;--gelb:#f2b705;--gelb-hell:#ffe48a;--papier:#fbfcf8;--display:\"Archivo\",\"Arial Narrow\",sans-serif;--text:\"Source Serif 4\",Georgia,serif;--zahl:\"JetBrains Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-buchung{border-collapse:collapse;font-family:var(--zahl);font-size:.95rem;font-variant-numeric:tabular-nums;background:var(--papier);border:2px solid var(--einband)} .ds-buchung th{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-align:right;padding:.6rem .8rem;color:var(--einband);border-bottom:2px solid var(--einband)} .ds-buchung td{text-align:right;padding:.55rem .8rem;border-bottom:1px solid var(--linie)} .ds-buchung th:first-child,.ds-buchung td:first-child{text-align:left} .ds-buchung tbody tr:nth-child(even)>*{background:rgb(31 92 63 / .035)} .ds-buchung .ds-gelb{background:linear-gradient(transparent 18%,var(--gelb-hell) 18%,var(--gelb-hell) 82%,transparent 82%)!important} .ds-summe td{font-weight:700;border-top:3px double var(--einband);font-size:1.05rem}"
-    },
-    {
-      "name": "Stempel",
-      "kind": "custom",
-      "refersTo": "stempel",
-      "description": "Schräger violetter Prüfstempel mit Druckmoment nach jeder Rechnung.",
-      "html": "<p class=\"ds-stempel\">Gerechnet 21.12.2026<br><small>in Pizzen</small></p>",
-      "css": ":root{--einband:#1f5c3f;--einband-tief:#153f2b;--einband-hell:#d6e6d8;--seite:#eef3ea;--seite-tief:#dfe9da;--linie:rgb(31 92 63 / .28);--tinte:#161616;--tinte-weich:#3a4a40;--stempel:#5a2ca0;--rot:#c4281a;--gelb:#f2b705;--gelb-hell:#ffe48a;--papier:#fbfcf8;--display:\"Archivo\",\"Arial Narrow\",sans-serif;--text:\"Source Serif 4\",Georgia,serif;--zahl:\"JetBrains Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-stempel{display:inline-block;margin:1rem;padding:.55rem 1rem .5rem;text-align:center;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:.82rem;line-height:1.15;letter-spacing:.08em;text-transform:uppercase;color:var(--stempel);border:3px solid var(--stempel);border-radius:6px;transform:rotate(-7deg);mix-blend-mode:multiply;opacity:.88;animation:ds-druck .55s var(--ease)} .ds-stempel small{font-family:var(--zahl);font-stretch:100%;font-weight:400;letter-spacing:.04em;font-size:.72rem} .ds-stempel:hover{animation:ds-druck .55s var(--ease)} @keyframes ds-druck{0%{transform:rotate(-12deg) scale(1.45);opacity:0;filter:blur(2px)}60%{transform:rotate(-6deg) scale(.96);opacity:.95;filter:blur(0)}100%{transform:rotate(-7deg) scale(1);opacity:.88}} @media (prefers-reduced-motion:reduce){.ds-stempel{animation:none}}"
-    },
-    {
-      "name": "Posten",
-      "kind": "chip",
-      "refersTo": "posten",
-      "description": "Abschnittsnummer als gedrehter violetter Kreisstempel.",
-      "html": "<p class=\"ds-posten\">3</p>",
-      "css": ":root{--einband:#1f5c3f;--einband-tief:#153f2b;--einband-hell:#d6e6d8;--seite:#eef3ea;--seite-tief:#dfe9da;--linie:rgb(31 92 63 / .28);--tinte:#161616;--tinte-weich:#3a4a40;--stempel:#5a2ca0;--rot:#c4281a;--gelb:#f2b705;--gelb-hell:#ffe48a;--papier:#fbfcf8;--display:\"Archivo\",\"Arial Narrow\",sans-serif;--text:\"Source Serif 4\",Georgia,serif;--zahl:\"JetBrains Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-posten{font-family:var(--zahl);font-weight:700;font-size:1.3rem;line-height:1;color:var(--stempel);display:inline-flex;align-items:center;justify-content:center;width:3.6rem;height:3.6rem;border:2px solid var(--stempel);border-radius:50%;transform:rotate(-8deg);margin:0}"
-    },
-    {
-      "name": "Studi-Kasten",
-      "kind": "card",
-      "refersTo": "studi-kasten",
-      "description": "Aufklappbarer Kasten für Studierende mit Formel und Vorlesungsverweis.",
-      "html": "<details class=\"ds-studi\" open><summary>Für Studierende: nominal und real</summary><div><p class=\"ds-formel\">(1 + <var>r</var>) = (1 + <var>r</var><sub>real</sub>) · (1 + <var>π</var>)</p><p class=\"ds-vorlesung\">Vorlesung: Investition und Finanzierung (BSc)</p></div></details>",
-      "css": ":root{--einband:#1f5c3f;--einband-tief:#153f2b;--einband-hell:#d6e6d8;--seite:#eef3ea;--seite-tief:#dfe9da;--linie:rgb(31 92 63 / .28);--tinte:#161616;--tinte-weich:#3a4a40;--stempel:#5a2ca0;--rot:#c4281a;--gelb:#f2b705;--gelb-hell:#ffe48a;--papier:#fbfcf8;--display:\"Archivo\",\"Arial Narrow\",sans-serif;--text:\"Source Serif 4\",Georgia,serif;--zahl:\"JetBrains Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-studi{max-width:66ch;border:2px solid var(--stempel);border-radius:6px;background:var(--papier);font-family:var(--text);color:var(--tinte)} .ds-studi summary{cursor:pointer;list-style:none;padding:.85rem 1.1rem;display:flex;align-items:center;gap:.75rem;font-family:var(--display);font-weight:800;font-stretch:112%;font-size:.95rem;color:var(--stempel)} .ds-studi summary::-webkit-details-marker{display:none} .ds-studi summary::before{content:\"\";flex:none;width:.65rem;height:.65rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .25s var(--ease)} .ds-studi[open] summary::before{transform:rotate(45deg)} .ds-studi summary:focus-visible{outline:3px solid var(--stempel);outline-offset:3px} .ds-studi>div{padding:1rem 1.1rem;border-top:1px dashed var(--stempel)} .ds-formel{font-size:1.1rem;padding:.7rem 1rem;background:rgb(90 44 160 / .06);border-radius:4px} .ds-formel var{font-style:italic} .ds-vorlesung{font-family:var(--display);font-weight:500;font-size:.85rem;color:var(--stempel);margin:0}"
-    },
-    {
-      "name": "Rechner-Feld mit Regler",
+      "name": "Regler",
       "kind": "input",
-      "refersTo": "eingaben",
-      "description": "Feld mit Archivo-Beschriftung, Mono-Wert und gelbem Reglerdaumen auf grüner Spur.",
-      "html": "<div class=\"ds-eingaben\"><div class=\"ds-feld\"><div class=\"ds-kopf\"><label for=\"ds-r\">Sparrate pro Monat</label><output>150 €</output></div><input id=\"ds-r\" type=\"range\" min=\"5\" max=\"300\" value=\"150\" style=\"--fuell:50%\"></div></div>",
-      "css": ":root{--einband:#1f5c3f;--einband-tief:#153f2b;--einband-hell:#d6e6d8;--seite:#eef3ea;--seite-tief:#dfe9da;--linie:rgb(31 92 63 / .28);--tinte:#161616;--tinte-weich:#3a4a40;--stempel:#5a2ca0;--rot:#c4281a;--gelb:#f2b705;--gelb-hell:#ffe48a;--papier:#fbfcf8;--display:\"Archivo\",\"Arial Narrow\",sans-serif;--text:\"Source Serif 4\",Georgia,serif;--zahl:\"JetBrains Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-eingaben{padding:1.5rem;background:var(--papier);border:2px solid var(--einband);border-radius:6px} .ds-feld{display:grid;gap:.45rem} .ds-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-family:var(--display);font-weight:800;font-stretch:105%;font-size:.95rem} .ds-kopf output{font-family:var(--zahl);font-weight:700;color:var(--einband)} .ds-feld input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2.25rem;background:transparent;margin:0;cursor:pointer} .ds-feld input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(var(--einband),var(--einband)) 0/var(--fuell,50%) 100% no-repeat,var(--seite-tief);border-radius:2px} .ds-feld input[type=range]::-moz-range-track{height:4px;background:var(--seite-tief);border-radius:2px} .ds-feld input[type=range]::-moz-range-progress{height:4px;background:var(--einband);border-radius:2px} .ds-feld input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.6rem;height:1.6rem;margin-top:-.7rem;border-radius:50%;background:var(--gelb);border:3px solid var(--einband);box-shadow:0 2px 5px rgb(21 63 43 / .35)} .ds-feld input[type=range]::-moz-range-thumb{width:1.2rem;height:1.2rem;border-radius:50%;background:var(--gelb);border:3px solid var(--einband);box-shadow:0 2px 5px rgb(21 63 43 / .35)} .ds-feld input[type=range]:focus-visible{outline:3px solid var(--stempel);outline-offset:0}"
+      "refersTo": "regler",
+      "description": "Beispiel mit 2,5 % Inflation.",
+      "html": "<div class=\"ds-demo\"><div class=\"ds-feld\"><div class=\"ds-feld-kopf\"><label for=\"e-inflation\">Erwartete Inflation</label> <output data-zeige=\"inflation\" for=\"e-inflation\">2,5 %</output></div><input id=\"e-inflation\" max=\"6\" min=\"0\" name=\"inflation\" step=\"0.5\" style=\"--fuell:41.6667%\" type=\"range\" value=\"2.5\"/></div></div>",
+      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--linie:#cfc7bc;--schrift:Archivo, Arial, sans-serif;--zahl:\"JetBrains Mono\", monospace;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-konditionen > div, .ds-huerde > div, .ds-kennzahlen > div, .ds-feld-kopf, .ds-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; } .ds-feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; } output { color: var(--blau); font: 700 1rem var(--zahl); white-space: nowrap; } input[type=range] { --spur: linear-gradient(to right, var(--blau) var(--fuell, 0%), var(--linie) 0); display: block; appearance: none; background: var(--spur) center / 100% .4rem no-repeat; height: 2.75rem; width: 100%; margin: 0; } input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: .35rem solid var(--tinte); background: var(--gelb); } input[type=range]::-moz-range-thumb { width: .9rem; height: .9rem; border-radius: 50%; border: .35rem solid var(--tinte); background: var(--gelb); } .ds-feld input:is(:hover,:active){cursor:pointer}"
     },
     {
-      "name": "Segmentschalter Aktienanteil",
+      "name": "Stufenwahl",
       "kind": "input",
-      "refersTo": "stufenwahl-aktiv",
-      "description": "Fünf Stufen in Mono, gewählte Stufe grün gefüllt.",
-      "html": "<div class=\"ds-stufen\"><label><input type=\"radio\" name=\"ds-q\"><span>0 %</span></label><label><input type=\"radio\" name=\"ds-q\"><span>25 %</span></label><label><input type=\"radio\" name=\"ds-q\"><span>50 %</span></label><label><input type=\"radio\" name=\"ds-q\" checked><span>75 %</span></label><label><input type=\"radio\" name=\"ds-q\"><span>100 %</span></label></div>",
-      "css": ":root{--einband:#1f5c3f;--einband-tief:#153f2b;--einband-hell:#d6e6d8;--seite:#eef3ea;--seite-tief:#dfe9da;--linie:rgb(31 92 63 / .28);--tinte:#161616;--tinte-weich:#3a4a40;--stempel:#5a2ca0;--rot:#c4281a;--gelb:#f2b705;--gelb-hell:#ffe48a;--papier:#fbfcf8;--display:\"Archivo\",\"Arial Narrow\",sans-serif;--text:\"Source Serif 4\",Georgia,serif;--zahl:\"JetBrains Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-stufen{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--einband);border-radius:6px;overflow:hidden;background:var(--papier)} .ds-stufen label{position:relative} .ds-stufen input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer} .ds-stufen span{display:block;text-align:center;padding:.55rem 0;font-family:var(--zahl);font-size:.85rem;border-left:1px solid var(--linie);transition:background .2s var(--ease),color .2s var(--ease)} .ds-stufen label:first-child span{border-left:0} .ds-stufen label:hover span{background:var(--seite)} .ds-stufen input:checked+span{background:var(--einband);color:var(--papier);font-weight:700} .ds-stufen input:focus-visible+span{outline:3px solid var(--stempel);outline-offset:-3px}"
+      "refersTo": "stufenwahl",
+      "description": "Die Aktienquote hat fünf Stufen.",
+      "html": "<div class=\"ds-demo\"><fieldset class=\"ds-feld ds-stufen\"><legend>Aktienanteil</legend><div class=\"ds-stufenwahl\"><label><input name=\"aktienquote\" type=\"radio\" value=\"0\"/><span>0 %</span></label><label><input name=\"aktienquote\" type=\"radio\" value=\"0.25\"/><span>25 %</span></label><label><input name=\"aktienquote\" type=\"radio\" value=\"0.5\"/><span>50 %</span></label><label><input checked=\"\" name=\"aktienquote\" type=\"radio\" value=\"0.75\"/><span>75 %</span></label><label><input name=\"aktienquote\" type=\"radio\" value=\"1\"/><span>100 %</span></label></div></fieldset></div>",
+      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--gelb:#ffb817;--hell:#edf0fc;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-unsichtbar, .ds-sprung:not(:focus), .ds-stufenwahl input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .ds-feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; } legend { padding: 0; margin-bottom: .45rem; } .ds-stufenwahl { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; border: 1px solid; } .ds-stufenwahl span { display: grid; place-items: center; text-align: center; min-height: 2.85rem; height: 100%; line-height: 1.2; padding: .5rem .1rem; cursor: pointer; } .ds-stufenwahl label + label { border-left: 1px solid; } .ds-stufenwahl label:hover { background: var(--hell); } .ds-stufenwahl input:checked + span { background: var(--tinte); color: var(--papier); font-weight: 720; } .ds-stufenwahl input:focus-visible + span { position: relative; } @media (max-width: 28rem) { .ds-stufenwahl { font-size: .875rem; } .ds-kapitel b { width: 2rem; height: 2rem; } .ds-kapitel li:not(:last-child)::before { top: 1.13rem; } } .ds-feld{margin:0}.ds-stufenwahl span{box-sizing:border-box}.ds-stufenwahl label:active{background:var(--hell)}"
     },
     {
-      "name": "Hürden auf der gelben Seite",
-      "kind": "card",
-      "refersTo": "huerde-mit",
-      "description": "Nötige Rendite ohne, mit Zulage und mit Kosten auf vollgelbem Grund.",
-      "html": "<div class=\"ds-gelbseite\"><dl class=\"ds-huerde\"><div><dt>ohne Zulage</dt><dd>3,1 %</dd></div><div class=\"ds-mit\"><dt>mit Zulage</dt><dd>2,1 %</dd></div><div class=\"ds-teuer\"><dt>mit Zulage, aber 1 % Kosten</dt><dd>3,0 %</dd></div></dl></div>",
-      "css": ":root{--einband:#1f5c3f;--einband-tief:#153f2b;--einband-hell:#d6e6d8;--seite:#eef3ea;--seite-tief:#dfe9da;--linie:rgb(31 92 63 / .28);--tinte:#161616;--tinte-weich:#3a4a40;--stempel:#5a2ca0;--rot:#c4281a;--gelb:#f2b705;--gelb-hell:#ffe48a;--papier:#fbfcf8;--display:\"Archivo\",\"Arial Narrow\",sans-serif;--text:\"Source Serif 4\",Georgia,serif;--zahl:\"JetBrains Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-gelbseite{background:var(--gelb);padding:2rem;color:var(--tinte)} .ds-huerde{margin:0;display:grid;gap:.8rem} .ds-huerde>div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.9rem 1.2rem;background:var(--papier);border:2px solid var(--tinte);border-radius:4px} .ds-huerde dt{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:1rem} .ds-huerde dd{margin:0;white-space:nowrap;font-family:var(--zahl);font-weight:700;font-size:2rem;line-height:1} .ds-huerde .ds-mit{background:var(--einband);color:var(--papier);border-color:var(--einband)} .ds-huerde .ds-teuer dd{color:var(--rot)}"
+      "name": "Kinder mit Kindergeld",
+      "kind": "input",
+      "refersTo": "auswahl",
+      "description": "Eine native Liste legt die Anzahl fest.",
+      "html": "<div class=\"ds-demo\"><div class=\"ds-feld ds-zeile\"><label for=\"e-kinder\">Kinder mit Kindergeld</label><select id=\"e-kinder\" name=\"kinder\"><option value=\"0\">keine</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option></select></div></div>",
+      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--gelb:#ffb817;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-konditionen > div, .ds-huerde > div, .ds-kennzahlen > div, .ds-feld-kopf, .ds-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; } .ds-feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; } .ds-zeile { align-items: center; } select { border: 1px solid; padding: .55rem; background: var(--papier); min-width: 5rem; } .ds-zeile select:is(:hover,:active){cursor:pointer}"
+    },
+    {
+      "name": "Depotentwicklung",
+      "kind": "custom",
+      "refersTo": "buchung",
+      "description": "Zulagen und letzte Zeile im Depotauszug.",
+      "html": "<div class=\"ds-demo\"><figure aria-labelledby=\"auszug-titel\" class=\"ds-auszug\"><figcaption id=\"auszug-titel\">Auszug: 150 € im Monat, 75 % Aktien, mittlerer Verlauf, in Pizzen</figcaption><table class=\"ds-buchung\" id=\"auszug\"><thead><tr><th scope=\"col\">Jahr</th><th scope=\"col\">Einzahlung</th><th scope=\"col\">Zulage</th><th scope=\"col\">Stand real*</th></tr></thead><tbody><tr><td>2027</td><td>180</td><td class=\"ds-gelb\">+53</td><td>237</td></tr><tr><td>2028</td><td>176</td><td class=\"ds-gelb\">+51</td><td>476</td></tr><tr><td>2029</td><td>171</td><td class=\"ds-gelb\">+50</td><td>713</td></tr><tr class=\"ds-luecke\"><td colspan=\"4\">…</td></tr><tr class=\"ds-summe\"><td>2056</td><td>88</td><td class=\"ds-gelb\">+26</td><td>≈ 7.912</td></tr></tbody></table><p class=\"ds-anm\">* Alle Spalten zeigen heutige Kaufkraft vor Steuer.</p><p class=\"ds-anm\">Berechnet am 21.12.2026</p></figure></div>",
+      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--linie:#cfc7bc;--sekundaer:#4a506a;--hell:#edf0fc;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} .ds-vorlesung, .ds-quelle, .ds-stand, .ds-anm, .ds-feldhilfe, .ds-einheit, figcaption span, .ds-legende { color: var(--sekundaer); font-size: .9375rem; line-height: 1.45; font-weight: 450; } figcaption { font-size: 1.125rem; font-weight: 700; line-height: 1.35; margin-bottom: 1rem; } figure .ds-anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; } .ds-buchung { width: 100%; border-spacing: 0; text-align: right; font-size: 1rem; line-height: 1.35; } .ds-buchung :is(td, th) { padding: .8rem .35rem; border-bottom: 1px solid var(--linie); } .ds-buchung th { font-weight: 585; } .ds-buchung thead th { border-bottom: 2px solid; } .ds-vergleichstabelle td, #auszug td { white-space: nowrap; } .ds-buchung :is(td, th):first-child { text-align: left; } .ds-buchung .ds-luecke td { padding: .2rem; text-align: center; } .ds-buchung .ds-summe, .ds-mitzeile { background: var(--hell); font-weight: 780; } .ds-gelb, .ds-marker { background: #ffe4a2; } @media (max-width: 34rem) { .ds-konditionen > div { display: block; } .ds-buchung { font-size: .875rem; } .ds-buchung :is(td, th) { padding-inline: .2rem; } .ds-ergebnistabelle tr { display: grid; grid-template-columns: repeat(3, 1fr); } .ds-ergebnistabelle th:first-child { grid-column: 1 / -1; } .ds-ergebnistabelle thead th:first-child { display: none; } .ds-ergebnistabelle tbody th { border: 0; padding-bottom: 0; font-weight: 700; } .ds-ergebnistabelle td { font-size: 1.125rem; } } .ds-auszug,.ds-anm{margin:0}.ds-auszug .ds-anm{margin-top:.8rem}"
+    },
+    {
+      "name": "Anbieter wählen",
+      "kind": "button",
+      "refersTo": "anbieter-wahl",
+      "description": "Ein unterstrichener Name übernimmt den Kostenplan mit Aktionszeitraum und Folgesatz. Erneutes Wählen stellt den eigenen Satz wieder her.",
+      "html": "<div class=\"ds-demo\"><button type=\"button\" class=\"ds-anbieter-wahl\" aria-pressed=\"false\">flatex</button></div>",
+      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-anbieter-wahl { border: 0; padding: .55rem 0; text-align: left; text-decoration: underline; text-underline-offset: .22em; background: transparent; color: var(--blau); font-weight: 730; } .ds-anbieter-wahl:hover, .ds-anbieter-wahl[aria-pressed=true] { color: var(--tinte); text-decoration-thickness: .16em; } .ds-anbieter-wahl:active{color:var(--tinte);text-decoration-thickness:.16em}"
+    },
+    {
+      "name": "Weitere Details",
+      "kind": "custom",
+      "refersTo": "studi",
+      "description": "Formeln und Vorlesung beim Beispiel.",
+      "html": "<div class=\"ds-demo\"><details class=\"ds-studi\"><summary>Weitere Details · Konsum und Rendite</summary><div><p>Deine Anfangsausstattung (englisch <em>endowment</em>) beträgt in heutigen Pizzen <var>Y₀</var> = 2 und <var>Y₁</var> = 0,5. Du sparst <var>S</var> und konsumierst den Rest. Im Ruhestand verbrauchst du die Rente und die gesamte Anlage.</p><p class=\"ds-formel\"><var>C₀</var> = <var>Y₀</var> − <var>S</var><br/><var>C₁</var> = <var>Y₁</var> + <var>S</var> · ((1 + <var>r</var>) / (1 + <var>π</var>))<sup><var>T</var></sup></p><p>Für <var>S</var> = 0,5 und <var>C₀</var> = <var>C₁</var> = 1,5 muss die Anlage nach <var>T</var> Jahren eine ganze Pizza finanzieren. Damit gilt für die jährliche Realrendite und die nominale Nettorendite bei Inflation <var>π</var>:</p><p class=\"ds-formel\"><var>r</var><sub>real</sub> = 2<sup>1/<var>T</var></sup> − 1<br/><var>r</var> = (1 + <var>π</var>) · 2<sup>1/<var>T</var></sup> − 1</p><p>Entspricht die Nettorendite der Inflation, behält die Anlage ihre Kaufkraft. Dann brauchst du für gleichmäßigen Konsum 7,50 € Ersparnis. Du konsumierst jeweils 1,25 Pizzen.</p><p class=\"ds-vorlesung\">Vorlesung: Investition und Finanzierung (BSc).</p></div></details></div>",
+      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--linie:#cfc7bc;--sekundaer:#4a506a;--schrift:Archivo, Arial, sans-serif;--zahl:\"JetBrains Mono\", monospace;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-lesespalte, .ds-studi > div { max-width: 68ch; } .ds-lesespalte p, .ds-studi p + p { margin-top: 1em; } .ds-studi { border-block: 1px solid var(--linie); } .ds-studi summary { cursor: pointer; font-weight: 680; padding-block: 1rem; } .ds-studi summary:hover { color: var(--blau); } .ds-studi > div { margin-bottom: 1.5rem; } .ds-formel { font: 1rem/1.7 var(--zahl); color: var(--blau); } .ds-vorlesung, .ds-quelle, .ds-stand, .ds-anm, .ds-feldhilfe, .ds-einheit, figcaption span, .ds-legende { color: var(--sekundaer); font-size: .9375rem; line-height: 1.45; font-weight: 450; } .ds-studi{font-size:1.125rem;overflow-wrap:anywhere}.ds-studi p{margin:0}.ds-studi summary:active{color:var(--blau)}"
     }
   ],
   "narrative": {
-    "northStar": "Das Sparbuch",
-    "overview": "Die Seite ist ein aufgeschlagenes Sparbuch, das rechnet. Ein leinengrüner Einband trägt Kopf und Fuß als volle Flächen, dazwischen liegen blassgrüne Seiten mit feinem Guilloche-Sicherheitsmuster. Jede Zahl steht in einer Buchungsspalte mit Linien, jede Prüfung ist ein schräg gesetzter violetter Stempel, jeder Abschnitt ein gestempelter Posten mit Nummer. Die Währung ist die Pizza zu 10 € heutiger Kaufkraft; sie taucht als Illustration, als Achsenbeschriftung und als Einheit hinter jeder Zahl auf.\n\nDie Stimmung ist „peppig, aber amtlich“: gestreckte, schwere Groteskschrift in Versalien für den Titel, ein Lese-Serif für den Fließtext, eine Buchungs-Mono ausschließlich für Zahlen. Die Fläche bleibt flach; Tiefe entsteht aus Tonstufen (Einband, Seite, Papier) und Linien, nicht aus Schatten. Ein einziger Abschnitt (die Zulage) kippt komplett ins Gelb, weil dort der Staat drauflegt.\n\nAbgelehnt ist ausdrücklich der Ratgeber- und Vergleichsportal-Standard: weiße Karten, blauer Akzent, Schatten, Testsieger-Badges, Sterne, Prägeeffekte.",
+    "northStar": "Der Linienplan",
+    "overview": "Auf warmem Papier treffen drei Linien an einer Pizza zusammen. Jede führt direkt zu einem Ziel. Wer ein Kapitel öffnet, sieht dieselben Strecken als Reihe nummerierter Haltestellen. Der gefüllte Kreis zeigt den Standort.\n\nIm Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich zeigt die Pizza, wie viel Kaufkraft die Kosten aufzehren. Im Rechner zeigen Pizzen, wie viel Konsum du von der Ansparphase in die Auszahlungsphase verschiebst.",
     "keyCharacteristics": [
-      "Einband-Grün als volle Fläche für Kopf, Register und Fuß, mit gewebter Leinentextur.",
-      "Seiten in Guilloche-Grün, Inhalte auf Papierweiß in grün gerahmten Kästen.",
-      "Zahlen immer in JetBrains Mono mit Tabellenziffern, Wörter nie.",
-      "Stempelviolett als Material (Posten, Stempel, Studierenden-Kästen, Fokus), nicht als Dekorakzent.",
-      "Rot nur für Kaufkraftverlust und Kosten, Gelb nur für die Zulage.",
-      "Bewegung nur als Folge einer Rechnung: Stempel drückt, Buchungszeilen laufen nach."
+      "Drei gleichrangige Einstiege, sieben direkt verlinkte Haltestellen.",
+      "Kräftige Archivo, dunkle Tinte und offene Flächen.",
+      "Eine Pizza entspricht 10 € heutiger Kaufkraft. Im Rechner zeigt sie den Konsum pro Tag oder Woche. Im Vergleich erscheinen Kosten unter einer Pizza in Euro und Cent."
     ],
     "rules": [
       {
-        "name": "Die Ein-Bedeutungs-Regel",
-        "body": "Gelb heißt Zulage, Rot heißt Verlust, Violett heißt geprüft oder verwiesen. Eine Farbe, die inhaltlich etwas anderes markieren soll, gibt es in diesem System nicht. Gelb erscheint daneben nur in Bedienhilfen ohne Inhaltsaussage: Textauswahl, Sprunglink, Reglerdaumen, Fokusring auf dem Einband.",
+        "name": "Die Regel für Portfoliodaten",
+        "body": "Rot und Grün bleiben ausschließlich Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. Beim Aktienanteil verläuft die Risikoskala von Grün über Gelb zu Rot. „Weniger Risiko“ und „Mehr Risiko“ benennen die Richtung auch ohne Farbe.",
         "section": "colors"
       },
       {
-        "name": "Die Gelbe-Seite-Regel",
-        "body": "Genau ein Abschnitt pro Seite darf vollflächig gelb sein: der, in dem der Staat drauflegt. Auf Gelb werden Posten und Links tintenschwarz, Marker papierweiß.",
-        "section": "colors"
-      },
-      {
-        "name": "Die Pizza-ist-Illustration-Regel",
-        "body": "Die Pizza-Symbole tragen eigene Illustrationsfarben (Teig, Sauce, Käse, Basilikum); deren Rot ist Sauce, kein Verlustsignal, und wird nie als UI-Farbe übernommen.",
-        "section": "colors"
-      },
-      {
-        "name": "Die Nur-Ziffern-Regel",
-        "body": "JetBrains Mono setzt Zahlen und ihre Zeichen (€, %, ±), nie Wortgruppen. Folgt einer Zahl ein Wort („Prozentpunkte“, „Pizzen im Monat“), wechselt das Wort zurück in Archivo.",
+        "name": "Die Regel für Zahlen",
+        "body": "Verwende Tabellenziffern und deutsche Zahlenformate. Richte Messwerte rechtsbündig aus und nenne die Einheit am Wert oder direkt bei der Tabelle.",
         "section": "typography"
       },
       {
-        "name": "Die Breitenachsen-Regel",
-        "body": "Hierarchie in Archivo entsteht über `font-stretch` (100/105/112/118/125 %) zusammen mit dem Gewicht, nicht über weitere Familien. Je wichtiger, desto breiter.",
-        "section": "typography"
-      },
-      {
-        "name": "Die Kein-Relief-Regel",
-        "body": "Außer den zwei greifbaren Bedienelementen oben bekommt nichts einen Schatten, keine Karte, keine Tabelle, kein Stempel. Keine Prägung, kein Emboss, keine Innenschatten.",
+        "name": "Die Fokusregel",
+        "body": "Der einzige Schatten bildet den inneren gelben Fokusring (`0 0 0 3px var(--gelb)`). Außen folgt eine 3px starke Kontur in Tinte mit 3px Abstand.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** schreibe jeden Betrag in Pizzen zu 10 € heutiger Kaufkraft und nenne die Einheit sichtbar neben der Zahl.",
-      "**Do** setze Zahlen in Buchungsspalten mit Linien, rechtsbündig, in JetBrains Mono mit Tabellenziffern.",
-      "**Do** verwende Stempelviolett als Material für Prüfungen, Nummerierung, Verweise und Fokus.",
-      "**Do** markiere Zulagen gelb und Verluste rot, immer, und nur diese.",
-      "**Do** stelle Abbildungen ab 68.75rem auf die rechte Seite und verdichte unter 30rem bzw. 40rem Tabellen statt horizontal zu scrollen.",
-      "**Do** lass Bewegung nur aus einer Rechnung folgen (Stempeldruck, nachlaufende Buchungszeilen mit 45 ms Versatz) und schalte sie bei `prefers-reduced-motion: reduce` ab, ebenso das weiche Scrollen.",
-      "**Do** zeige jedes Datum mit Prüfdatum; veralteter Stand wird rot und fett."
+      "**Do** zeige den Standort mit Nummer, Füllung und Kontur.",
+      "**Do** verbinde jede Grafik mit Einheit und Textalternative.",
+      "**Do** unterscheide die drei Verläufe auch durch ihre Strichart."
     ],
     "donts": [
-      "**Don't** baue einen Vergleichsportal-Look: keine Badges, Testsieger, Sterne, Ranglisten-Medaillen, Anbieterlogos oder Affiliate-Knöpfe.",
-      "**Don't** setze Schatten, Prägung oder Emboss auf Karten, Tabellen, Stempel oder Text; Tiefe kommt aus Tonstufen und Linien.",
-      "**Don't** setze Wortgruppen in JetBrains Mono; nur Zahlen und ihre Zeichen.",
-      "**Don't** nutze Gelb inhaltlich für etwas anderes als die Zulage (Bedienhilfen ausgenommen) oder Rot für etwas anderes als Verlust und Kosten.",
-      "**Don't** ersetze die Pizza durch nominale Eurobeträge als Hauptgröße.",
-      "**Don't** führe weiße Karten mit blauem Akzent oder ein Corporate Design (TU, FiRRM) ein."
+      "**Don't** verwende Rot oder Grün für Navigation, Kosten, Status oder Fehlermeldungen.",
+      "**Don't** trenne zusammengehörige Werte durch schwebende Karten.",
+      "**Don't** kennzeichne Anbieter mit Logos, Siegeln oder Siegerplätzen."
     ]
   }
 }

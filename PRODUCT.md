@@ -17,15 +17,15 @@ delegated: statisches HTML/CSS/Vanilla-JS (ES-Module) unter `vorsorgedepot/`, au
 
 ## Product Purpose
 
-Eine Seite, drei Teile: Erklärung (Sparen = Konsum verschieben; nur oberhalb der Inflation; mehr Rendite heißt mehr Risiko; die Zulage senkt die nötige Rendite), ein kleiner Rechner (Ergebnis in Pizzen zu heutigen Preisen, Spanne schlecht/mittel/gut, Steuer im Alter als Regler) und ein Anbietervergleich über Kosten. Erfolg: Laien gehen mit einer begründeten Einschätzung und wissen, dass Kosten die Zulage auffressen können.
+Eine Seite, drei Teile: Erklärung (Sparen = Konsum verschieben; nur oberhalb der Inflation; mehr Rendite heißt mehr Risiko; die Zulage senkt die nötige Rendite), ein kleiner Rechner (monatliche Auszahlung und Kapital nach Steuer in heutigen Euro, Spanne schlecht/mittel/gut, Steuer im Alter als Regler) und ein Anbietervergleich über Kosten. Erfolg: Laien gehen mit einer begründeten Einschätzung und wissen, dass Kosten die Zulage auffressen können.
 
 ## Positioning
 
-Neutrale Lehr-Seite eines Lehrstuhls statt Vergleichsportal: kein Vertrieb, keine Affiliate-Links, keine Testsieger. Die Pizza als Kaufkraft-Maß zieht sich durch Erklärung, Rechner und Vergleich.
+Neutrale Lehr-Seite eines Lehrstuhls statt Vergleichsportal: kein Vertrieb, keine Affiliate-Links, keine Testsieger. Die Pizza veranschaulicht Kaufkraft in Erklärung und Vergleich. Im Rechner zeigt sie, wie Sparrate und spätere Nettoauszahlung den Konsum pro Tag oder Woche verändern.
 
 ## Operating Context
 
-Aufruf auf dem Handy (Link aus Vorlesung/Moodle, aus Gesprächen) und am Laptop. Studierende nutzen die aufklappbaren Kästen „Für Studierende“ mit Formeln und Vorlesungsverweis (nur Text, keine Folienlinks).
+Aufruf auf dem Handy (Link aus Vorlesung/Moodle, aus Gesprächen) und am Laptop. Studierende nutzen die aufklappbaren Kästen „Weitere Details“ mit Formeln und Vorlesungsverweis (nur Text, keine Folienlinks).
 
 ## Capabilities and Constraints
 

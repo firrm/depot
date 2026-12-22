@@ -1,0 +1,35 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+test('Kapitel und Navigation folgen derselben Reihenfolge', () => {
+  const seiten = [...html.matchAll(/<section class="seite\b[^"]*" id="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(seiten, ['verschieben', 'inflation', 'risiko', 'zulage', 'rechner', 'anbieter', 'achten']);
+  const nav = html.match(/<nav class="kapitel"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const links = [...nav.matchAll(/href="#([^"]+)"><b>(\d+)<\/b>/g)];
+  assert.deepEqual(links.map(m => m[1]), seiten);
+  assert.deepEqual(links.map(m => Number(m[2])), seiten.map((_, i) => i + 1));
+});
+
+test('Direktlinks haben eindeutige Ziele', () => {
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  const ziele = new Set(ids);
+  assert.equal(ziele.size, ids.length);
+  for (const [, ziel] of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(ziele.has(ziel), ziel);
+  }
+  const depot = html.match(/<section [^>]*id="zulage"[^>]*>([\s\S]*?)<\/section>/)[1];
+  for (const id of ['was', 'gebuehren', 'auszug']) assert.ok(depot.includes(`id="${id}"`), id);
+});
+
+test('Risiko und Rechner zeigen dieselben Szenarien und Gesichter', () => {
+  const erwartet = ['Schlecht', 'Mittel', 'Gut'];
+  for (const id of ['risiko', 'szenarien']) {
+    const teil = html.split(`id="${id}"`)[1].split('</table>')[0];
+    const symbole = [...teil.matchAll(/<use href="#(schlecht|mittel|gut)"\s*\/><\/svg>(\w+)/g)];
+    assert.deepEqual(symbole.map(m => m[2]), [...erwartet, ...erwartet]);
+    for (const [, symbol, text] of symbole) assert.equal(symbol, text.toLowerCase());
+  }
+});

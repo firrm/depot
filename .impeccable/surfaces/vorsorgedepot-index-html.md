@@ -2,24 +2,23 @@
 version: 1
 slug: "vorsorgedepot-index-html"
 primary_target: "vorsorgedepot/index.html"
-related_targets: []
+related_targets: ["vorsorgedepot/css/style.css","vorsorgedepot/js/app.js","vorsorgedepot/js/grafik.js"]
 ---
 
-# Surface: Vorsorgedepot-Portal (vorsorgedepot/index.html)
+# Vorsorgedepot
 
-Mode: Read (mit eingebettetem Rechner und Vergleich). Audience, job, constraints: siehe PRODUCT.md und kurzprojekte/vorsorgedepot/2026-12-21-vergleichsportal/design.md.
-User-Steer bei der Wahl: „peppiger“.
+Web, Read, code-led. Deutsch, mobil ab 360 px, lokale Schriften und ES-Module. Zielgruppe, Zahlen und Modell wie in PRODUCT.md. Rot und Grün bleiben ausschließlich für Portfoliodaten frei.
 
 ## Direction contract
 
-**THESIS:** Die Seite ist ein aufgeschlagenes Sparbuch, das rechnet: Jede Einzahlung ist eine Buchungszeile, jede Prüfung ein Stempel, die Währung ist die Pizza. Sie verweigert den Ratgeber-Standard aus weißer Karte, blauem Akzent und Schatten.
+**THESIS:** Im Linienplan führt jede Strecke von der Frage nach dem Konsum im Alter zu einer konkreten Handlung. Die Pizza misst, was vom Geld bleibt.
 
-**OWN-WORLD:** Leinengrüner Einband (#1f5c3f) besitzt Kopf, Abschnittsöffner und Fuß als volle Flächen; Seiten in blassem Guilloche-Grün mit feinem Sicherheitsmuster; Tinte fast schwarz; Stempelviolett (#5a2ca0) für Prüfungen und Verweise; Tomatenrot (#d7301f) nur für Kaufkraftverlust; Zulagen-Gelb (#f2b705) als Leuchtmarker für alles, was der Staat drauflegt. Breite Groteskschrift (Archivo, gestreckt) für Titel, Buchungs-Mono für Zahlen, Lese-Serif für Text. Zahlen stehen in Buchungsspalten mit Linien.
+**OWN-WORLD:** Ein heller, am Handy auf dem Weg zur Vorlesung lesbarer Plan. Fette Archivo, klare Strecken, offene Haltestellen und gefüllte Standortmarken. Tinte auf warmem Weiß, Kobaltblau für die Erklärung, Gelb für den Rechner und Violett für den Vergleich. Dieselben Formen führen durch Regler, Tabellen und Diagramme.
 
-**STORY:** Leser versteht: Sparen verschiebt Pizzen in die Zukunft, Inflation frisst sie, Rendite kostet Risiko, die Zulage senkt die Hürde, Kosten fressen die Zulage. Er rechnet seine eigene Zeile durch, sieht die Spanne und wählt im Vergleich einen Anbieter, dessen Kosten in den Rechner fallen.
+**STORY:** Erklärung, Rechner und Vergleich sind sofort erreichbar. Acht einzeln verlinkbare Kapitel mit Vor- und Rückweg führen von zwei Pizzen heute über Kaufkraft und Zulage bis zum Anbietervergleich. Rechnerwerte bleiben beim Wechsel erhalten.
 
-**FIRST VIEWPORT:** Grüner Einband als Kopfband mit gestrecktem Titel „Das Vorsorgedepot“ und Ausgabezeile; darunter Guilloche-Seite: links Posten 1 mit großer Frage „Eine Pizza heute – oder mehr als eine morgen?“ und Lesetext, rechts ein Buchungsauszug (Jahr · Einzahlung · Zulage gelb · Stand real) mit einem schräg gesetzten violetten Stempel; Sprungleiste der Posten 1–7 als Register am Einband. Primäre Aktion: „Selbst rechnen“ springt zum Rechner.
+**FIRST VIEWPORT:** Dunkler Kopf mit Seitentitel und Monat. „Heute sparen. Morgen Pizza?“ auf zwei Zeilen, kurzer Einstieg, dann ein Linienknoten mit Pizza und drei gleichrangige Ziele untereinander. Auf dem Handy rund 49 px Titel und 90 px pro Ziel. Auf breiten Bildschirmen steht die Frage links vom Plan. Der Umrechnungssatz steht beim Einstieg.
 
-**FORM:** Grounded-Kandidat 3 von 7 (Sparbuch), Re-Roll 1, seed:cb42e5da2f08a7bc. Raises: Herkunftsband (ein Euro durch sein Leben), Erklär-Heft (nummerierte Posten), Tanzschrift (Zukunft oben). Signatur-Interaktion: Stempel setzt sich mit kurzem Druckmoment, wenn ein Ergebnis neu berechnet ist; Buchungszeilen laufen beim Rechnen kurz nach.
+**FORM:** Der Linienplan, Position 7 von 7, seed:8529d0e1e5af072e. Aus den Alternativen bleiben ein tragendes Beispiel pro Kapitel, markierter Standort, Rückweg und Direktlinks sowie gekoppelte Zeitkurve und Regler. Beim Sparen zeichnet sich der Weg vom heutigen Verzicht zum späteren Konsum.
 
 **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

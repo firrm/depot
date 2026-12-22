@@ -3,6 +3,7 @@ import { zulage, FOERDERUNG } from './foerderung.js';
 
 export const PIZZA = 10;
 export const KOSTEN_FREI = 0.002;
+export const KINDERJAHRE_VORGABE = 18;
 export const MARKT = {
   aktien: { mu: 0.07, sigma: 0.17 },
   anleihen: { mu: 0.03, sigma: 0.05 },
@@ -26,7 +27,7 @@ export function portfolio(aktienquote) {
 }
 
 export function teilfreistellung(aktienquote) {
-  return aktienquote >= 0.5 ? 0.3 : aktienquote >= 0.25 ? 0.15 : 0;
+  return aktienquote > 0.5 ? 0.3 : aktienquote >= 0.25 ? 0.15 : 0;
 }
 
 // Abgeltungsteuer auf Gewinne im freien Sparplan
@@ -54,16 +55,19 @@ export function jahresBeitraege(e) {
 
 export function zulageImJahr(e, t) {
   const { beitrag } = jahresBeitraege(e);
-  return zulage({ eigenbeitrag: beitrag, kinder: e.kinder, bonus: e.unter25 && t === 1 }).summe;
+  let kinder = 0;
+  for (let i = 0; i < e.kinder; i++) {
+    if (t <= (e.kinderJahre?.[i] ?? KINDERJAHRE_VORGABE)) kinder++;
+  }
+  return zulage({ eigenbeitrag: beitrag, kinder, bonus: e.unter25 && t === 1 }).summe;
 }
 
 function quantil(sortiert, q) {
   return sortiert[Math.floor(q * (sortiert.length - 1))];
 }
 
-function quantile(werte) {
-  const s = Float64Array.from(werte).sort();
-  return { p10: quantil(s, 0.1), p50: quantil(s, 0.5), p90: quantil(s, 0.9) };
+function quantile(sortiert) {
+  return { p10: quantil(sortiert, 0.1), p50: quantil(sortiert, 0.5), p90: quantil(sortiert, 0.9) };
 }
 
 // Monte-Carlo über alle Pfade
@@ -75,6 +79,10 @@ export function simuliere(eingabe) {
   const { beitrag, gefoerdert: beitragG, frei: beitragF } = jahresBeitraege(e);
   const T = e.jahre, n = e.pfade, r = zufall(e.seed);
   const deflator = (t) => (1 + e.inflation) ** t;
+  const jahreswerte = Array.from({ length: T }, (_, i) => {
+    const zulage = zulageImJahr(e, i + 1);
+    return { zulage, beitragReal: beitrag / deflator(i), zulageReal: zulage / deflator(i + 1) };
+  });
 
   const bandMit = Array.from({ length: T + 1 }, () => new Float64Array(n));
   const bandOhne = Array.from({ length: T + 1 }, () => new Float64Array(n));
@@ -86,7 +94,7 @@ export function simuliere(eingabe) {
     for (let t = 1; t <= T; t++) {
       const brutto = Math.exp(m + s * r.normal());
       const netto = brutto * (1 - kostenSatz(t, g + f + beitrag)), nettoFrei = brutto * (1 - KOSTEN_FREI);
-      g = (g + beitragG) * netto + zulageImJahr(e, t);
+      g = (g + beitragG) * netto + jahreswerte[t - 1].zulage;
       f = (f + beitragF) * netto;
       o = (o + beitrag) * nettoFrei;
       bandMit[t][p] = (g + f) / deflator(t);
@@ -100,18 +108,20 @@ export function simuliere(eingabe) {
   const band = { mit: { p10: [], p50: [], p90: [] }, ohne: { p10: [], p50: [], p90: [] } };
   for (let t = 0; t <= T; t++) {
     for (const [ziel, werte] of [[band.mit, bandMit[t]], [band.ohne, bandOhne[t]]]) {
-      const q = quantile(werte);
+      const q = quantile(werte.sort());
       ziel.p10.push(q.p10); ziel.p50.push(q.p50); ziel.p90.push(q.p90);
     }
   }
 
   let zulageSumme = 0, zulageReal = 0, eingezahltReal = 0;
-  for (let t = 1; t <= T; t++) {
-    const z = zulageImJahr(e, t);
-    zulageSumme += z; zulageReal += z / deflator(t); eingezahltReal += beitrag / deflator(t - 1);
+  for (const jahr of jahreswerte) {
+    zulageSumme += jahr.zulage;
+    zulageReal += jahr.zulageReal;
+    eingezahltReal += jahr.beitragReal;
   }
-  return { band, ende: { mit: quantile(endeMit), ohne: quantile(endeOhne) },
-    eingezahltReal, zulageSumme, zulageReal };
+  endeMit.sort();
+  return { band, sortiertMit: endeMit, ende: { mit: quantile(endeMit), ohne: quantile(endeOhne.sort()) },
+    jahreswerte, eingezahltReal, zulageSumme, zulageReal };
 }
 
 // Sparplan mit fester Rendite, nominal
@@ -179,11 +189,15 @@ export function zulageWertReal(eingabe) {
   return (mit.g + mit.f - ohne.g - ohne.f) / (1 + e.inflation) ** e.jahre;
 }
 
-// Monatliche Auszahlung in Pizzen
-export function rentePizzenProMonat(endwertReal, bisAlter = 85, abAlter = 67, realzins = 0.01) {
+// Monatliche Auszahlung in heutiger Kaufkraft
+export function renteEuroProMonat(endwertReal, bisAlter = 85, abAlter = 67, realzins = 0.01) {
   const n = (bisAlter - abAlter) * 12;
   if (endwertReal <= 0 || n <= 0) return 0;
-  if (realzins === 0) return endwertReal / n / PIZZA;
+  if (realzins === 0) return endwertReal / n;
   const i = (1 + realzins) ** (1 / 12) - 1;
-  return (endwertReal * i) / (1 - (1 + i) ** -n) / PIZZA;
+  return (endwertReal * i) / (1 - (1 + i) ** -n);
+}
+
+export function rentePizzenProMonat(...werte) {
+  return renteEuroProMonat(...werte) / PIZZA;
 }
