@@ -1,5 +1,5 @@
 import {
-  VORGABEN, PIZZA, KINDERJAHRE_VORGABE, simuliere, noetigeRendite, zulageAlsRendite, renteEuroProMonat,
+  VORGABEN, PIZZA, KINDERJAHRE_VORGABE, portfolio, simuliere, noetigeRendite, zulageAlsRendite, renteEuroProMonat,
   zulageWertReal,
 } from './modell.js';
 import { FOERDERUNG } from './foerderung.js';
@@ -7,15 +7,15 @@ import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegebe
 import { zeichneBand } from './grafik.js';
 import { starteKonsum } from './konsum.js';
 import { starteRisiko } from './risiko.js';
-import { foerderungImStartjahr, kinderdauer, pizzaVergleich } from './rechner.js';
+import { START_JAHR, auszahlungsjahr, monatsband, foerderungImStartjahr, kinderdauer, pizzaVergleich } from './rechner.js';
 import { starteZulage } from './zulage.js';
 
-const START_JAHR = 2027;
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
 const prozent = (x, stellen = 1) => `${(x * 100).toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })} %`;
 const pizzen = (euro) => zahl.format(euro / PIZZA);
 const euro = wert => zahl.format(wert) + ' €';
 const geld = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+const monatsbetrag = wert => Number.isInteger(wert) ? euro(wert) : geld.format(wert);
 const kostenFormat = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 const satz = (x) => `${kostenFormat.format(x * 100)} %`;
 
@@ -80,7 +80,7 @@ function zeigeRegler() {
   if (gewaehlt) form.elements.kosten.value = String(dauer * 100);
   const text = {
     sparrate: (v) => `${zahl.format(v)} €`,
-    jahre: (v) => `${v} Jahre`,
+    jahre: (v) => `in ${v} Jahren · ${auszahlungsjahr(v)}`,
     inflation: (v) => prozent(v / 100),
     steuer: (v) => `${v} %`,
     kosten: (v) => satz(dauer ?? v / 100),
@@ -132,7 +132,7 @@ function zeigeAuszug(e, r) {
 }
 
 function zeigeFoerderung(e) {
-  const { grund, summe, kind, bonus } = foerderungImStartjahr(e);
+  const { monatlich, kind, bonus } = foerderungImStartjahr(e);
   const rate = e.sparrateMonat;
   const { mindest, stufe1, stufe2 } = FOERDERUNG;
   const start = mindest / 12;
@@ -151,16 +151,16 @@ function zeigeFoerderung(e) {
     text = `Höchstbetrag erreicht. ${euro(rate - grenze)} pro Monat sparst du ohne zusätzliche Grundzulage.`;
   }
   $('#foerderstufe').textContent = text;
-  $('#grundbetrag').textContent = euro(grund);
-  for (const knopf of $$('.ratenwahl button')) {
-    knopf.setAttribute('aria-pressed', String(Number(knopf.dataset.rate) === rate));
+  $('#grundbetrag').textContent = monatsbetrag(monatlich);
+  for (const marke of $$('.ratenwahl button')) {
+    marke.setAttribute('aria-pressed', String(Number(marke.dataset.rate) === rate));
   }
   const extra = $('#zusatzfoerderung');
   extra.hidden = !(kind || bonus);
   const teile = [];
-  if (kind) teile.push(euro(kind) + ' Kinderzulage');
-  if (bonus) teile.push(euro(bonus) + ' einmaliger Bonus');
-  extra.textContent = teile.length ? `Im ersten Jahr insgesamt ${euro(summe)} inklusive ${teile.join(' und ')}.` : '';
+  if (kind) teile.push(`Davon anfangs ${monatsbetrag(kind / 12)} Kinderzulage pro Monat.`);
+  if (bonus) teile.push(`Dazu einmalig ${euro(bonus)} zum Berufseinstieg.`);
+  extra.textContent = teile.join(' ');
   const kinder = e.kinder === 1 ? '1 Kind' : e.kinder + ' Kinder';
   $('#familie-kurz').textContent = `${kinder} · ${e.unter25 ? 'Unter 25' : 'Ab 25 Jahren'}`;
   $('#annahmen-kurz').textContent = `${$('[data-zeige="kosten"]').textContent} Kosten · ${prozent(e.steuerAlter, 0)} Steuer · ${prozent(e.inflation)} Inflation`;
@@ -174,6 +174,9 @@ function zeigeAuszahlung(e, r) {
   const netto = r.ende.mit.p50;
   const monatsrate = renteEuroProMonat(netto);
   const unterschied = netto - r.ende.ohne.p50;
+  const band = monatsband(r.ende.mit);
+  setze('unten', geld.format(band.unten));
+  setze('oben', geld.format(band.oben));
   setze('rente', geld.format(monatsrate));
   setze('pizza', pizzaVergleich(monatsrate));
   setze('kapital', euro(netto));
@@ -181,9 +184,9 @@ function zeigeAuszahlung(e, r) {
   setze('eingezahlt', euro(r.eingezahltReal));
   setze('differenz', Math.abs(unterschied) < 0.5
     ? 'Beide Sparpläne ergeben im mittleren Verlauf gleich viel.'
-    : `Mit dem Depot bleiben dir im mittleren Verlauf <b>${euro(Math.abs(unterschied))} ${unterschied > 0 ? 'mehr' : 'weniger'}</b> als mit dem freien Sparplan.`);
+    : `Mit dem Depot bleiben dir im mittleren Verlauf <b>${euro(Math.abs(unterschied))} ${unterschied > 0 ? 'mehr' : 'weniger'}</b> als mit dem Sparplan ohne Zulage.`);
   const status = $('#rechner-status');
-  const meldung = `${euro(e.sparrateMonat)} Sparrate, ${euro(r.jahreswerte[0].zulage)} Zulage im ersten Jahr, ${geld.format(monatsrate)} monatlich nach Steuer im mittleren Verlauf.`;
+  const meldung = `${euro(e.sparrateMonat)} Sparrate, ${monatsbetrag(foerderungImStartjahr(e).monatlich)} monatliche Zulage, ${geld.format(monatsrate)} monatlich nach Steuer im mittleren Verlauf.`;
   if (status.textContent !== meldung) status.textContent = meldung;
 }
 
@@ -221,7 +224,7 @@ function rechne() {
   letzteGrafik = [r.band, { startJahr: START_JAHR, eingezahlt }];
   zeichneBand($('#grafik'), ...letzteGrafik);
   $('#grafik-text').textContent = `Mittlerer Verlauf vor Steuer Ende ${START_JAHR - 1 + e.jahre}. Vorsorgedepot ${euro(r.band.mit.p50.at(-1))}, `
-    + `freier Sparplan ${euro(r.band.ohne.p50.at(-1))}. Eingezahlt in heutiger Kaufkraft ${euro(r.eingezahltReal)}.`;
+    + `Sparplan ohne Zulage ${euro(r.band.ohne.p50.at(-1))}. Eingezahlt in heutiger Kaufkraft ${euro(r.eingezahltReal)}.`;
   $('#kostenquelle').hidden = !gewaehlt;
   $('#kostenquelle').textContent = gewaehlt ? `Gerechnet mit ${gewaehlt.name}` : '';
 
@@ -406,17 +409,29 @@ form.addEventListener('input', (ereignis) => {
 });
 form.addEventListener('submit', (e) => e.preventDefault());
 
-for (const knopf of $$('.ratenwahl button')) {
-  knopf.addEventListener('click', () => {
-    form.elements.sparrate.value = knopf.dataset.rate;
+// Markierungen am Griffmittelpunkt ausrichten
+for (const marke of $$('.ratenwahl button')) {
+  const { min, max } = form.elements.sparrate;
+  const anteil = (marke.dataset.rate - min) / (max - min);
+  marke.style.setProperty('--position', anteil * 100 + '%');
+  marke.addEventListener('click', () => {
+    form.elements.sparrate.value = marke.dataset.rate;
     form.elements.sparrate.dispatchEvent(new Event('input', { bubbles: true }));
   });
 }
+// Breite zeigt die jährliche Schwankung
+for (const option of form.elements.aktienquote) {
+  const quote = Number(option.value);
+  const { sigma } = portfolio(quote);
+  option.setAttribute('aria-label', `${prozent(quote, 0)} Aktien, ${prozent(1 - quote, 0)} Anleihen`);
+  option.nextElementSibling.style.setProperty('--breite', 76 * sigma / portfolio(1).sigma + '%');
+}
+
 $('#beispiel-reset').addEventListener('click', () => {
   clearTimeout(warte);
   gewaehlt = null;
   form.reset();
-  for (const fach of $$('details', form)) fach.open = false;
+  for (const fach of $$('details', form)) fach.open = fach.id === 'annahmen';
   zeigeKinderjahre();
   zeigeRegler();
   zeigeFoerderung(leseEingaben());

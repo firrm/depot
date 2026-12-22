@@ -6,11 +6,12 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
+    "./js/rechner.js": "./js/rechner.js?v=2",
     "./js/grafik.js": "./js/grafik.js?v=3",
     "./js/konsum.js": "./js/konsum.js?v=5",
     "./js/modell.js": "./js/modell.js?v=3",
@@ -18,7 +19,7 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=7"></script>
+<script type="module" src="js/app.js?v=8"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -490,26 +491,29 @@
             <label for="e-sparrate">Sparrate pro Monat</label>
             <span data-zeige="sparrate">150 €</span>
           </div>
-          <input type="range" id="e-sparrate" name="sparrate" min="5" max="300" step="5" value="150" aria-describedby="foerderstufe grund-info">
-          <div class="ratenwahl" role="group" aria-label="Monatsrate an einer Fördergrenze wählen">
-            <button type="button" data-rate="10"><b>10 €</b>Mindestbeitrag</button>
-            <button type="button" data-rate="30"><b>30 €</b>Stufenwechsel</button>
-            <button type="button" data-rate="150"><b>150 €</b>Volle Zulage</button>
-          </div>
           <div class="foerderung">
-            <p class="feld-kopf" id="grund-info">Grundzulage pro Jahr <strong id="grundbetrag">540 €</strong></p>
-            <p id="foerderstufe"></p>
+            <p class="feld-kopf" id="grund-info">Zulage pro Monat <strong id="grundbetrag">45 €</strong></p>
             <p id="zusatzfoerderung" hidden></p>
           </div>
+          <div class="ratenskala">
+            <input type="range" id="e-sparrate" name="sparrate" min="5" max="300" step="5" value="150" aria-describedby="grund-info foerderstufe zusatzfoerderung">
+            <div class="ratenwahl" role="group" aria-label="Fördergrenzen am Regler">
+              <button type="button" data-rate="10"><b>10 €</b> Mindestbeitrag</button>
+              <button type="button" data-rate="30"><b>30 €</b> Stufenwechsel</button>
+              <button type="button" data-rate="150"><b>150 €</b> Volle Zulage</button>
+            </div>
+          </div>
+          <p class="feldhilfe" id="foerderstufe"></p>
         </div>
         <div class="feld">
-          <div class="feld-kopf"><label for="e-jahre">Jahre bis zur Auszahlung</label><span data-zeige="jahre">30 Jahre</span></div>
+          <div class="feld-kopf laufzeit-kopf"><label for="e-jahre">Auszahlung</label><span data-zeige="jahre">in 30 Jahren · 2057</span></div>
           <input type="range" id="e-jahre" name="jahre" min="5" max="45" step="1" value="30">
         </div>
       </div>
       <div class="parameter">
-        <fieldset class="feld stufen">
-          <legend>Aktienanteil</legend>
+        <fieldset class="feld stufen" aria-describedby="risiko-info">
+          <legend>Aktienanteil und Risiko</legend>
+          <div class="risiko-skala" aria-hidden="true"><span>Weniger Schwankung</span><span>Mehr Schwankung</span></div>
           <div class="stufenwahl">
             <label><input type="radio" name="aktienquote" value="0"><span>0 %</span></label>
             <label><input type="radio" name="aktienquote" value="0.25"><span>25 %</span></label>
@@ -517,21 +521,10 @@
             <label><input type="radio" name="aktienquote" value="0.75" checked><span>75 %</span></label>
             <label><input type="radio" name="aktienquote" value="1"><span>100 %</span></label>
           </div>
+          <p class="unsichtbar" id="risiko-info">Mehr Aktien bedeuten im Modell stärkere Kursschwankungen. Den Rest legst du in Anleihen an.</p>
+          <p class="feldhilfe" id="monatsband">Monatlich nach Steuer in den mittleren 80 % der Simulationen<br><b data-e="unten">–</b> bis <b data-e="oben">–</b></p>
         </fieldset>
-        <details class="einstellung">
-          <summary>Kinder und Berufseinstieg<small id="familie-kurz"></small></summary>
-          <div class="feld" id="kindergeld">
-            <div class="feld zeile">
-              <label for="e-kinder">Kinder mit Kindergeld</label>
-              <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
-            </div>
-            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Kindergeldjahre bleiben dir ab 2027? Wir zählen höchstens die Jahre deiner Sparzeit.</p>
-          </div>
-          <div class="feld">
-            <label class="haken"><input type="checkbox" id="e-unter25" name="unter25"> Anfang 2027 bin ich unter 25.</label>
-          </div>
-        </details>
-        <details class="einstellung">
+        <details class="einstellung" id="annahmen" open>
           <summary>Kosten, Steuern und Inflation<small id="annahmen-kurz"></small></summary>
           <div class="feld">
             <div class="feld-kopf"><label for="e-kosten">Depotkosten pro Jahr</label><span data-zeige="kosten">0,20 %</span></div>
@@ -548,6 +541,19 @@
             <input type="range" id="e-inflation" name="inflation" min="0" max="6" step="0.5" value="2.5">
           </div>
         </details>
+        <details class="einstellung">
+          <summary>Kinder und Berufseinstieg<small id="familie-kurz"></small></summary>
+          <div class="feld" id="kindergeld">
+            <div class="feld zeile">
+              <label for="e-kinder">Kinder mit Kindergeld</label>
+              <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+            </div>
+            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Kindergeldjahre bleiben dir ab 2027? Wir zählen höchstens die Jahre deiner Sparzeit.</p>
+          </div>
+          <div class="feld">
+            <label class="haken"><input type="checkbox" id="e-unter25" name="unter25"> Anfang 2027 bin ich unter 25.</label>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -562,7 +568,7 @@
           <figcaption>Depot vor Steuer <span>in heutigen Euro</span></figcaption>
           <svg id="grafik" role="img" aria-labelledby="grafik-text" viewBox="0 0 640 306" preserveAspectRatio="xMidYMid meet"></svg>
           <p id="grafik-text" class="unsichtbar"></p>
-          <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">Freier Sparplan</span> <span class="l-ein">Eingezahlt</span></p>
+          <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">Sparplan ohne Zulage</span> <span class="l-ein">Eingezahlt</span></p>
           <p class="anm">Blau und Violett zeigen den mittleren Verlauf. Die Flächen umfassen jährlich die mittleren 80 % der 2.000 Simulationen. Je 10 % liegen darunter und darüber.</p>
         </figure>
       </div>
@@ -575,12 +581,12 @@
           <thead><tr><th scope="col">Anlage</th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
           <tbody>
             <tr class="mitzeile"><th scope="row">Vorsorge&shy;depot</th><td data-e="mit.p10">–</td><td data-e="mit.p50">–</td><td data-e="mit.p90">–</td></tr>
-            <tr><th scope="row">Freier Sparplan</th><td data-e="ohne.p10">–</td><td data-e="ohne.p50">–</td><td data-e="ohne.p90">–</td></tr>
+            <tr><th scope="row">Sparplan ohne Zulage</th><td data-e="ohne.p10">–</td><td data-e="ohne.p50">–</td><td data-e="ohne.p90">–</td></tr>
           </tbody>
         </table>
         <p class="einheit">Eigene Einzahlungen · <b data-e="eingezahlt">–</b></p>
         <p class="differenz" data-e="differenz"></p>
-        <p class="feldhilfe">Der freie Sparplan kostet 0,20 % pro Jahr. Zulagen, Kosten und Steuern beeinflussen den Unterschied.</p>
+        <p class="feldhilfe">Der Sparplan ohne Zulage kostet 0,20 % pro Jahr. Zulagen, Kosten und Steuern beeinflussen den Unterschied.</p>
         <details class="einstellung">
           <summary>Zulagen und nötige Rendite</summary>
           <dl class="kennzahlen">
@@ -588,7 +594,7 @@
             <div><dt>Rendite zum Kaufkrafterhalt</dt><dd data-e="huerde">–</dd></div>
             <div><dt>Zulage wirkt wie</dt><dd data-e="zulagerendite">–</dd></div>
           </dl>
-          <p class="feldhilfe">Beim Depot zählt dein Steuersatz im Alter. Beim freien Sparplan besteuern wir die Gewinne. Details findest du unter „Für Studierende“.</p>
+          <p class="feldhilfe">Beim Depot zählt dein Steuersatz im Alter. Beim Sparplan ohne Zulage besteuern wir die Gewinne. Details findest du unter „Für Studierende“.</p>
         </details>
       </div>
     </div>
@@ -599,11 +605,13 @@
     <div>
       <p><b>Sparplan.</b> Jahresbeitrag <var>b</var> = 12 · Sparrate, eingezahlt am Jahresanfang; Zulage <var>z</var> fließt zum Jahresende ein (in der Praxis kommt sie später über die Zulagenstelle). Ohne Schwankung ergibt sich der Endwert eines vorschüssigen Sparplans:</p>
       <p class="formel"><var>EW</var> = <var>b</var> · (1 + <var>r</var>) · ((1 + <var>r</var>)<sup><var>T</var></sup> − 1) / <var>r</var></p>
+      <p><b>Monatliche Zulage.</b> Wir teilen die Grund- und Kinderzulage des ersten Jahres durch zwölf. Den einmaligen Bonus zeigen wir separat. Die Kinderzulage entfällt, wenn der Kindergeldanspruch endet.</p>
+      <p><b>Aktienanteil.</b> Den übrigen Anteil legen wir in Anleihen an. Die Strichlänge zeigt die jährliche Standardabweichung der Rendite. Die Auszahlungsspanne reicht vom 10. bis zum 90. Perzentil.</p>
       <p><b>Simulation.</b> Die Jahresrendite ist lognormal: ln(1 + <var>R</var>) ~ N(<var>m</var>, <var>s</var><sup>2</sup>) mit <var>s</var><sup>2</sup> = ln(1 + <var>σ</var><sup>2</sup>/(1 + <var>μ</var>)<sup>2</sup>) und <var>m</var> = ln(1 + <var>μ</var>) − <var>s</var><sup>2</sup>/2. 2.000 Pfade mit festem Startwert des Zufallsgenerators, damit gleiche Eingaben gleiche Bilder liefern. Angezeigt werden das 10-%-, 50-%- und 90-%-Quantil.</p>
-      <p><b>Kosten</b> mindern die Rendite jährlich: (1 + <var>R</var>)(1 − <var>k</var>). Der Vergleichssparplan ohne Zulage hat 0,2 % Kosten.</p>
+      <p><b>Kosten</b> mindern die Rendite jährlich: (1 + <var>R</var>)(1 − <var>k</var>). Der Sparplan ohne Zulage hat 0,2 % Kosten.</p>
       <p><b>Steuer im Vorsorgedepot.</b> Dein Steuersatz im Alter gilt für den geförderten Teil. Dieser umfasst Beiträge bis 1.800 € jährlich, Zulagen und Erträge. Bei höheren Beiträgen besteuert das Modell zusätzlich die Mehrerträge. Ab zwölf Vertragsjahren zählt davon die Hälfte.</p>
-      <p><b>Steuer im freien Sparplan.</b> Wir modellieren einen einzelnen Fonds mit fester Aktienquote. Ab 25 % Aktien gelten 15 % Teilfreistellung. Erst über 50 % gelten 30 %. Maßgeblich sind die Anlagebedingungen des jeweiligen Fonds. Auf den verbleibenden Gewinn entfallen 26,375 % Abgeltungsteuer einschließlich Solidaritätszuschlag.</p>
-      <p>Wir lassen den Sparerpauschbetrag im freien Sparplan außen vor. Auch zusätzliche Steuererstattungen durch die Günstigerprüfung bleiben unberücksichtigt.</p>
+      <p><b>Steuer im Sparplan ohne Zulage.</b> Wir modellieren einen einzelnen Fonds mit fester Aktienquote. Ab 25 % Aktien gelten 15 % Teilfreistellung. Erst über 50 % gelten 30 %. Maßgeblich sind die Anlagebedingungen des jeweiligen Fonds. Auf den verbleibenden Gewinn entfallen 26,375 % Abgeltungsteuer einschließlich Solidaritätszuschlag.</p>
+      <p>Wir lassen den Sparerpauschbetrag im Sparplan ohne Zulage außen vor. Auch zusätzliche Steuererstattungen durch die Günstigerprüfung bleiben unberücksichtigt.</p>
       <p><b>Auszahlung.</b> Für die Monatszahlung aus dem Kapital nach Steuer rechnen wir mit einem Auszahlplan von 67 bis 85 und 1 % realer Verzinsung pro Jahr. <var>R</var><sub>Monat</sub> = <var>K</var> · <var>i</var> / (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>).</p>
       <p class="vorlesung">Vorlesungen: Investition und Finanzierung (BSc), Finanzmathematik; Digital Finance (BSc), Zufallszahlen und Value at Risk.</p>
     </div>

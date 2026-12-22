@@ -576,22 +576,63 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .bilanz { order: 2; }
 .parameter { order: 3; }
 .szenarien { order: 4; }
-.ratenwahl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+.ratenskala { position: relative; padding-block: 1.8rem; margin-block: .35rem; container-type: inline-size; }
+.ratenskala input { position: relative; z-index: 1; }
+.ratenwahl { position: absolute; inset: 0 .8rem; pointer-events: none; }
 .ratenwahl button {
-  border: 1px solid var(--linie);
+  --mitte: 1rem;
+  position: absolute;
+  left: calc(var(--position) - var(--mitte));
+  top: 0;
+  height: 1.8rem;
+  padding: 0;
+  border: 0;
   background: transparent;
-  padding: .5rem .1rem;
-  line-height: 1.25;
+  white-space: nowrap;
   font-size: .875rem;
-  font-weight: 510;
+  font-weight: 480;
+  color: var(--sekundaer);
+  pointer-events: auto;
 }
-.ratenwahl b { display: block; font-size: 1.0625rem; }
-.ratenwahl button:hover { border-color: var(--blau); background: var(--hell); }
-.ratenwahl [aria-pressed=true] { border-color: var(--tinte); background: var(--gelb); }
-.foerderung { margin-top: .7rem; }
-.foerderung strong { font: inherit; font-weight: 780; background: #ffe4a2; padding-inline: .35rem; }
-.foerderung p + p { color: var(--sekundaer); line-height: 1.35; font-weight: 450; margin-top: .25rem; font-size: .9375rem; }
-.foerderung #zusatzfoerderung { color: var(--tinte); font-weight: 620; }
+.ratenwahl b { display: inline-block; width: calc(2 * var(--mitte)); color: var(--blau); }
+.ratenwahl button::before {
+  content: "";
+  position: absolute;
+  left: var(--mitte);
+  top: 1.65rem;
+  width: 2px;
+  height: 1.35rem;
+  background: var(--tinte);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.ratenwahl [data-rate="150"] { --mitte: 1.35rem; }
+.ratenwahl [data-rate="30"] { top: auto; bottom: 0; }
+.ratenwahl [data-rate="30"]::before { top: auto; bottom: 1.65rem; }
+.ratenwahl button:hover { text-decoration: underline; text-underline-offset: .15em; }
+.ratenwahl [aria-pressed=true] b { color: var(--tinte); background: var(--gelb); }
+@container (max-width: 20.5rem) {
+  .ratenwahl button { font-size: .8rem; }
+  .ratenwahl [data-rate="150"] { --mitte: .45rem; }
+  .ratenwahl [data-rate="150"] b { width: 2.45rem; }
+}
+.foerderung { margin-top: .2rem; }
+.foerderung strong { font: 700 1rem var(--zahl); background: #ffe4a2; padding-inline: .35rem; }
+#zusatzfoerderung { margin-top: .25rem; font-size: .9375rem; font-weight: 500; }
+.laufzeit-kopf { flex-wrap: wrap; row-gap: .1rem; }
+.risiko-skala { display: flex; justify-content: space-between; font-size: .875rem; font-weight: 480; color: var(--sekundaer); margin-bottom: .35rem; }
+.parameter .stufenwahl span { gap: .4rem; padding-block: .75rem; }
+.parameter .stufenwahl span::before {
+  content: "";
+  width: var(--breite);
+  height: .55rem;
+  border-inline: 2px solid;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+.parameter .stufenwahl input:checked + span::before { color: var(--gelb); }
+#monatsband { margin-top: .55rem; text-wrap: balance; }
+#monatsband b { color: var(--tinte); font-size: 1.06rem; }
+#annahmen[open] #annahmen-kurz { display: none; }
 .restjahre { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; }
 .restjahre select { grid-area: 1 / 2 / 3; }
 .restjahre small { grid-column: 1; }
@@ -628,11 +669,12 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   .rechner { gap: .85rem; }
   .auszahlung strong { font-size: 2.15rem; }
   .auszahlplan { font-size: .9375rem; }
-  .ratenwahl button { font-size: .8125rem; }
   .ergebnistabelle td { font-size: .94rem; }
 }
 @media (max-width: 23rem) {
-  .ratenwahl button { font-size: .75rem; }
+  .laufzeit-kopf { column-gap: .3rem; }
+  .laufzeit-kopf [data-zeige] { font-size: .9375rem; }
+  .risiko-skala { font-size: .8125rem; }
   .ergebnistabelle td { font-size: .82rem; padding-inline: .1rem; }
   .kennzahlen dt { flex-basis: 39%; }
 }

@@ -237,13 +237,15 @@ Die Stufenwahl verbindet gleich breite Radiofelder. Hover tönt ein Feld hellbla
 
 ### Ergebnisse und Diagramm
 
-Unter der Sparrate führen drei Tasten zu 10 €, 30 € und 150 € pro Monat. Gelb markiert die gewählte Grenze und die jährliche Grundzulage. Die Zulage reagiert sofort auf Eingaben.
+Direkt unter der Sparrate steht die monatliche Zulage. Sie entspricht einem Zwölftel der Grund- und Kinderzulage im ersten Jahr. Der einmalige Bonus steht separat. Die wählbaren Marken bei 10 €, 30 € und 150 € sitzen am Regler. Ihre Position folgt dem Mittelpunkt des Griffs. Gelb markiert den gewählten Schwellenwert. Die Laufzeit nennt auch das erste Auszahlungsjahr.
 
-Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen das Kapital bei Rentenbeginn und der kleine Pizzavergleich. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Familienangaben, Kosten, Steuern, Inflation und weitere Kennzahlen lassen sich aufklappen.
+Bei den fünf Aktienanteilen zeigt die Länge des Strichs die jährliche Schwankung im Modell. Darunter steht die Spanne der monatlichen Nettoauszahlungen für die mittleren 80 % der Simulationen.
+
+Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen das Kapital bei Rentenbeginn und der kleine Pizzavergleich. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Kosten, Steuern und Inflation stehen über den Familienangaben und sind zunächst aufgeklappt.
 
 Die Tabelle zeigt die Kaufkraft bei Rentenbeginn nach Steuer. Unter „schlecht“, „mittel“ und „gut“ stehen das 10., 50. und 90. Perzentil. Die Depotzeile liegt auf Hellblau. Liegt der Wert unter den realen Einzahlungen, ergänzt der Rechner die Zahl um „Verlust“.
 
-Der Verlauf zeigt reale Werte vor Steuer. Die durchgezogene blaue Linie und die gestrichelte violette Linie zeigen die Mediane. Ihre Bänder reichen vom 10. bis zum 90. Perzentil (16 % und 13 % Deckkraft). Die gepunktete Linie in Tinte zeigt die eigenen Einzahlungen. Legende und Textalternative ergänzen die Grafik.
+Der Verlauf zeigt reale Werte vor Steuer. Die blaue Linie zeigt den Median des Vorsorgedepots. Die gestrichelte violette Linie zeigt den Median des Sparplans ohne Zulage. Ihre Bänder reichen vom 10. bis zum 90. Perzentil (16 % und 13 % Deckkraft). Die gepunktete Linie in Tinte zeigt die eigenen Einzahlungen. Legende und Textalternative ergänzen die Grafik.
 
 ### Anbietervergleich und Hinweise
 

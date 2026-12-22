@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { VORGABEN, simuliere, renteEuroProMonat, rentePizzenProMonat } from '../js/modell.js';
-import { foerderungImStartjahr, pizzaVergleich, kinderdauer } from '../js/rechner.js';
+import { auszahlungsjahr, monatsband, foerderungImStartjahr, pizzaVergleich, kinderdauer } from '../js/rechner.js';
 
 test('Monatsraten treffen Mindestbeitrag, Stufenwechsel und Höchstbetrag', () => {
   for (const [sparrateMonat, grund] of [[5, 0], [10, 60], [25, 150], [30, 180],
@@ -41,4 +41,32 @@ test('Pizza als Übersetzung der Auszahlung', () => {
   assert.equal(pizzaVergleich(1.32), '0,13 Pizzen');
   assert.equal(pizzaVergleich(10), '1 Pizza');
   assert.equal(pizzaVergleich(340.21), '34,02 Pizzen');
+});
+
+test('Monatliche Zulage enthält nur laufende Beträge', () => {
+  for (const [sparrateMonat, monat] of [[5, 0], [10, 5], [15, 7.5], [30, 15], [35, 16.25],
+    [145, 43.75], [150, 45], [155, 45], [300, 45]]) {
+    const e = { ...VORGABEN, sparrateMonat };
+    assert.equal(foerderungImStartjahr(e).monatlich, monat);
+    const familie = foerderungImStartjahr({ ...e, kinder: 2, unter25: true });
+    assert.equal(familie.monatlich, monat + (monat ? Math.min(sparrateMonat, 25) * 2 : 0));
+    assert.equal(familie.monatlich * 12 + familie.bonus, familie.summe);
+  }
+});
+
+test('Auszahlungen beginnen nach dem letzten vollen Sparjahr', () => {
+  assert.equal(auszahlungsjahr(5), 2032);
+  assert.equal(auszahlungsjahr(30), 2057);
+  assert.equal(auszahlungsjahr(45), 2072);
+});
+
+test('Die Auszahlungsspanne folgt den Depotwerten nach Steuer', () => {
+  for (const aktienquote of [0, 0.25, 0.5, 0.75, 1]) {
+    const { ende } = simuliere({ aktienquote });
+    const { unten, oben } = monatsband(ende.mit);
+    assert.equal(unten, renteEuroProMonat(ende.mit.p10));
+    assert.equal(oben, renteEuroProMonat(ende.mit.p90));
+    assert.ok(unten < renteEuroProMonat(ende.mit.p50));
+    assert.ok(oben > renteEuroProMonat(ende.mit.p50));
+  }
 });
