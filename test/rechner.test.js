@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { VORGABEN, simuliere, renteEuroProMonat, rentePizzenProMonat } from '../js/modell.js';
-import { bonusMoeglich, auszahlungsjahr, monatsband, szenario, konsumphasen, foerderungImStartjahr, pizzaAnzahl, kinderdauer } from '../js/rechner.js';
+import { bonusMoeglich, auszahlungsjahr, monatsband, szenario, konsumphasen, foerderungImStartjahr, pizzaAnzahl, kinderdauer, zulagenwechsel } from '../js/rechner.js';
 
 test('Monatsraten treffen Mindestbeitrag, Stufenwechsel und Höchstbetrag', () => {
   for (const [sparrateMonat, grund] of [[5, 0], [10, 60], [25, 150], [30, 180],
@@ -26,6 +26,23 @@ test('Zulage im Startjahr trennt Kinder und einmaligen Bonus', () => {
 test('Die Laufzeit begrenzt die angerechneten Kinderjahre', () => {
   assert.equal(kinderdauer(18, 5), 5);
   assert.equal(kinderdauer(3, 10), 3);
+});
+
+test('Monatszulage wechselt nur innerhalb der Sparzeit', () => {
+  const e = { ...VORGABEN, kinder: 4, kinderJahre: [3, 5, 1, 3], jahre: 5 };
+  assert.deepEqual(zulagenwechsel(e), [
+    { jahr: 2028, monatlich: 120 },
+    { jahr: 2030, monatlich: 70 },
+  ]);
+  assert.deepEqual(zulagenwechsel({ ...e, sparrateMonat: 5 }), []);
+  assert.deepEqual(zulagenwechsel({ ...e, kinder: 1, kinderJahre: [1] }),
+    [{ jahr: 2028, monatlich: 45 }]);
+});
+
+test('Steuern können die Reihenfolge der Sparpläne umkehren', () => {
+  const r = simuliere({ steuerAlter: 0.3, kosten: 0.008 });
+  assert.ok(r.band.mit.p50.at(-1) > r.band.ohne.p50.at(-1));
+  assert.equal(Math.round(szenario(r, 'p50').differenz), -5317);
 });
 
 test('Monatliche Auszahlung verwendet vor der Umrechnung volle Präzision', () => {

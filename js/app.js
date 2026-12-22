@@ -1,6 +1,6 @@
 import {
   VORGABEN, PIZZA, KINDERJAHRE_VORGABE, simuliere, noetigeRendite, zulageAlsRendite, renteEuroProMonat,
-  zulageWertReal,
+  zulageWertReal, portfolio,
 } from './modell.js';
 import { satz, kostenbetrag, zulagenanteil, kostenstufen } from './kostenanzeige.js';
 import { FOERDERUNG } from './foerderung.js';
@@ -8,7 +8,7 @@ import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegebe
 import { zeichneBand, zeichneVerteilung, markiereSzenario } from './grafik.js';
 import { starteKonsum } from './konsum.js';
 import { starteRisiko } from './risiko.js';
-import { bonusMoeglich, START_JAHR, auszahlungsjahr, monatsband, szenario, foerderungImStartjahr, kinderdauer, konsumphasen } from './rechner.js';
+import { bonusMoeglich, START_JAHR, auszahlungsjahr, monatsband, szenario, foerderungImStartjahr, kinderdauer, konsumphasen, zulagenwechsel } from './rechner.js';
 import { zeichnePhasen } from './phasen.js';
 import { zeigeZulage } from './zulage.js';
 
@@ -187,7 +187,7 @@ function zeigeFoerderung(e) {
     text = `Höchstbetrag erreicht. ${euro(rate - grenze)} pro Monat sparst du ohne zusätzliche Grundzulage.`;
   }
   $('#foerderstufe').textContent = text;
-  $('#grundbetrag').textContent = monatsbetrag(monatlich);
+  $('#grundbetrag').textContent = monatsbetrag(monatlich) + ' monatlich';
   for (const marke of $$('.ratenwahl button')) {
     marke.setAttribute('aria-pressed', String(Number(marke.dataset.rate) === rate));
   }
@@ -195,6 +195,9 @@ function zeigeFoerderung(e) {
   extra.hidden = !(kind || bonus);
   const teile = [];
   if (kind) teile.push(`Davon anfangs ${monatsbetrag(kind / 12)} Kinderzulage pro Monat.`);
+  for (const stufe of zulagenwechsel(e)) {
+    teile.push(`Ab ${stufe.jahr} insgesamt ${monatsbetrag(stufe.monatlich)} monatlich.`);
+  }
   if (bonus) teile.push(`Dazu einmalig ${euro(bonus)} zum Berufseinstieg.`);
   extra.textContent = teile.join(' ');
   const kinder = e.kinder === 1 ? '1 Kind' : e.kinder + ' Kinder';
@@ -236,9 +239,23 @@ function zeigeAuszahlung(e, r) {
   setze('rente', geld.format(monatsrate));
   zeigeKonsumvergleich(e, monatsrate);
   setze('kapital', euro(netto));
+  const delta = szenario(r, 'p50').differenz;
+  const vergleich = $('#nettovergleich');
+  vergleich.innerHTML = Math.abs(delta) < 0.5
+    ? 'Gleich viel wie im Sparplan ohne Zulage.'
+    : `<b>${euro(Math.abs(delta))} ${delta > 0 ? 'mehr' : 'weniger'}</b> als im Sparplan ohne Zulage.`;
+  const start = auszahlungsjahr(e.jahre);
+  $('#jahreswechsel').textContent = `Stand Ende ${start - 1} · Auszahlung ab ${start}`;
+  const { mu, sigma } = portfolio(e.aktienquote);
+  $('#marktwerte').textContent = `${prozent(e.aktienquote, 0)} Aktien. Erwartete Jahresrendite μ vor Kosten und Steuern ${prozent(mu)}. Jährliche Standardabweichung σ ${prozent(sigma, 2)}.`;
   setze('eingezahlt', euro(r.eingezahltReal));
   const status = $('#rechner-status');
-  const meldung = `${euro(e.sparrateMonat)} Sparrate, ${monatsbetrag(foerderungImStartjahr(e).monatlich)} monatliche Zulage, ${geld.format(monatsrate)} monatlich nach Steuer im mittleren Verlauf.`;
+  const meldung = [
+    `${euro(e.sparrateMonat)} Sparrate. Zulage im ersten Jahr umgerechnet ${$('#grundbetrag').textContent}.`,
+    $('#zusatzfoerderung').textContent,
+    `Im mittleren Verlauf monatlich ${geld.format(monatsrate)} nach Steuer.`,
+    `Kapital bei Rentenbeginn ${euro(netto)}. ${vergleich.textContent}`,
+  ].join(' ');
   if (status.textContent !== meldung) status.textContent = meldung;
 }
 
@@ -273,7 +290,7 @@ function zeigeSzenario(r, ansagen = false) {
 
 function rechne() {
   const e = leseEingaben();
-  zeigeZulage(e.kosten, gewaehlt);
+  zeigeZulage(e, gewaehlt);
   const r = simuliere(e);
   for (const art of ['mit', 'ohne']) {
     for (const q of ['p10', 'p50', 'p90']) {
@@ -326,7 +343,11 @@ function zeigeVergleich(e) {
   const familie = e.kinder === 1 ? '1 Kind' : e.kinder + ' Kinder';
   const rest = e.kinder ? ' (' + e.kinderJahre.map(j => kinderdauer(j, e.jahre)).join(' / ') + ' J.)' : '';
   const bonus = foerderungImStartjahr(e).bonus ? 'mit Bonus' : 'ohne Bonus';
-  $('#vergleichswerte').textContent = `${euro(e.sparrateMonat)} monatlich · ${e.jahre} Jahre · ${prozent(e.aktienquote, 0)} Aktien · ${familie}${rest} · ${bonus}`;
+  $('#vergleichswerte').textContent = [
+    euro(e.sparrateMonat) + ' monatlich', e.jahre + ' Jahre', prozent(e.aktienquote, 0) + ' Aktien',
+    familie + rest, bonus, prozent(e.inflation) + ' Inflation',
+    prozent(portfolio(e.aktienquote).mu) + ' erwartete Bruttorendite pro Jahr',
+  ].join(' · ');
   $('.vergleichsbasis').hidden = false;
   $('#ohne-zulage').hidden = mitZulage;
   ziel.replaceChildren();
@@ -344,7 +365,7 @@ function zeigeVergleich(e) {
       ? `Die gelbe Marke zeigt den Wert deiner Zulagen bei Rentenbeginn (<b>${zahl.format(zulagePizzen)} Pizzen</b>). ` : '';
     const einheit = best.some(({ k }) => k.euroReal < PIZZA)
       ? 'Beträge unter einer Pizza zeigen wir in Euro. ' : '';
-    legende.innerHTML = '<b>Violett</b> zeigt Gebühren und entgangene Erträge vor Steuer. '
+    legende.innerHTML = `<b>1 Pizza = ${euro(PIZZA)}</b> in heutiger Kaufkraft. <b>Violett</b> zeigt Gebühren und entgangene Erträge vor Steuer. `
       + einheit + marke + 'Wähle einen Anbieter für den Rechner.';
     ziel.append(legende);
   } else {
@@ -373,10 +394,11 @@ function zeigeVergleich(e) {
       const marke = mitZulage ? `<span class="a-zulage" style="left:${(zulagePizzen / skala) * 100}%"></span>` : '';
       const anteil = mitZulage ? zulagenanteil(k.pizzen / zulagePizzen) : '';
       const stufen = kostenstufen(dauerKosten(a, e.aktienquote), a.aktion);
+      const betrag = k.euroReal >= PIZZA ? `<small>${euro(k.euroReal)}</small>` : '';
       tr.innerHTML = `<th scope="row"><button type="button" class="anbieter-wahl" data-name="${maskiere(a.name)}" aria-pressed="${aktiv}">${maskiere(a.name)}${abwahl}</button>`
-        + `<span class="a-typ">${maskiere(a.typ)}</span><span class="a-hinweis">${maskiere(a.hinweis ?? '')}</span></th>`
+        + `<span class="a-typ">${maskiere(a.typ)}</span><span class="a-hinweis">${maskiere(a.hinweis ?? '')} <a href="${maskiere(a.quelle)}" aria-label="Quelle für ${maskiere(a.name)}">Quelle</a></span></th>`
         + `<td class="a-kosten">${maskiere(stufen[0])}${stufen[1] ? `<small>${maskiere(stufen[1])}</small>` : ''}</td>`
-        + `<td class="a-wert">${maskiere(kostenbetrag(k.euroReal))}<span class="a-skala" aria-hidden="true"><span class="a-balken" style="width:${(k.pizzen / skala) * 100}%"></span>${marke}</span></td>`
+        + `<td class="a-wert">${maskiere(kostenbetrag(k.euroReal))}${betrag}<span class="a-skala" aria-hidden="true"><span class="a-balken" style="width:${(k.pizzen / skala) * 100}%"></span>${marke}</span></td>`
         + (mitZulage ? `<td class="a-anteil">${maskiere(anteil)}</td>` : "");
       tr.querySelector('button').addEventListener('click', () => waehle(a));
       tbody.append(tr);
@@ -405,17 +427,11 @@ function zeigeVergleich(e) {
     + '„Kostet dich“ umfasst laufende Gebühren und entgangene Erträge. '
     + 'Wir rechnen mit erwarteter Rendite in heutiger Kaufkraft vor Steuer. '
     + 'Freiwillige Erstattungen ohne Enddatum lassen wir außen vor.';
-  const quellen = document.createElement('ul');
-  quellen.className = 'quellenliste';
-  quellen.setAttribute('aria-label', 'Quellen der Anbieter');
-  quellen.innerHTML = best.map(({ a }) =>
-    `<li><a href="${maskiere(a.quelle)}" rel="noopener">${maskiere(a.name)}</a></li>`).join('');
-  const titel = document.createElement('h3');
-  titel.textContent = 'Quellen der Anbieter';
-  ziel.append(methodik, titel, quellen);
+  ziel.append(methodik);
 }
 
 function waehle(a) {
+  verwerfeSicherung();
   gewaehlt = gewaehlt?.name === a.name ? null : a;
   if (!gewaehlt) form.elements.kosten.value = eigeneKosten;
   zeigeRegler();
@@ -444,6 +460,9 @@ async function ladeAnbieter() {
     const fehler = pruefe(daten);
     if (fehler.length) throw new Error(fehler[0]);
     anbieterDaten = daten;
+    $('.quellenliste').innerHTML = daten.anbieter.map(a =>
+      `<li><a href="${maskiere(a.quelle)}" rel="noopener">${maskiere(a.name)}</a></li>`).join('');
+    $('#anbieterquellen').hidden = false;
     const s = stand(daten.anbieter);
     standText.textContent = `Stand der Anbieterdaten: ${s.datum.toLocaleDateString('de-DE')}. Bestätigte Kosten stammen von der Seite des Anbieters.`;
     if (s.veraltet) {
@@ -451,7 +470,10 @@ async function ladeAnbieter() {
       standText.textContent += ' Achtung: Diese Daten sind älter als sieben Monate und möglicherweise veraltet.';
     }
     rechne();
-    if (erneut && !$('#anbieter').hidden) {
+    if (location.hash === '#quellen') {
+      $('#quellen').focus({ preventScroll: true });
+      $('#quellen').scrollIntoView();
+    } else if (erneut && !$('#anbieter').hidden) {
       standText.tabIndex = -1;
       standText.focus();
     }
@@ -460,7 +482,7 @@ async function ladeAnbieter() {
     ziel.innerHTML = '<div class="hinweis">Anbieterdaten fehlen. Deine Eingaben bleiben erhalten.'
       + '<button id="erneut" class="knopf" type="button">Anbieterdaten erneut laden</button></div>';
     $('#erneut').addEventListener('click', ladeAnbieter);
-    if (erneut) $('#erneut').focus();
+    if (erneut || location.hash === '#quellen') $('#erneut').focus();
   }
 }
 
@@ -532,9 +554,10 @@ function starteNavigation() {
         return;
       }
     }
-    const fokus = ziel && ziel !== seite && seite ? ziel : kopf;
+    let fokus = ziel && ziel !== seite && seite ? ziel : kopf;
+    if (ziel?.id === 'quellen' && !anbieterDaten) fokus = $('#erneut') ?? $('#stand');
     if (location.hash || document.activeElement !== document.body) {
-      fokus.tabIndex = -1;
+      if (fokus.tabIndex < 0) fokus.tabIndex = -1;
       fokus.focus({ preventScroll: true });
     }
     if (fokus !== kopf) fokus.scrollIntoView();
@@ -543,7 +566,9 @@ function starteNavigation() {
 
   $('.sprung').addEventListener('click', (event) => {
     event.preventDefault();
-    $('#inhalt').focus();
+    const titel = $('.seite:not([hidden]) h2') ?? $('#frage');
+    titel.tabIndex = -1;
+    titel.focus();
   });
   window.addEventListener('hashchange', zeigeSeite);
   zeigeSeite();
@@ -551,6 +576,7 @@ function starteNavigation() {
 
 let warte;
 form.addEventListener('input', (ereignis) => {
+  verwerfeSicherung();
   if (ereignis.target.name === 'pizzatage') {
     zeigeKonsumvergleich(leseEingaben(), renteEuroProMonat(letzteSimulation.ende.mit.p50));
     $('#rechner-status').textContent = $('#phasenbeschreibung').textContent;
@@ -564,7 +590,7 @@ form.addEventListener('input', (ereignis) => {
   if (ereignis.target.name === 'kosten') {
     gewaehlt = null;
     eigeneKosten = form.elements.kosten.value;
-    zeigeZulage(Number(eigeneKosten) / 100);
+    zeigeZulage(leseEingaben(), null);
   }
   zeigeRegler();
   zeigeFoerderung(leseEingaben());
@@ -583,18 +609,39 @@ for (const marke of $$('.ratenwahl button')) {
     form.elements.sparrate.dispatchEvent(new Event('input', { bubbles: true }));
   });
 }
-$('#beispiel-reset').addEventListener('click', () => {
+const reset = $('#beispiel-reset');
+let sicherung;
+
+function verwerfeSicherung() {
+  if (!sicherung) return;
+  sicherung = null;
+  reset.textContent = 'Zurücksetzen';
+}
+
+reset.addEventListener('click', () => {
   clearTimeout(warte);
-  gewaehlt = null;
-  form.reset();
-  eigeneKosten = form.elements.kosten.value;
-  for (const fach of $$('details', form)) fach.open = fach.id === 'annahmen';
+  if (sicherung) {
+    ({ gewaehlt, eigeneKosten } = sicherung);
+    for (const { feld, art, wert } of sicherung.felder) feld[art] = wert;
+    verwerfeSicherung();
+  } else {
+    const felder = $$('input, select, details', form).map(feld => {
+      const art = feld.matches('details') ? 'open' : feld.matches('[type=checkbox], [type=radio]') ? 'checked' : 'value';
+      return { feld, art, wert: feld[art] };
+    });
+    sicherung = { gewaehlt, eigeneKosten, felder };
+    reset.textContent = 'Rückgängig';
+    gewaehlt = null;
+    form.reset();
+    eigeneKosten = form.elements.kosten.value;
+    for (const fach of $$('details', form)) fach.open = fach.id === 'annahmen';
+  }
   zeigeKinderjahre();
   zeigeRegler();
   zeigeFoerderung(leseEingaben());
   rechne();
 });
-$('#beispiel-reset').hidden = false;
+reset.hidden = false;
 
 // Kurzfassung bei herausgescrollter Monatszahlung
 new IntersectionObserver(([eintrag]) => {

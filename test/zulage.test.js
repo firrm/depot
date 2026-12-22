@@ -1,6 +1,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { foerdervergleich } from '../js/zulage.js';
+import { dauerKosten, kostenUeberLaufzeit } from '../js/anbieter.js';
+import { PIZZA, zulageWertReal } from '../js/modell.js';
+
+test('Beispiel und Vergleich nutzen dieselbe Aktienquote', () => {
+  const anbieter = {
+    kosten_dauerhaft: { aktien: 0.0006, anleihen: 0.0007 },
+    aktion: { bis: '2031-12-31', kosten: 0 },
+  };
+  for (const aktienquote of [0, 0.25, 0.5, 0.75, 1]) {
+    const satz = dauerKosten(anbieter, aktienquote);
+    const b = foerdervergleich(satz, anbieter.aktion, aktienquote);
+    assert.equal(b.kostenPizzen, kostenUeberLaufzeit(anbieter, { aktienquote }).pizzen);
+    assert.equal(b.zulagePizzen, zulageWertReal({ aktienquote }) / PIZZA);
+  }
+});
 
 test('Bei gleichen Kosten sinkt die erforderliche Rendite', () => {
   const beispiel = foerdervergleich(0.002);

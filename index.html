@@ -6,13 +6,13 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=20">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
-    "./js/rechner.js": "./js/rechner.js?v=6",
-    "./js/zulage.js": "./js/zulage.js?v=3",
+    "./js/rechner.js": "./js/rechner.js?v=7",
+    "./js/zulage.js": "./js/zulage.js?v=4",
     "./js/phasen.js": "./js/phasen.js?v=3",
     "./js/grafik.js": "./js/grafik.js?v=5",
     "./js/risiko.js": "./js/risiko.js?v=2",
@@ -22,7 +22,7 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=16"></script>
+<script type="module" src="js/app.js?v=17"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -363,7 +363,7 @@
     <p><b>Und die Inflation?</b> Anleihen schwanken in diesem Beispiel weniger. Doch selbst im mittleren Verlauf reicht ihre Rendite nach Kosten und Steuern nicht aus, um die Inflation auszugleichen.</p>
     <p><b>Was bringt die Mischung?</b> Im schlechten Verlauf bleiben dir mit je 50 % Aktien und Anleihen mehr Pizzen als mit einer der beiden Anlagen allein. Aktien und Anleihen entwickeln sich im Modell unterschiedlich. So kannst du Risiken streuen. Fachleute nennen das <b>Diversifikation</b>.</p>
   </div>
-  <details class="studi">
+  <details class="studi" id="risiko-details">
     <summary>Weitere Details · Rendite und Risiko im μ-σ-Diagramm</summary>
     <div>
       <figure id="mischung" hidden>
@@ -440,7 +440,8 @@
     </figure>
     <figure class="gebuehrenbild">
       <figcaption>Wie viel fressen die Kosten auf?
-        <span>Beispiel mit 6 % Rendite pro Jahr vor Kosten und Steuern</span>
+        <span><b id="beispiel-quote">75 % Aktien</b> wie im <a href="#e-aktienquote">Rechner</a></span>
+        <span id="beispiel-rendite">6 % erwartete Jahresrendite vor Kosten und Steuern</span>
       </figcaption>
       <div class="gebuehrenanteil">
         <div class="zulage-pizza" aria-hidden="true">
@@ -493,8 +494,8 @@
   <details class="studi">
     <summary>Weitere Details · Zulage, Kosten und Rendite</summary>
     <div>
-      <p><b>Kaufkraft halten.</b> Wir suchen für beide Sparpläne die jährliche Bruttorendite, bei der der reale Endwert nach Steuer den realen Eigenbeiträgen entspricht. Beispiel und Rechner teilen sich den Kostenplan. Die übrigen Annahmen des Beispiels bleiben fest. Beim freien Sparplan besteuern wir die Gewinne wie im <a href="#rechner">Rechner</a>. Die Differenz enthält also auch den Effekt der unterschiedlichen Besteuerung.</p>
-      <p><b>Kosten vergleichen.</b> Für die Pizza rechnen wir mit 75 % Aktien und 25 % Anleihen. Bei 6 % jährlicher Bruttorendite vergleichen wir den Depotwert vor Steuer mit und ohne Gebühren. Als Bezugsgröße dient der Endwert der Zulagen ohne Gebühren. Die Kosten fallen auf das gesamte Guthaben an.</p>
+      <p><b>Kaufkraft halten.</b> Wir suchen für beide Sparpläne die jährliche Bruttorendite, bei der der reale Endwert nach Steuer den realen Eigenbeiträgen entspricht. Beispiel und Rechner teilen sich Aktienquote und Kostenplan. Die übrigen Annahmen des Beispiels bleiben fest. Beim freien Sparplan besteuern wir die Gewinne wie im <a href="#rechner">Rechner</a>. Die Differenz enthält also auch den Effekt der unterschiedlichen Besteuerung.</p>
+      <p><b>Kosten vergleichen.</b> Die Aktienquote bestimmt die erwartete Rendite und je nach Anbieter die Gebühren. Bei dieser Rendite vergleichen wir den Depotwert vor Steuer mit und ohne Gebühren. Als Bezugsgröße dient der Endwert der Zulagen ohne Gebühren. Die Kosten fallen auf das gesamte Guthaben an.</p>
       <p><b>Die Zulage als Rendite.</b> Wie viel mehr Rendite braucht ein Sparplan ohne Zulage für denselben Endwert wie ein geförderter Sparplan mit <var>r</var> = 5 %? Hier lassen wir Kosten und Steuern weg. Für den Beitrag <var>b</var> zu Jahresbeginn und die Zulage <var>z</var> am Jahresende gilt</p>
       <p class="formel"><var>V</var><sub>t</sub> = (<var>V</var><sub>t−1</sub> + <var>b</var>)(1 + <var>r</var>) + <var>z</var></p>
       <p>Die gesuchte Rendite ohne Zulage nennen wir <var>r</var>′. Die Differenz <var>r</var>′ − <var>r</var> ist der Renditeaufschlag. Er wird per Intervallhalbierung gelöst, wie ein interner Zinsfuß. Über 30 Jahre ergibt das etwa 1,4 Prozentpunkte, über 10 Jahre etwa 4,4, weil die Zulage bei kurzer Laufzeit einen größeren Teil des Endwerts ausmacht.</p>
@@ -518,7 +519,7 @@
             <span data-zeige="sparrate">150 €</span>
           </div>
           <div class="foerderung">
-            <p class="feld-kopf" id="grund-info">Zulage pro Monat <strong id="grundbetrag">45 €</strong></p>
+            <p class="feld-kopf" id="grund-info">Zulage im ersten Jahr <strong id="grundbetrag">45 € monatlich</strong></p>
             <p id="zusatzfoerderung" hidden></p>
           </div>
           <div class="ratenskala">
@@ -550,7 +551,6 @@
           <input type="range" id="e-aktienquote" name="aktienquote" min="0" max="1" step="0.25" value="0.75" aria-describedby="risiko-info monatsband">
           <div class="risiko-skala" aria-hidden="true"><span>Weniger Risiko</span><span>Mehr Risiko</span></div>
           <p class="feldhilfe" id="risiko-info">75 % Aktien · 25 % Anleihen</p>
-          <p class="feldhilfe" id="monatsband">Monatlich nach Steuer in den mittleren 80 % der Simulationen<br><b data-e="unten">–</b> bis <b data-e="oben">–</b></p>
         </div>
         <details class="einstellung" id="annahmen" open>
           <summary>Kosten, Steuern und Inflation<small id="annahmen-kurz"></small></summary>
@@ -577,7 +577,7 @@
               <label for="e-kinder">Kinder mit Kindergeld</label>
               <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
             </div>
-            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Kindergeldjahre bleiben ab 2027? Zähle höchstens die Jahre deiner Sparzeit. Über 25 Jahre kommen nur in Sonderfällen infrage. <a href="https://www.arbeitsagentur.de/familie-und-kinder/kindergeld-fuer-kinder-mit-behinderung">Hinweise der Familienkasse</a></p>
+            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Kindergeldjahre bleiben ab 2027? Gib alle Restjahre an. Wir zählen nur Jahre innerhalb deiner Sparzeit. Über 25 Jahre kommen nur in Sonderfällen infrage. <a href="https://www.arbeitsagentur.de/familie-und-kinder/kindergeld-fuer-kinder-mit-behinderung">Hinweise der Familienkasse</a></p>
           </div>
           <div class="feld">
             <label class="haken"><input type="checkbox" id="e-unter25" name="unter25" aria-describedby="bonus-hilfe"> Anfang 2027 bin ich unter 25.</label>
@@ -596,12 +596,15 @@
       </div>
       <div class="bilanz">
         <p class="auszahlung"><strong data-e="rente">–</strong> im Monat</p>
-        <p class="auszahlplan">Nach Steuer · heutige Kaufkraft · mittlerer Verlauf</p>
-        <p class="kapital">Kapital bei Rentenbeginn <b data-e="kapital">–</b></p>
+        <p class="auszahlplan">Mittlerer Verlauf · netto in heutiger Kaufkraft</p>
+        <p id="monatsband">In 8 von 10 Simulationen <span><b data-e="unten">–</b> bis <b data-e="oben">–</b></span></p>
+        <p class="kapital">Kapital nach Steuer <b data-e="kapital">–</b></p>
+        <p id="nettovergleich"></p>
         <p class="einheit">Auszahlplan von 67 bis 85 Jahren</p>
         <p id="kostenquelle" hidden></p>
         <figure class="grafik">
           <figcaption>Depot vor Steuer <span>in heutigen Euro</span></figcaption>
+          <p class="einheit" id="jahreswechsel"></p>
           <svg id="grafik" role="img" aria-labelledby="grafik-text" viewBox="0 0 640 306" preserveAspectRatio="xMidYMid meet"></svg>
           <p id="grafik-text" class="unsichtbar"></p>
           <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">Sparplan ohne Zulage</span> <span class="l-ein">Eingezahlt</span></p>
@@ -626,13 +629,13 @@
             <path d="M304 312H470V338L448 333L428 338L408 333L388 338L368 333L348 338L328 333L304 338Z"/>
           </g>
           <path d="M10 338L34 333L54 338L74 333L94 338L114 333L134 338L154 333L176 338M304 338L328 333L348 338L368 333L388 338L408 333L428 338L448 333L470 338" fill="none" stroke="var(--sekundaer)" stroke-width="1.5"/>
-          <text x="93" y="328" class="phase">Weitere Ausgaben</text>
-          <text x="387" y="328" class="phase">Weitere Ausgaben</text>
+          <text x="93" y="329" class="phase">Sonstiges</text>
+          <text x="387" y="329" class="phase">Sonstiges</text>
           <path d="M4 312H476M468 306L476 312L468 318" stroke-width="2" fill="none" stroke="var(--tinte)"/>
           <text class="heute" x="93" y="368">Heute</text>
           <text class="heute" x="387" y="368">Morgen</text>
-          <text class="phase" x="93" y="391">Ansparphase</text>
-          <text class="phase" x="387" y="391">Auszahlungsphase</text>
+          <text class="phase" x="93" y="393">Sparphase</text>
+          <text class="phase" x="387" y="393">Auszahlung</text>
           <text class="summe" x="93" y="428" id="heute-summe"></text>
           <text class="phase" x="240" y="426">Konsum</text>
           <text class="summe" x="387" y="428" id="morgen-summe"></text>
@@ -699,6 +702,7 @@
       <p class="formel"><var>EW</var> = <var>b</var> · (1 + <var>r</var>) · ((1 + <var>r</var>)<sup><var>T</var></sup> − 1) / <var>r</var></p>
       <p><b>Monatliche Zulage.</b> Wir teilen die Grund- und Kinderzulage des ersten Jahres durch zwölf. Den einmaligen Bonus zeigen wir separat. Die Kinderzulage entfällt, wenn der Kindergeldanspruch endet.</p>
       <p><b>Aktienanteil.</b> Den übrigen Anteil legen wir in Anleihen an. Der Farbverlauf zeigt, wie das Schwankungsrisiko im Modell zunimmt. Die Auszahlungsspanne reicht vom 10. bis zum 90. Perzentil.</p>
+      <p><b>Deine Mischung.</b> <span id="marktwerte"></span> <a href="#risiko-details">Herleitung in Kapitel 3</a></p>
       <p><b>Simulation.</b> Die Jahresrendite ist lognormal: ln(1 + <var>R</var>) ~ N(<var>m</var>, <var>s</var><sup>2</sup>) mit <var>s</var><sup>2</sup> = ln(1 + <var>σ</var><sup>2</sup>/(1 + <var>μ</var>)<sup>2</sup>) und <var>m</var> = ln(1 + <var>μ</var>) − <var>s</var><sup>2</sup>/2. 2.000 Pfade mit festem Startwert des Zufallsgenerators, damit gleiche Eingaben gleiche Bilder liefern. Angezeigt werden das 10-%-, 50-%- und 90-%-Quantil.</p>
       <p><b>Kosten</b> mindern die Rendite jährlich: (1 + <var>R</var>)(1 − <var>k</var>). Der Sparplan ohne Zulage hat 0,2 % Kosten.</p>
       <p><b>Steuer im Vorsorgedepot.</b> Dein Steuersatz im Alter gilt für den geförderten Teil. Dieser umfasst Beiträge bis 1.800 € jährlich, Zulagen und Erträge. Bei höheren Beiträgen besteuert das Modell zusätzlich die Mehrerträge. Ab zwölf Vertragsjahren zählt davon die Hälfte.</p>
@@ -723,6 +727,10 @@
   </div>
   <div id="vergleich" class="vergleich" aria-live="polite">
     <p class="hinweis">Die Anbieterdaten werden geladen.</p>
+  </div>
+  <div class="vergleich" id="anbieterquellen" hidden>
+    <h3 id="quellen" tabindex="-1">Quellen der Anbieter</h3>
+    <ul class="quellenliste" aria-labelledby="quellen"></ul>
   </div>
 </section>
 
@@ -757,7 +765,7 @@
       <p>Diese Seite erklärt und rechnet mit vereinfachten Annahmen. Sie ist keine Anlageberatung. Sie setzt keine Cookies und speichert keine Eingaben.</p>
     </div>
     <div>
-      <p><b>Quellen</b> · <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF zur Reform der privaten Altersvorsorge</a> · Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156 · <a href="https://www.gesetze-im-internet.de/invstg_2018/__2.html">§ 2</a> und <a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html">§ 20 InvStG</a> · <a href="#anbieter">Quellen im Anbietervergleich</a></p>
+      <p><b>Quellen</b> · <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF zur Reform der privaten Altersvorsorge</a> · Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156 · <a href="https://www.gesetze-im-internet.de/invstg_2018/__2.html">§ 2</a> und <a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html">§ 20 InvStG</a> · <a href="#quellen">Quellen im Anbietervergleich</a></p>
       <p>Texte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> · Code und Anbieterdaten unter MIT-Lizenz</p>
     </div>
   </div>
