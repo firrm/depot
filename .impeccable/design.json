@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T11:32:25+00:00",
+  "generatedAt": "2026-12-22T12:16:18+00:00",
   "title": "Design System: Das Vorsorgedepot",
   "extensions": {
     "colorMeta": {
@@ -363,7 +363,7 @@
   ],
   "narrative": {
     "northStar": "Der Linienplan",
-    "overview": "Auf warmem Papier treffen drei Linien an einer Pizza zusammen. Jede führt direkt zu einem Ziel. Wer ein Kapitel öffnet, sieht dieselben Strecken als Reihe nummerierter Haltestellen. Der gefüllte Kreis zeigt den Standort.\n\nDie Pizza ist die gemeinsame Maßeinheit. Im Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Rechner und im Vergleich lässt sich ablesen, wie viele Pizzen du dir später leisten kannst und wie viele davon die Kosten aufzehren.",
+    "overview": "Auf warmem Papier treffen drei Linien an einer Pizza zusammen. Jede führt direkt zu einem Ziel. Wer ein Kapitel öffnet, sieht dieselben Strecken als Reihe nummerierter Haltestellen. Der gefüllte Kreis zeigt den Standort.\n\nIm Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich zeigt die Pizza, wie viel Kaufkraft die Kosten aufzehren. Der Rechner zeigt Euro und übersetzt nur die monatliche Auszahlung in Pizzen.",
     "keyCharacteristics": [
       "Drei gleichrangige Einstiege, acht direkt verlinkte Haltestellen.",
       "Kräftige Archivo, dunkle Tinte und offene Flächen.",

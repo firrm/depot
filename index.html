@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
-<meta name="description" content="Das neue Altersvorsorgedepot ab 2027: was es ist, was die Zulage bringt, ein Rechner in Pizzen und ein Anbietervergleich nach Kosten. Vom Lehrstuhl FiRRM, TU Dortmund.">
+<meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
-    "./js/grafik.js": "./js/grafik.js?v=2",
+    "./js/grafik.js": "./js/grafik.js?v=3",
     "./js/konsum.js": "./js/konsum.js?v=5",
-    "./js/modell.js": "./js/modell.js?v=2",
+    "./js/modell.js": "./js/modell.js?v=3",
     "./js/anbieter.js": "./js/anbieter.js?v=2"
   }
 }
 </script>
-<script type="module" src="js/app.js?v=6"></script>
+<script type="module" src="js/app.js?v=7"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -477,85 +477,123 @@
 </section>
 
 <section class="seite" id="rechner" aria-labelledby="rechner-t">
-  <div class="lesespalte">
+  <div class="rechner-kopf">
     <h2 id="rechner-t" tabindex="-1">Dein Rechner</h2>
-    <p>Stell deine Werte ein. Der Rechner spielt 2.000 mögliche Marktverläufe durch und zeigt dir einen schlechten, einen mittleren und einen guten. Alles in Pizzen zu heutigen Preisen, nach Steuer.</p>
+    <button type="button" id="beispiel-reset" hidden>Zurücksetzen</button>
   </div>
   <noscript><p class="hinweis">Der Rechner braucht JavaScript. Die Erklärungen funktionieren auch ohne.</p></noscript>
-  <div class="rechner">
-    <form id="eingaben" class="eingaben" aria-label="Eingaben">
-      <div class="feld">
-        <div class="feld-kopf"><label for="e-sparrate">Sparrate pro Monat</label> <output for="e-sparrate" data-zeige="sparrate">150 €</output></div>
-        <input type="range" id="e-sparrate" name="sparrate" min="5" max="300" step="5" value="150">
-      </div>
-      <div class="feld">
-        <div class="feld-kopf"><label for="e-jahre">Jahre bis zur Auszahlung</label> <output for="e-jahre" data-zeige="jahre">30 Jahre</output></div>
-        <input type="range" id="e-jahre" name="jahre" min="5" max="45" step="1" value="30">
-      </div>
-      <div class="feld">
-        <div class="feld-kopf"><label for="e-inflation">Erwartete Inflation</label> <output for="e-inflation" data-zeige="inflation">2,5 %</output></div>
-        <input type="range" id="e-inflation" name="inflation" min="0" max="6" step="0.5" value="2.5">
-      </div>
-      <fieldset class="feld stufen">
-        <legend>Aktienanteil</legend>
-        <div class="stufenwahl">
-          <label><input type="radio" name="aktienquote" value="0"><span>0 %</span></label>
-          <label><input type="radio" name="aktienquote" value="0.25"><span>25 %</span></label>
-          <label><input type="radio" name="aktienquote" value="0.5"><span>50 %</span></label>
-          <label><input type="radio" name="aktienquote" value="0.75" checked><span>75 %</span></label>
-          <label><input type="radio" name="aktienquote" value="1"><span>100 %</span></label>
+  <form id="eingaben" class="rechner" aria-label="Vorsorge berechnen">
+    <div class="eingaben">
+      <div class="basis">
+        <div class="feld">
+          <div class="feld-kopf">
+            <label for="e-sparrate">Sparrate pro Monat</label>
+            <span data-zeige="sparrate">150 €</span>
+          </div>
+          <input type="range" id="e-sparrate" name="sparrate" min="5" max="300" step="5" value="150" aria-describedby="foerderstufe grund-info">
+          <div class="ratenwahl" role="group" aria-label="Monatsrate an einer Fördergrenze wählen">
+            <button type="button" data-rate="10"><b>10 €</b>Mindestbeitrag</button>
+            <button type="button" data-rate="30"><b>30 €</b>Stufenwechsel</button>
+            <button type="button" data-rate="150"><b>150 €</b>Volle Zulage</button>
+          </div>
+          <div class="foerderung">
+            <p class="feld-kopf" id="grund-info">Grundzulage pro Jahr <strong id="grundbetrag">540 €</strong></p>
+            <p id="foerderstufe"></p>
+            <p id="zusatzfoerderung" hidden></p>
+          </div>
         </div>
-      </fieldset>
-      <div class="feld">
-        <div class="feld-kopf"><label for="e-steuer">Steuersatz im Alter</label> <output for="e-steuer" data-zeige="steuer">15 %</output></div>
-        <input type="range" id="e-steuer" name="steuer" min="0" max="42" step="1" value="15">
-        <p class="feldhilfe">Der Satz auf diese Auszahlung, zusätzlich zur gesetzlichen Rente: also eher dein Grenzsteuersatz im Alter. Oft 15–30 %. Steuererstattungen beim Einzahlen rechnet der Rechner nicht mit.</p>
-      </div>
-      <div class="feld">
-        <div class="feld-kopf"><label for="e-kosten">Kosten des Anbieters pro Jahr</label> <output for="e-kosten" data-zeige="kosten">0,20 %</output></div>
-        <input type="range" id="e-kosten" name="kosten" min="0" max="1" step="0.01" value="0.2">
-        <p class="feldhilfe">Im <a href="#anbieter">Vergleich</a> kannst du einen Anbieter wählen.</p>
-      </div>
-      <div class="feld" id="kindergeld">
-        <div class="feld zeile">
-          <label for="e-kinder">Kinder mit Kindergeld</label>
-          <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+        <div class="feld">
+          <div class="feld-kopf"><label for="e-jahre">Jahre bis zur Auszahlung</label><span data-zeige="jahre">30 Jahre</span></div>
+          <input type="range" id="e-jahre" name="jahre" min="5" max="45" step="1" value="30">
         </div>
-        <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Jahre bekommst du noch Kindergeld? Zähle 2027 mit. Passe die Vorgabe je Kind an.</p>
       </div>
-      <div class="feld zeile">
-        <label class="haken"><input type="checkbox" id="e-unter25" name="unter25"> Ich bin jünger als 25</label>
+      <div class="parameter">
+        <fieldset class="feld stufen">
+          <legend>Aktienanteil</legend>
+          <div class="stufenwahl">
+            <label><input type="radio" name="aktienquote" value="0"><span>0 %</span></label>
+            <label><input type="radio" name="aktienquote" value="0.25"><span>25 %</span></label>
+            <label><input type="radio" name="aktienquote" value="0.5"><span>50 %</span></label>
+            <label><input type="radio" name="aktienquote" value="0.75" checked><span>75 %</span></label>
+            <label><input type="radio" name="aktienquote" value="1"><span>100 %</span></label>
+          </div>
+        </fieldset>
+        <details class="einstellung">
+          <summary>Kinder und Berufseinstieg<small id="familie-kurz"></small></summary>
+          <div class="feld" id="kindergeld">
+            <div class="feld zeile">
+              <label for="e-kinder">Kinder mit Kindergeld</label>
+              <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+            </div>
+            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Kindergeldjahre bleiben dir ab 2027? Wir zählen höchstens die Jahre deiner Sparzeit.</p>
+          </div>
+          <div class="feld">
+            <label class="haken"><input type="checkbox" id="e-unter25" name="unter25"> Anfang 2027 bin ich unter 25.</label>
+          </div>
+        </details>
+        <details class="einstellung">
+          <summary>Kosten, Steuern und Inflation<small id="annahmen-kurz"></small></summary>
+          <div class="feld">
+            <div class="feld-kopf"><label for="e-kosten">Depotkosten pro Jahr</label><span data-zeige="kosten">0,20 %</span></div>
+            <input type="range" id="e-kosten" name="kosten" min="0" max="1" step="0.01" value="0.2" aria-describedby="kostenhilfe">
+            <p class="feldhilfe" id="kostenhilfe">Wähle im <a href="#anbieter">Vergleich</a> einen Anbieter. Der Regler ersetzt dessen Kostenplan durch einen festen Satz.</p>
+          </div>
+          <div class="feld">
+            <div class="feld-kopf"><label for="e-steuer">Steuersatz im Alter</label><span data-zeige="steuer">15 %</span></div>
+            <input type="range" id="e-steuer" name="steuer" min="0" max="42" step="1" value="15" aria-describedby="steuerhilfe">
+            <p class="feldhilfe" id="steuerhilfe">Schätze den Steuersatz auf die zusätzliche Auszahlung im Alter. Steuererstattungen beim Einzahlen bleiben außen vor.</p>
+          </div>
+          <div class="feld">
+            <div class="feld-kopf"><label for="e-inflation">Erwartete Inflation pro Jahr</label><span data-zeige="inflation">2,5 %</span></div>
+            <input type="range" id="e-inflation" name="inflation" min="0" max="6" step="0.5" value="2.5">
+          </div>
+        </details>
       </div>
-    </form>
+    </div>
 
-    <div class="ergebnis" id="ergebnis" aria-live="polite">
-      <div class="prognose">
-        <p class="prognose-kopf">Deine Kaufkraft bei Rentenbeginn nach Steuer</p>
+    <div class="ergebnis" id="ergebnis">
+      <div class="bilanz">
+        <p class="auszahlung"><strong data-e="rente">–</strong> im Monat</p>
+        <p class="auszahlplan">Nach Steuer · heutige Kaufkraft · mittlerer Verlauf</p>
+        <p class="kapital">Kapital bei Rentenbeginn <b data-e="kapital">–</b></p>
+        <p class="einheit">Von 67 bis 85 · rund <span data-e="pizza">–</span> monatlich</p>
+        <p id="kostenquelle" hidden></p>
+        <figure class="grafik">
+          <figcaption>Depot vor Steuer <span>in heutigen Euro</span></figcaption>
+          <svg id="grafik" role="img" aria-labelledby="grafik-text" viewBox="0 0 640 306" preserveAspectRatio="xMidYMid meet"></svg>
+          <p id="grafik-text" class="unsichtbar"></p>
+          <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">Freier Sparplan</span> <span class="l-ein">Eingezahlt</span></p>
+          <p class="anm">Blau und Violett zeigen den mittleren Verlauf. Die Flächen umfassen jährlich die mittleren 80 % der 2.000 Simulationen. Je 10 % liegen darunter und darüber.</p>
+        </figure>
+      </div>
+      <div class="szenarien">
+        <h3>Bei Rentenbeginn nach Steuer</h3>
+        <p class="feldhilfe">Alle Beträge in heutiger Kaufkraft</p>
+        <p class="steuerbruecke">Im mittleren Verlauf bleiben von <b data-e="brutto">–</b> vor Steuer <b data-e="kapital">–</b> im Vorsorgedepot.</p>
         <table class="buchung ergebnistabelle">
-          <thead><tr><th scope="col"></th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
+          <caption class="unsichtbar">Kapital bei Rentenbeginn nach Steuer in heutigen Euro</caption>
+          <thead><tr><th scope="col">Anlage</th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
           <tbody>
             <tr class="mitzeile"><th scope="row">Vorsorge&shy;depot</th><td data-e="mit.p10">–</td><td data-e="mit.p50">–</td><td data-e="mit.p90">–</td></tr>
-            <tr><th scope="row">Sparplan ohne Zulage</th><td data-e="ohne.p10">–</td><td data-e="ohne.p50">–</td><td data-e="ohne.p90">–</td></tr>
+            <tr><th scope="row">Freier Sparplan</th><td data-e="ohne.p10">–</td><td data-e="ohne.p50">–</td><td data-e="ohne.p90">–</td></tr>
           </tbody>
         </table>
-        <p class="einheit">in Pizzen zu je 10 € heute · <span data-e="eingezahlt">–</span> Pizzen eingezahlt</p>
-        <p id="kostenquelle" hidden></p>
+        <p class="einheit">Eigene Einzahlungen · <b data-e="eingezahlt">–</b></p>
+        <p class="differenz" data-e="differenz"></p>
+        <p class="feldhilfe">Der freie Sparplan kostet 0,20 % pro Jahr. Zulagen, Kosten und Steuern beeinflussen den Unterschied.</p>
+        <details class="einstellung">
+          <summary>Zulagen und nötige Rendite</summary>
+          <dl class="kennzahlen">
+            <div><dt>Zulagen in heutiger Kaufkraft</dt><dd data-e="zulage">–</dd></div>
+            <div><dt>Rendite zum Kaufkrafterhalt</dt><dd data-e="huerde">–</dd></div>
+            <div><dt>Zulage wirkt wie</dt><dd data-e="zulagerendite">–</dd></div>
+          </dl>
+          <p class="feldhilfe">Beim Depot zählt dein Steuersatz im Alter. Beim freien Sparplan besteuern wir die Gewinne. Details findest du unter „Für Studierende“.</p>
+        </details>
       </div>
-      <dl class="kennzahlen">
-        <div><dt>Zulagen insgesamt</dt><dd data-e="zulage">–</dd></div>
-        <div><dt>Nötige Rendite für deine Kaufkraft</dt><dd data-e="huerde">–</dd></div>
-        <div><dt>Zulage wirkt wie</dt><dd data-e="zulagerendite">–</dd></div>
-        <div><dt>Reicht im mittleren Verlauf für</dt><dd data-e="rente">–</dd></div>
-      </dl>
-      <p class="hinweis" id="hinweis-zulage" hidden></p>
-      <figure class="grafik">
-        <figcaption>Dein Depot über die Jahre, real vor Steuer: Linie im mittleren Verlauf, Fläche zwischen schlechtem und gutem.</figcaption>
-        <svg id="grafik" role="img" aria-labelledby="grafik-text" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet"></svg>
-        <p id="grafik-text" class="unsichtbar"></p>
-        <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">ohne Zulage</span> <span class="l-ein">eingezahlt (real)</span></p>
-      </figure>
     </div>
-  </div>
+    <p id="rechner-status" role="status" class="unsichtbar" aria-atomic="true"></p>
+  </form>
   <details class="studi">
     <summary>Für Studierende: so rechnet der Rechner</summary>
     <div>
@@ -566,7 +604,7 @@
       <p><b>Steuer im Vorsorgedepot.</b> Dein Steuersatz im Alter gilt für den geförderten Teil. Dieser umfasst Beiträge bis 1.800 € jährlich, Zulagen und Erträge. Bei höheren Beiträgen besteuert das Modell zusätzlich die Mehrerträge. Ab zwölf Vertragsjahren zählt davon die Hälfte.</p>
       <p><b>Steuer im freien Sparplan.</b> Wir modellieren einen einzelnen Fonds mit fester Aktienquote. Ab 25 % Aktien gelten 15 % Teilfreistellung. Erst über 50 % gelten 30 %. Maßgeblich sind die Anlagebedingungen des jeweiligen Fonds. Auf den verbleibenden Gewinn entfallen 26,375 % Abgeltungsteuer einschließlich Solidaritätszuschlag.</p>
       <p>Wir lassen den Sparerpauschbetrag im freien Sparplan außen vor. Auch zusätzliche Steuererstattungen durch die Günstigerprüfung bleiben unberücksichtigt.</p>
-      <p><b>Auszahlung.</b> Die Monatsrente in Pizzen nimmt einen Auszahlplan von 67 bis 85 mit 1 % realer Verzinsung an: <var>R</var><sub>Monat</sub> = <var>K</var> · <var>i</var> / (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>).</p>
+      <p><b>Auszahlung.</b> Für die Monatszahlung aus dem Kapital nach Steuer rechnen wir mit einem Auszahlplan von 67 bis 85 und 1 % realer Verzinsung pro Jahr. <var>R</var><sub>Monat</sub> = <var>K</var> · <var>i</var> / (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>).</p>
       <p class="vorlesung">Vorlesungen: Investition und Finanzierung (BSc), Finanzmathematik; Digital Finance (BSc), Zufallszahlen und Value at Risk.</p>
     </div>
   </details>

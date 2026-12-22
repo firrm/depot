@@ -189,11 +189,15 @@ export function zulageWertReal(eingabe) {
   return (mit.g + mit.f - ohne.g - ohne.f) / (1 + e.inflation) ** e.jahre;
 }
 
-// Monatliche Auszahlung in Pizzen
-export function rentePizzenProMonat(endwertReal, bisAlter = 85, abAlter = 67, realzins = 0.01) {
+// Monatliche Auszahlung in heutiger Kaufkraft
+export function renteEuroProMonat(endwertReal, bisAlter = 85, abAlter = 67, realzins = 0.01) {
   const n = (bisAlter - abAlter) * 12;
   if (endwertReal <= 0 || n <= 0) return 0;
-  if (realzins === 0) return endwertReal / n / PIZZA;
+  if (realzins === 0) return endwertReal / n;
   const i = (1 + realzins) ** (1 / 12) - 1;
-  return (endwertReal * i) / (1 - (1 + i) ** -n) / PIZZA;
+  return (endwertReal * i) / (1 - (1 + i) ** -n);
+}
+
+export function rentePizzenProMonat(...werte) {
+  return renteEuroProMonat(...werte) / PIZZA;
 }

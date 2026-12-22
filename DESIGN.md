@@ -133,7 +133,7 @@ components:
 
 Auf warmem Papier treffen drei Linien an einer Pizza zusammen. Jede führt direkt zu einem Ziel. Wer ein Kapitel öffnet, sieht dieselben Strecken als Reihe nummerierter Haltestellen. Der gefüllte Kreis zeigt den Standort.
 
-Die Pizza ist die gemeinsame Maßeinheit. Im Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Rechner und im Vergleich lässt sich ablesen, wie viele Pizzen du dir später leisten kannst und wie viele davon die Kosten aufzehren.
+Im Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich zeigt die Pizza, wie viel Kaufkraft die Kosten aufzehren. Der Rechner zeigt Euro und übersetzt nur die monatliche Auszahlung in Pizzen.
 
 **Key Characteristics:**
 
@@ -236,6 +236,10 @@ Das μ-σ-Diagramm im Studierendenbereich zeigt nominale Jahreswerte. Der gelbe 
 Die Stufenwahl verbindet gleich breite Radiofelder. Hover tönt ein Feld hellblau, die aktive Stufe erscheint hell auf Tinte. Für Kinder und Restjahre dienen native Auswahllisten, für die Altersfrage ein Kontrollkästchen.
 
 ### Ergebnisse und Diagramm
+
+Unter der Sparrate führen drei Tasten zu 10 €, 30 € und 150 € pro Monat. Gelb markiert die gewählte Grenze und die jährliche Grundzulage. Die Zulage reagiert sofort auf Eingaben.
+
+Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen das Kapital bei Rentenbeginn und der kleine Pizzavergleich. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Familienangaben, Kosten, Steuern, Inflation und weitere Kennzahlen lassen sich aufklappen.
 
 Die Tabelle zeigt die Kaufkraft bei Rentenbeginn nach Steuer. Unter „schlecht“, „mittel“ und „gut“ stehen das 10., 50. und 90. Perzentil. Die Depotzeile liegt auf Hellblau. Liegt der Wert unter den realen Einzahlungen, ergänzt der Rechner die Zahl um „Verlust“.
 

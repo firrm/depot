@@ -499,7 +499,6 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 }
 
 /* Eingaben */
-.rechner { display: grid; gap: 2.5rem; }
 .feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; }
 .feld + .feld { margin-top: 1.1rem; }
 .zeile { align-items: center; }
@@ -554,17 +553,89 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 }
 
 /* Rechner */
-.prognose-kopf { font-weight: 720; font-size: 1.25rem; line-height: 1.25; margin-bottom: .75rem; }
-.einheit, #kostenquelle { margin-top: .75rem; }
-#kostenquelle { font-weight: 700; color: var(--violett); }
-.kennzahlen { margin-block: 1.25rem; }
+#rechner { padding-top: 1.6rem; gap: 1.5rem; }
+.rechner-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; }
+#rechner-t { font-size: 2rem; }
+#beispiel-reset {
+  min-height: 2.75rem;
+  padding: .3rem 0;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--blau);
+}
+#beispiel-reset:hover { color: var(--tinte); }
+.rechner { display: grid; gap: 1.25rem; font-size: 1rem; }
+.rechner [data-zeige] { font: 700 1rem var(--zahl); color: var(--blau); white-space: nowrap; }
+.rechner .feld + .feld { margin-top: .9rem; }
+.eingaben, .ergebnis { display: contents; }
+.basis { order: 1; }
+.bilanz { order: 2; }
+.parameter { order: 3; }
+.szenarien { order: 4; }
+.ratenwahl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+.ratenwahl button {
+  border: 1px solid var(--linie);
+  background: transparent;
+  padding: .5rem .1rem;
+  line-height: 1.25;
+  font-size: .875rem;
+  font-weight: 510;
+}
+.ratenwahl b { display: block; font-size: 1.0625rem; }
+.ratenwahl button:hover { border-color: var(--blau); background: var(--hell); }
+.ratenwahl [aria-pressed=true] { border-color: var(--tinte); background: var(--gelb); }
+.foerderung { margin-top: .7rem; }
+.foerderung strong { font: inherit; font-weight: 780; background: #ffe4a2; padding-inline: .35rem; }
+.foerderung p + p { color: var(--sekundaer); line-height: 1.35; font-weight: 450; margin-top: .25rem; font-size: .9375rem; }
+.foerderung #zusatzfoerderung { color: var(--tinte); font-weight: 620; }
+.restjahre { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; }
+.restjahre select { grid-area: 1 / 2 / 3; }
+.restjahre small { grid-column: 1; }
+.einstellung { border-top: 1px solid var(--linie); margin-top: 1.1rem; }
+.einstellung + .einstellung { margin-top: .25rem; }
+.einstellung summary { cursor: pointer; font-weight: 690; padding-block: .85rem; }
+.einstellung summary:hover { color: var(--blau); }
+.einstellung summary small { display: block; font-size: .92rem; color: var(--sekundaer); font-weight: 470; }
+.einstellung .feldhilfe { text-wrap: pretty; }
+.auszahlung { font-size: 1.25rem; font-weight: 650; line-height: 1.1; }
+.auszahlung strong { font-size: 2.75rem; letter-spacing: -.035em; font-weight: 800; }
+.auszahlplan { font-weight: 560; line-height: 1.35; margin-top: .4rem; text-wrap: balance; }
+.bilanz .einheit { text-wrap: balance; }
+.kapital { margin-top: .65rem; }
+.kapital b { white-space: nowrap; }
+#kostenquelle { margin-top: .5rem; font-weight: 700; color: var(--violett); }
+.szenarien { border-top: 2px solid; padding-top: 1.25rem; }
+.szenarien h3 { font-size: 1.375rem; letter-spacing: -.02em; margin-bottom: .35rem; }
+.szenarien :is(.steuerbruecke, .differenz, .einheit) { margin-top: .8rem; }
+.ergebnistabelle td { white-space: nowrap; }
+.ergebnistabelle .rot small { color: inherit; font-weight: 600; }
+.kennzahlen { margin-bottom: 1.25rem; }
 .kennzahlen dd { font-size: 1.25rem; text-align: right; font-weight: 740; }
 .kennzahlen dt { flex: 0 0 43%; }
 .kennzahlen small, .buchung small, .a-typ, .a-hinweis { display: block; font-size: .92rem; color: var(--sekundaer); font-weight: 450; }
-.ergebnistabelle .rot small { color: inherit; font-weight: 600; }
 .wort { font-size: 1rem; }
-.grafik { margin-top: 1.5rem; }
-.grafik figcaption { font-size: 1rem; }
+.grafik { margin-top: 1.25rem; }
+.grafik figcaption { font-size: 1.0625rem; margin-bottom: .15rem; }
+.grafik figcaption span { display: inline-block; }
+.grafik .anm { margin-top: .45rem; }
+@media (max-width: 35rem) {
+  #rechner { gap: .8rem; padding-top: .9rem; }
+  #rechner-t { font-size: 1.7rem; }
+  .rechner { gap: .85rem; }
+  .auszahlung strong { font-size: 2.15rem; }
+  .auszahlplan { font-size: .9375rem; }
+  .ratenwahl button { font-size: .8125rem; }
+  .ergebnistabelle td { font-size: .94rem; }
+}
+@media (max-width: 23rem) {
+  .ratenwahl button { font-size: .75rem; }
+  .ergebnistabelle td { font-size: .82rem; padding-inline: .1rem; }
+  .kennzahlen dt { flex-basis: 39%; }
+}
 .achse text { fill: var(--sekundaer); font-size: 13px; }
 .band-mit { fill: var(--blau); opacity: .16; }
 .band-ohne { fill: var(--violett); opacity: .13; }
@@ -578,7 +649,10 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .legende .l-ein::before { border-top: 3px dotted var(--tinte); }
 @media (min-width: 58rem) {
   .rechner { grid-template-columns: 2fr 3fr; gap: 6%; }
+  .eingaben, .ergebnis { display: block; min-width: 0; }
   .eingaben { align-self: start; }
+  .parameter { margin-top: .95rem; }
+  .szenarien { margin-top: 1.5rem; }
 }
 
 /* Vergleich */
