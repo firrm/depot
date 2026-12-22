@@ -163,12 +163,16 @@ export function starteKonsum() {
   const bild = document.querySelector('.konsum-bild');
   const ergebnis = document.querySelector('#konsum-fazit');
   const ziel = verdopplung(JAHRE);
+  const doppelt = wahl.querySelector('[value="doppelt"]');
+  wahl.querySelector('#doppel-zins').textContent = '≈ ' + prozent.format(ziel.nominal) + ' %';
 
   function aktualisiere() {
     const variante = modus.querySelector('input:checked').value;
     wahl.hidden = variante !== 'frei';
     bild.classList.toggle('mit-sparen', variante === 'mit');
     if (variante === 'mit') {
+      regler.valueAsNumber = PIZZA / 2;
+      doppelt.checked = true;
       zeichne(bild, konsum(PIZZA / 2, ziel.nominal));
       ergebnis.textContent = `Heute und morgen je 1,5 Pizzen. Dafür müssen deine 5 € jährlich ${prozent.format(ziel.real)} % an Kaufkraft gewinnen.`;
     } else if (variante === 'ohne') {
@@ -177,7 +181,7 @@ export function starteKonsum() {
       ergebnis.textContent = fazit(r);
     } else {
       const betrag = regler.valueAsNumber;
-      const zins = Number(wahl.querySelector('input:checked').value);
+      const zins = doppelt.checked ? ziel.nominal : Number(wahl.querySelector('input:checked').value);
       const r = konsum(betrag, zins);
       wahl.querySelector('#sparwert').textContent = euro.format(betrag);
       regler.setAttribute('aria-valuetext', euro.format(betrag));

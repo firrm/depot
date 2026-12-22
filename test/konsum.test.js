@@ -24,7 +24,7 @@ test('Inflation bestimmt den realen Wert des Verzichts', () => {
 });
 
 test('alle Reglerwerte erfüllen die Budgetgleichungen', () => {
-  for (const zins of [0, 2.5, 4]) {
+  for (const zins of [0, 2.5, 4, verdopplung(30).nominal]) {
     for (let euro = 0; euro <= 20; euro += 2.5) {
       const r = konsum(euro, zins);
       assert.equal(r.heute + r.sparen, 2);

@@ -1,3 +1,4 @@
+import { satz } from './kostenanzeige.js';
 import { VORGABEN, PIZZA, noetigeRendite, zulageWertReal } from './modell.js';
 import { kostenUeberLaufzeit, kostenplan } from './anbieter.js';
 
@@ -19,8 +20,7 @@ export function zeigeZulage(kosten, anbieter) {
   const text = (id, wert) => { bild.querySelector('#' + id).textContent = wert; };
 
   regler.value = String(kosten * 100);
-  const anzeige = (kosten * 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + ' %';
-  text('plan-info', anbieter ? `Kostenplan von ${anbieter.name}. Verschieben ersetzt ihn durch einen festen Satz.` : '');
+  const anzeige = satz(kosten);
   const { ohne, mit, zulagePizzen, kostenPizzen, kostenanteil } = foerdervergleich(kosten, anbieter?.aktion);
   const vorteil = dezimal.format((ohne - mit) * 100);
   regler.style.setProperty('--fuell', regler.valueAsNumber / regler.max * 100 + '%');

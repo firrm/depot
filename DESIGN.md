@@ -221,13 +221,13 @@ Der nächste Schritt ist ein dunkler Link mit heller Schrift, bei Hover blau. De
 
 Blau zeigt heutigen Konsum und Rente. Eine gestrichelte Kontur zeigt den Verzicht, Gelb die spätere Anlage. Bei „Mit Sparen“ zeichnet sich der Pfeil in 550 ms. Nach 200 ms blendet die Grafik den Ertrag über 350 ms ein. Bei reduzierter Bewegung steht das Ergebnis sofort da.
 
-„Selbst testen“ öffnet Sparbetrag und Rendite. Der Zeitregler verschiebt den gelben Punkt auf der blauen Kurve und aktualisiert den Ergebnissatz. Im Inflationsbeispiel bleibt der Durchmesser gleich. Die sichtbaren Pizzastücke zeigen die verbleibende Kaufkraft. Eine gestrichelte Kontur markiert die fehlenden Stücke.
+„Selbst testen“ übernimmt die 5 € aus „Mit Sparen“. Die voreingestellte nominale Rendite von rund 4,90 % verdoppelt deren Kaufkraft in 30 Jahren im Beispiel. Der Zeitregler verschiebt den gelben Punkt auf der blauen Kurve und aktualisiert den Ergebnissatz. Im Inflationsbeispiel bleibt der Durchmesser gleich. Die sichtbaren Pizzastücke zeigen die verbleibende Kaufkraft. Eine gestrichelte Kontur markiert die fehlenden Stücke.
 
 ### Rendite und Risiko
 
 Alle drei Anlagen teilen eine Skala in Pizzen. Die gestrichelte Linie markiert die reale Einzahlung. Offene Kreise zeigen das 10. und 90. Perzentil, ein gefüllter Punkt den Median. Beim Wechsel des Verlaufs wandert die Pizza in 440 ms zum gewählten Wert. Bei reduzierter Bewegung springt sie direkt dorthin. Bis 23rem bleiben drei Skalenwerte sichtbar. Die Tabelle lässt sich aufklappen. Schalter und Tabelle verwenden dieselben Gesichter und Szenarionamen wie der Rechner. Die hellgelbe Spalte folgt der Auswahl im jeweiligen Kapitel.
 
-Das μ-σ-Diagramm im Studierendenbereich zeigt nominale Jahreswerte. Der gelbe Punkt folgt dem Regler für den Aktienanteil. Die horizontale Achse misst die Standardabweichung, die vertikale die erwartete Rendite.
+Das μ-σ-Diagramm unter „Weitere Details“ zeigt nominale Jahreswerte. Der gelbe Punkt folgt dem Regler für den Aktienanteil. Die horizontale Achse misst die Standardabweichung, die vertikale die erwartete Rendite.
 
 ### Depot und Zulage
 
@@ -237,15 +237,15 @@ Das μ-σ-Diagramm im Studierendenbereich zeigt nominale Jahreswerte. Der gelbe 
 
 Über dem Regler stehen links die Frage und rechts der blaue Wert. Der gelbe Griff mit dunklem Rand läuft auf einer 0.4rem starken Spur innerhalb einer 2.75rem hohen Bedienfläche. Der blaue Abschnitt folgt dem Wert. Im Rechner startet die Berechnung 150 ms nach der letzten Eingabe.
 
-Die Stufenwahl verbindet gleich breite Radiofelder. Hover tönt ein Feld hellblau, die aktive Stufe erscheint hell auf Tinte. Für Kinder und Restjahre dienen native Auswahllisten, für die Altersfrage ein Kontrollkästchen. Passt das angegebene Alter nicht zur Auszahlung mit 67, erklärt ein Hinweis den Konflikt. Ein Knopf setzt die Laufzeit auf 43 Jahre.
+Die Stufenwahl verbindet gleich breite Radiofelder. Hover tönt ein Feld hellblau, die aktive Stufe erscheint hell auf Tinte. Für Kinder und Restjahre dienen native Auswahllisten, für die Altersfrage ein Kontrollkästchen. Passt das angegebene Alter nicht zur Auszahlung mit 67, erklärt ein Hinweis den Konflikt. Ein Knopf setzt die Laufzeit auf 43 Jahre. Direkt bei der Altersfrage steht, wie die Laufzeit den Bonus beeinflusst.
 
 ### Ergebnisse und Diagramm
 
-Direkt unter der Sparrate steht die monatliche Zulage. Sie entspricht einem Zwölftel der Grund- und Kinderzulage im ersten Jahr. Der einmalige Bonus steht separat. Die wählbaren Marken bei 10 €, 30 € und 150 € sitzen am Regler. Ihre Position folgt dem Mittelpunkt des Griffs. Gelb markiert den gewählten Schwellenwert. Die Laufzeit nennt auch das erste Auszahlungsjahr.
+Direkt unter der Sparrate steht die monatliche Zulage. Sie entspricht einem Zwölftel der Grund- und Kinderzulage im ersten Jahr. Der einmalige Bonus steht separat. Die wählbaren Marken bei 10 €, 30 € und 150 € sitzen am Regler. Die unterstrichenen Beträge bieten mindestens 44 Pixel hohe Bedienflächen. Ihre Position folgt dem Mittelpunkt des Griffs. Gelb markiert den gewählten Schwellenwert. Die Laufzeit nennt auch das erste Auszahlungsjahr.
 
 Der Risikoregler rastet bei fünf Aktienanteilen ein. Über der Farbspur steht die Aktienquote, darunter die Aufteilung in Aktien und Anleihen. Darunter steht die Spanne der monatlichen Nettoauszahlungen für die mittleren 80 % der Simulationen.
 
-Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen das Kapital bei Rentenbeginn und die Dauer des Auszahlplans. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Kosten, Steuern und Inflation stehen über den Familienangaben und sind zunächst aufgeklappt. Mobil begleitet eine kompakte Zeile mit Nettozahlung und Spanne die weiteren Regler. Der Pizzavergleich folgt dort unter den Eingaben. Auf großen Bildschirmen stehen Verteilung und Tabelle nebeneinander unter beiden Spalten.
+Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen das Kapital bei Rentenbeginn und die Dauer des Auszahlplans. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Kosten, Steuern und Inflation stehen über den Familienangaben und sind zunächst aufgeklappt. Mobil begleitet eine kompakte Zeile mit Nettozahlung und Spanne die weiteren Regler. Der Pizzavergleich folgt dort unter den Eingaben. Am Desktop bleibt die Nettozahlung beim Scrollen in einer Kurzfassung sichtbar. Auf großen Bildschirmen stehen Verteilung und Tabelle nebeneinander unter beiden Spalten.
 
 Unter der Kurve zeigt die Pizzagrafik den Konsum pro Tag oder Woche. Wie in Kapitel 1 reicht das Gehalt im Beispiel für zwei Pizzen am Tag, die Rente für eine halbe. Die Sparrate mindert den heutigen Konsum, die mittlere Nettoauszahlung ergänzt die Rente. Beide Balken nutzen denselben Maßstab und zeigen unter der Achse weitere Ausgaben. Für die Umrechnung hat jeder Monat 30 Tage. Über zwölf Pizzen pro Abschnitt steht eine Pizza mit Multiplikator für die Menge.
 
@@ -259,9 +259,9 @@ Der Verlauf zeigt reale Werte vor Steuer. Die blaue Linie zeigt den Median des V
 
 ### Anbietervergleich und Hinweise
 
-Der violette Balken zeigt die Kosten über die Laufzeit, die gelbe Marke den Wert der Zulagen. Bei Hover und Auswahl wird der unterstrichene Anbietername dunkler. Die Auswahl (`aria-pressed`) hinterlegt die Zeile hellblau und übernimmt den Kostenplan in den Rechner. Wer den Kostenregler bewegt, löst die Auswahl. Abwählen in der Liste stellt den zuvor eingestellten Satz wieder her. Fehlen Zulagen, entfallen gelbe Marke und Anteilsspalte. Die Quellen stehen unter der Methodik als Linkliste.
+Der violette Balken zeigt Gebühren und entgangene Erträge vor Steuer, die gelbe Marke den Wert der Zulagen. Beträge unter einer Pizza erscheinen in Euro und Cent. Positive Anteile unter einem Prozent erscheinen als „< 1 %“. Bei Hover und Auswahl wird der unterstrichene Anbietername dunkler. Die Auswahl (`aria-pressed`) hinterlegt die Zeile hellblau und übernimmt den Kostenplan in den Rechner. Im Vergleich und an beiden Kostenreglern stehen Aktionszeitraum und Folgesatz in getrennten Zeilen. Wer den Kostenregler bewegt, löst die Auswahl. Abwählen in der Liste stellt den zuvor eingestellten Satz wieder her. Fehlen Zulagen, entfallen gelbe Marke und Anteilsspalte. Die Quellen stehen unter der Methodik als Linkliste.
 
-Der volle Vergleich setzt acht bestätigte Anbieter aus mindestens drei Typen voraus. Angekündigte Angebote stehen in Schiefer ohne berechnete Werte. Ein hellgelber Hinweis kennzeichnet den Ladevorgang, Fehler und Daten, die älter als sieben Monate sind. Quellen und Stand bleiben beim Vergleich. Über der Liste steht dauerhaft, dass die Auswahl unvollständig sein kann und keine Empfehlung darstellt.
+Der volle Vergleich setzt acht bestätigte Anbieter aus mindestens drei Typen voraus. Angekündigte Angebote stehen in Schiefer ohne berechnete Werte. Ein hellgelber Hinweis kennzeichnet den Ladevorgang, Fehler und Daten, die älter als sieben Monate sind. Bei Ladefehlern lädt ein Knopf nur die Anbieterdaten erneut. Die Eingaben bleiben erhalten. Quellen und Stand bleiben beim Vergleich. Über der Liste steht dauerhaft, dass die Auswahl unvollständig sein kann und keine Empfehlung darstellt.
 
 ### Weitere Details
 

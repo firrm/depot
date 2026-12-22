@@ -6,23 +6,23 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="stylesheet" href="css/style.css?v=19">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
     "./js/rechner.js": "./js/rechner.js?v=6",
-    "./js/zulage.js": "./js/zulage.js?v=2",
-    "./js/phasen.js": "./js/phasen.js?v=2",
+    "./js/zulage.js": "./js/zulage.js?v=3",
+    "./js/phasen.js": "./js/phasen.js?v=3",
     "./js/grafik.js": "./js/grafik.js?v=5",
     "./js/risiko.js": "./js/risiko.js?v=2",
-    "./js/konsum.js": "./js/konsum.js?v=6",
+    "./js/konsum.js": "./js/konsum.js?v=7",
     "./js/modell.js": "./js/modell.js?v=4",
     "./js/anbieter.js": "./js/anbieter.js?v=2"
   }
 }
 </script>
-<script type="module" src="js/app.js?v=15"></script>
+<script type="module" src="js/app.js?v=16"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -205,17 +205,19 @@
       <div class="feld">
         <div class="feld-kopf">
           <label for="sparbetrag">Wie viel sparst du heute?</label>
-          <output for="sparbetrag" id="sparwert">10,00 €</output>
+          <output for="sparbetrag" id="sparwert">5,00 €</output>
         </div>
-        <input id="sparbetrag" type="range" min="0" max="20" step="2.5" value="10">
+        <input id="sparbetrag" type="range" min="0" max="20" step="2.5" value="5">
       </div>
       <fieldset class="feld stufen">
-        <legend>Jährliche Rendite nach Kosten und Steuern</legend>
+        <legend>Jährliche nominale Rendite nach Kosten und Steuern</legend>
         <div class="stufenwahl">
           <label><input type="radio" name="beispielzins" value="0"><span>0 %</span></label>
-          <label><input type="radio" name="beispielzins" value="2.5" checked><span>2,5 %</span></label>
+          <label><input type="radio" name="beispielzins" value="2.5"><span>2,5 %</span></label>
           <label><input type="radio" name="beispielzins" value="4"><span>4 %</span></label>
+          <label><input type="radio" name="beispielzins" value="doppelt" checked aria-describedby="doppel-hilfe"><span id="doppel-zins"></span></label>
         </div>
+        <p class="feldhilfe" id="doppel-hilfe">Der letzte Wert verdoppelt deine Kaufkraft in 30 Jahren.</p>
       </fieldset>
     </div>
     <p class="anm">30 Jahre · 2,5 % Inflation pro Jahr · ohne Zulage</p>
@@ -223,7 +225,7 @@
   </figure>
   <div class="lesespalte">
     <p>Eine Pizza kostet heute 10 €. Von deinen 20 € kannst du zwei kaufen. In der <b>Ansparphase</b> legst du einen Teil für später zurück. In der <b>Auszahlungsphase</b> kannst du das Geld ausgeben.</p>
-    <p><b>Was passiert, wenn du 5 € sparst?</b> Du verzichtest heute auf eine halbe Pizza. Damit du morgen eine ganze davon kaufen kannst, muss sich die Kaufkraft deiner Anlage <b>verdoppeln</b>.</p>
+    <p><b>Beispiel mit 5 € Sparbetrag.</b> Du verzichtest heute auf eine halbe Pizza. Damit du morgen eine ganze davon kaufen kannst, muss sich die Kaufkraft deiner Anlage <b>verdoppeln</b>.</p>
     <p>Gelingt das, kommt zur halben Pizza aus der Rente eine ganze dazu. So kannst du dir heute und morgen je <b>1½ Pizzen</b> leisten. Das nennt man <b>Konsumglättung</b>.</p>
     <p class="aktionen"><a class="knopf" href="#rechner">Zum Vorsorgerechner</a> <a class="leise" href="#sparbeginn">Welche Rendite brauche ich?</a></p>
   </div>
@@ -424,12 +426,13 @@
       </dl>
       <div class="zinsskala" aria-hidden="true"><span>0 %</span><span>1 %</span><span>2 %</span><span>3 %</span><span>4 %</span></div>
       <div class="feld" id="gebuehren-wahl" hidden>
+        <div class="kostenplan" id="plan-info" hidden></div>
         <div class="feld-kopf">
           <label for="gebuehren">Depotkosten pro Jahr</label>
           <output id="gebuehren-satz" for="gebuehren">0,20 %</output>
         </div>
-        <input id="gebuehren" type="range" min="0" max="1" step="0.01" value="0.2" aria-describedby="gebuehren-tipp">
-        <p id="gebuehren-tipp" class="feldhilfe">Dieser Regler ändert auch die Kosten im <a href="#rechner">Rechner</a>. <span id="plan-info"></span></p>
+        <input id="gebuehren" type="range" min="0" max="1" step="0.01" value="0.2" aria-describedby="plan-info gebuehren-tipp">
+        <p id="gebuehren-tipp" class="feldhilfe">Dieser Regler ändert auch die Kosten im <a href="#rechner">Rechner</a>. <span class="plan-ersatz" hidden>Verschieben ersetzt den Kostenplan durch einen festen Satz.</span></p>
       </div>
       <noscript><p class="anm">Das Depot kostet hier 0,20 % im Jahr.</p></noscript>
       <p class="zinsvorteil" aria-live="polite" aria-atomic="true">Du brauchst <b id="zins-differenz">1,00 Prozentpunkt</b> weniger Rendite pro Jahr.</p>
@@ -552,9 +555,10 @@
         <details class="einstellung" id="annahmen" open>
           <summary>Kosten, Steuern und Inflation<small id="annahmen-kurz"></small></summary>
           <div class="feld">
+            <div class="kostenplan" id="rechner-plan" hidden></div>
             <div class="feld-kopf"><label for="e-kosten">Depotkosten pro Jahr</label><span data-zeige="kosten">0,20 %</span></div>
-            <input type="range" id="e-kosten" name="kosten" min="0" max="1" step="0.01" value="0.2" aria-describedby="kostenhilfe">
-            <p class="feldhilfe" id="kostenhilfe">Wähle im <a href="#anbieter">Vergleich</a> einen Anbieter. Der Regler ersetzt dessen Kostenplan durch einen festen Satz. Der Satz gilt auch im <a href="#zulage">Zulagenbeispiel</a>.</p>
+            <input type="range" id="e-kosten" name="kosten" min="0" max="1" step="0.01" value="0.2" aria-describedby="rechner-plan kostenhilfe">
+            <p class="feldhilfe" id="kostenhilfe"><span id="plan-wahl">Wähle im <a href="#anbieter">Vergleich</a> einen Anbieter.</span><span class="plan-ersatz" hidden>Verschieben ersetzt den Kostenplan durch einen festen Satz.</span> Änderungen gelten auch im <a href="#zulage">Zulagenbeispiel</a>.</p>
           </div>
           <div class="feld">
             <div class="feld-kopf"><label for="e-steuer">Steuersatz im Alter</label><span data-zeige="steuer">15 %</span></div>
@@ -577,8 +581,8 @@
           </div>
           <div class="feld">
             <label class="haken"><input type="checkbox" id="e-unter25" name="unter25" aria-describedby="bonus-hilfe"> Anfang 2027 bin ich unter 25.</label>
+            <p class="feldhilfe" id="bonus-hilfe" role="status"></p>
             <div class="bonus-korrektur" hidden>
-              <p class="feldhilfe" id="bonus-hilfe" role="status"></p>
               <button type="button" class="knopf" id="bonus-laufzeit">Mit 43 Jahren Sparzeit rechnen</button>
             </div>
           </div>
@@ -587,6 +591,9 @@
     </div>
 
     <div class="ergebnis" id="ergebnis">
+      <div class="netto-kurz" aria-hidden="true" hidden>
+        <p>Netto im Monat · Mittel <b data-e="rente">–</b></p>
+      </div>
       <div class="bilanz">
         <p class="auszahlung"><strong data-e="rente">–</strong> im Monat</p>
         <p class="auszahlplan">Nach Steuer · heutige Kaufkraft · mittlerer Verlauf</p>

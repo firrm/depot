@@ -62,7 +62,7 @@ export function zeichnePhasen(svg, m, zeit) {
     <rect x="304" y="${312 - rente}" width="166" height="${rente}" fill="var(--blau)"/>
     ${beschriftung('Sparen', m.verzicht, 93, sparenY, sparen)}
     ${beschriftung('Konsum', m.heute, 93, wenig ? links - 32 : 312 - konsum / 2, konsum, !wenig)}
-    ${beschriftung('Aus dem Depot', m.depot, 387, depotY, depot)}
+    ${beschriftung(depot < 115 ? 'Depot' : 'Aus dem Depot', m.depot, 387, depotY, depot)}
     ${renteText}
     <g fill="none" stroke="var(--blau)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M183 ${start}C241 ${start} 239 ${ende} 296 ${ende}m-10 -7l10 7-10 7"/>

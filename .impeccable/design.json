@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T13:51:12+00:00",
+  "generatedAt": "2026-12-22T14:24:52+00:00",
   "title": "Design System: Das Vorsorgedepot",
   "extensions": {
     "colorMeta": {
@@ -348,7 +348,7 @@
       "name": "Anbieter wählen",
       "kind": "button",
       "refersTo": "anbieter-wahl",
-      "description": "Ein unterstrichener Name übernimmt den Kostenplan.",
+      "description": "Ein unterstrichener Name übernimmt den Kostenplan mit Aktionszeitraum und Folgesatz. Erneutes Wählen stellt den eigenen Satz wieder her.",
       "html": "<div class=\"ds-demo\"><button type=\"button\" class=\"ds-anbieter-wahl\" aria-pressed=\"false\">flatex</button></div>",
       "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-anbieter-wahl { border: 0; padding: .55rem 0; text-align: left; text-decoration: underline; text-underline-offset: .22em; background: transparent; color: var(--blau); font-weight: 730; } .ds-anbieter-wahl:hover, .ds-anbieter-wahl[aria-pressed=true] { color: var(--tinte); text-decoration-thickness: .16em; } .ds-anbieter-wahl:active{color:var(--tinte);text-decoration-thickness:.16em}"
     },
@@ -367,7 +367,7 @@
     "keyCharacteristics": [
       "Drei gleichrangige Einstiege, sieben direkt verlinkte Haltestellen.",
       "Kräftige Archivo, dunkle Tinte und offene Flächen.",
-      "Eine Pizza entspricht 10 € heutiger Kaufkraft. Im Rechner zeigt sie den Konsum pro Tag oder Woche."
+      "Eine Pizza entspricht 10 € heutiger Kaufkraft. Im Rechner zeigt sie den Konsum pro Tag oder Woche. Im Vergleich erscheinen Kosten unter einer Pizza in Euro und Cent."
     ],
     "rules": [
       {
