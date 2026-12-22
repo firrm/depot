@@ -12,6 +12,15 @@
         ],
         "createdAt": "2026-12-21T17:54:53.990Z",
         "reason": "Segmentschalter, Innenabstand sitzt auf den Spans"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "vorsorgedepot/index.html"
+        ],
+        "createdAt": "2026-12-22T11:19:03.152Z",
+        "reason": "Der Nutzer wählte die Palette Tinte mit warmweißem Papier (#fffaf0) für den Linienplan."
       }
     ]
   }
