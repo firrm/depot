@@ -235,7 +235,8 @@ function zeigeSzenario(r, ansagen = false) {
   }[q];
   const beschreibung = { p10: 'schlechten', p50: 'mittleren', p90: 'guten' }[q];
   const satz = `Im ${beschreibung} Verlauf bekommst du <b>${geld.format(monat)} pro Monat</b>.`;
-  $('#rangtext').innerHTML = erklaerung + ' ' + satz;
+  const bezug = q === 'p50' ? '' : ` Im mittleren Verlauf sind es ${geld.format(renteEuroProMonat(r.ende.mit.p50))} pro Monat.`;
+  $('#rangtext').innerHTML = erklaerung + ' ' + satz + bezug;
   if (ansagen) $('#rechner-status').textContent = `${euro(netto)} nach Steuer. ${$('#rangtext').textContent}`;
 
   markiereSzenario($('#szenarien .ergebnistabelle'), q);
@@ -436,6 +437,25 @@ function starteNavigation() {
   const bereiche = $$('.bereiche a');
   const titel = document.title;
 
+  const wahl = $('.kapitelwahl');
+  wahl.hidden = false;
+  function zeigeKapitel(offen) {
+    wahl.setAttribute('aria-expanded', String(offen));
+    $('#kapitelaktion').textContent = offen ? 'Schließen' : 'Alle Kapitel';
+  }
+  wahl.addEventListener('click', () => zeigeKapitel(wahl.getAttribute('aria-expanded') !== 'true'));
+  $('.kapitel').addEventListener('keydown', event => {
+    if (event.key === 'Escape' && wahl.getAttribute('aria-expanded') === 'true') {
+      zeigeKapitel(false);
+      wahl.focus();
+    }
+  });
+  for (const link of links) {
+    link.addEventListener('click', () => {
+      if (link.hash === location.hash) zeigeSeite();
+    });
+  }
+
   function setzeZiel(link, ziel) {
     link.href = ziel?.hash ?? '#start';
     $('span', link).textContent = ziel ? $('span', ziel).textContent : 'Zur Startseite';
@@ -458,6 +478,8 @@ function starteNavigation() {
     for (const link of [...links, ...bereiche]) link.removeAttribute('aria-current');
     if (seite) {
       links[index].setAttribute('aria-current', 'step');
+      $('#standort').textContent = `${index + 1} von ${seiten.length} · ${$('span', links[index]).textContent}`;
+      zeigeKapitel(false);
       const bereich = bereiche.findLast(link =>
         seiten.findIndex(kapitel => '#' + kapitel.id === link.hash) <= index);
       bereich.setAttribute('aria-current', 'location');
