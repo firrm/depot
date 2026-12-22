@@ -1,4 +1,5 @@
 import { PIZZA, renteEuroProMonat } from './modell.js';
+import { GEHALT, RENTE } from './konsum.js';
 import { zulage } from './foerderung.js';
 
 const anzahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
@@ -21,17 +22,23 @@ export function kinderdauer(restjahre, laufzeit) {
   return Math.min(restjahre, laufzeit);
 }
 
-export function pizzaVergleich(euro) {
-  const wert = anzahl.format(euro / PIZZA);
-  return wert + (wert === '1' ? ' Pizza' : ' Pizzen');
+export function pizzaAnzahl(wert) {
+  if (wert > 0 && wert < 0.005) return '< 0,01 Pizzen';
+  if (wert % 1 === 0.5) {
+    return wert === 0.5 ? '½ Pizza' : Math.floor(wert) + '½ Pizzen';
+  }
+  const text = anzahl.format(wert);
+  return text + (text === '1' ? ' Pizza' : ' Pizzen');
 }
 
-// Beide Phasen nutzen denselben Maßstab
-export function pizzamengen(sparrate, auszahlung) {
-  const max = Math.max(sparrate, auszahlung) / PIZZA;
-  const faktor = [1, 2, 5, 10, 20].find(n => max <= n * 40) ?? Math.ceil(max / 40);
-  const anzahl = euro => euro / (PIZZA * faktor);
-  return { faktor, heute: anzahl(sparrate), morgen: anzahl(auszahlung) };
+export function konsumphasen(sparrate, auszahlung, tage) {
+  const sparen = sparrate / 30 * tage;
+  const netto = auszahlung / 30 * tage;
+  const verzicht = sparen / PIZZA;
+  const depot = netto / PIZZA;
+  const rente = RENTE * tage;
+  const heute = GEHALT * tage - verzicht;
+  return { sparen, netto, verzicht, heute, depot, rente, morgen: rente + depot };
 }
 
 export function szenario(r, q) {

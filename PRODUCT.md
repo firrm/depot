@@ -21,7 +21,7 @@ Eine Seite, drei Teile: Erklärung (Sparen = Konsum verschieben; nur oberhalb de
 
 ## Positioning
 
-Neutrale Lehr-Seite eines Lehrstuhls statt Vergleichsportal: kein Vertrieb, keine Affiliate-Links, keine Testsieger. Die Pizza veranschaulicht Kaufkraft in Erklärung und Vergleich. Im Rechner vergleicht sie den monatlichen Konsumverzicht mit der späteren Nettoauszahlung.
+Neutrale Lehr-Seite eines Lehrstuhls statt Vergleichsportal: kein Vertrieb, keine Affiliate-Links, keine Testsieger. Die Pizza veranschaulicht Kaufkraft in Erklärung und Vergleich. Im Rechner zeigt sie, wie Sparrate und spätere Nettoauszahlung den Konsum pro Tag oder Woche verändern.
 
 ## Operating Context
 

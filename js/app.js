@@ -7,7 +7,8 @@ import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegebe
 import { zeichneBand, zeichneVerteilung } from './grafik.js';
 import { starteKonsum } from './konsum.js';
 import { starteRisiko } from './risiko.js';
-import { START_JAHR, auszahlungsjahr, monatsband, szenario, foerderungImStartjahr, kinderdauer, pizzaVergleich, pizzamengen } from './rechner.js';
+import { START_JAHR, auszahlungsjahr, monatsband, szenario, foerderungImStartjahr, kinderdauer, konsumphasen } from './rechner.js';
+import { zeichnePhasen } from './phasen.js';
 import { starteZulage } from './zulage.js';
 
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
@@ -178,38 +179,14 @@ function zeigeFoerderung(e) {
   }
 }
 
-function zeichnePizzen(feld, menge) {
-  const ns = 'http://www.w3.org/2000/svg';
-  feld.replaceChildren();
-  // Größere Mengen in Achtelstücken zeigen
-  if (menge >= 1) menge = Math.round(menge * 8) / 8;
-  for (let i = 0; i < menge; i++) {
-    const bild = document.createElementNS(ns, 'svg');
-    bild.setAttribute('viewBox', '0 0 108 108');
-    const pizza = document.createElementNS(ns, 'use');
-    pizza.setAttribute('href', '#pizza');
-    bild.append(pizza);
-    if (menge - i < 1) bild.style.setProperty('--anteil', (menge - i) * 100 + '%');
-    feld.append(bild);
-  }
-}
-
 function zeigeKonsumvergleich(e, monatsrate) {
-  const { heute, morgen, faktor } = pizzamengen(e.sparrateMonat, monatsrate);
-  const groesste = Math.max(heute, morgen);
-  const spalten = Math.max(1, Math.ceil(Math.sqrt(1.6 * groesste)));
-  const raster = $('.phasen');
-  raster.style.setProperty('--spalten', spalten);
-  raster.style.setProperty('--reihen', Math.max(1, Math.ceil(groesste / spalten)));
-  zeichnePizzen($('#pizza-heute'), heute);
-  zeichnePizzen($('#pizza-morgen'), morgen);
-  setze('beitrag', euro(e.sparrateMonat));
-  setze('verzicht', pizzaVergleich(e.sparrateMonat));
-  setze('pizza', pizzaVergleich(monatsrate));
+  const tage = Number(form.elements.pizzatage.value);
+  const mengen = konsumphasen(e.sparrateMonat, monatsrate, tage);
+  const zeit = tage === 1 ? 'am Tag' : 'pro Woche';
+  zeichnePhasen($('#phasenbild'), mengen, zeit);
   setze('spardauer', e.jahre + ' Jahre');
-  const massstab = $('#pizzamassstab');
-  massstab.textContent = faktor === 1 ? '1 Pizza = 10 € in heutiger Kaufkraft'
-    : `1 Symbol = ${faktor} Pizzen · 1 Pizza = 10 €`;
+  setze('verzicht', monatsbetrag(mengen.sparen) + ' ' + zeit);
+  setze('ausgabe', monatsbetrag(mengen.netto) + ' ' + zeit);
 }
 
 function zeigeAuszahlung(e, r) {
@@ -469,6 +446,11 @@ function starteNavigation() {
 
 let warte;
 form.addEventListener('input', (ereignis) => {
+  if (ereignis.target.name === 'pizzatage') {
+    zeigeKonsumvergleich(leseEingaben(), renteEuroProMonat(letzteSimulation.ende.mit.p50));
+    $('#rechner-status').textContent = $('#phasenbeschreibung').textContent;
+    return;
+  }
   if (ereignis.target.name === 'szenario') {
     zeigeSzenario(letzteSimulation, true);
     return;

@@ -6,26 +6,39 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
-    "./js/rechner.js": "./js/rechner.js?v=4",
+    "./js/rechner.js": "./js/rechner.js?v=5",
     "./js/grafik.js": "./js/grafik.js?v=4",
-    "./js/konsum.js": "./js/konsum.js?v=5",
+    "./js/konsum.js": "./js/konsum.js?v=6",
     "./js/modell.js": "./js/modell.js?v=4",
     "./js/anbieter.js": "./js/anbieter.js?v=2"
   }
 }
 </script>
-<script type="module" src="js/app.js?v=10"></script>
+<script type="module" src="js/app.js?v=11"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
   <defs>
     <symbol id="pfeil" viewBox="0 0 24 24">
       <path d="M8 5L15 12L8 19" fill="none" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <g id="gesicht" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10.5"/>
+      <path d="M8.5 9v1M15.5 9v1" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <symbol id="schlecht" viewBox="0 0 24 24">
+      <use href="#gesicht"/><path d="M8 17Q12 11 16 17"/>
+    </symbol>
+    <symbol id="mittel" viewBox="0 0 24 24">
+      <use href="#gesicht"/><path d="M8 15H16"/>
+    </symbol>
+    <symbol id="gut" viewBox="0 0 24 24">
+      <use href="#gesicht"/><path d="M8 14Q12 20 16 14"/>
     </symbol>
     <symbol id="pizza" viewBox="-54 -54 108 108">
       <circle r="51" fill="#ffbe40" stroke="var(--tinte)" stroke-width="4"/>
@@ -572,32 +585,37 @@
           <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">Sparplan ohne Zulage</span> <span class="l-ein">Eingezahlt</span></p>
           <p class="anm">Blau und Violett zeigen den mittleren Verlauf. Die Flächen umfassen jährlich die mittleren 80 % der 2.000 Simulationen. Je 10 % liegen darunter und darüber.</p>
         </figure>
-        <figure class="konsumvergleich">
-          <figcaption>Konsum pro Monat
-            <span id="pizzamassstab">1 Pizza = 10 € in heutiger Kaufkraft</span>
+        <figure class="tagesbild" id="konsumvergleich">
+          <figcaption class="wahl">
+            <div class="titel">Was bleibt zum Ausgeben?
+              <span>1 Pizza = 10 € in heutiger Kaufkraft</span>
+            </div>
+            <div class="stufenwahl" role="group" aria-label="Zeitraum für den Konsumvergleich">
+              <label><input type="radio" name="pizzatage" value="1" checked><span>Pro Tag</span></label>
+              <label><input type="radio" name="pizzatage" value="7"><span>Pro Woche</span></label>
+            </div>
           </figcaption>
-          <div class="phasen">
-            <div class="phase">
-              <strong>Heute</strong>
-              <span>Ansparphase</span>
-              <span data-e="spardauer">–</span>
-              <div class="pizzafeld" id="pizza-heute" aria-hidden="true"></div>
-              <b data-e="verzicht">–</b>
-              <span><span data-e="beitrag">–</span> sparen</span>
-            </div>
-            <svg class="transferpfeil" viewBox="0 0 100 32" aria-hidden="true">
-              <path d="M4 16H94M81 4L94 16L81 28"/>
-            </svg>
-            <div class="phase">
-              <strong>Morgen</strong>
-              <span>Auszahlungsphase</span>
-              <span>18 Jahre</span>
-              <div class="pizzafeld" id="pizza-morgen" aria-hidden="true"></div>
-              <b data-e="pizza">–</b>
-              <span><span data-e="rente">–</span> netto</span>
-            </div>
-          </div>
-          <p class="anm">Heute verzichtest du auf Konsum. Morgen ergänzt die Auszahlung deine Rente. Du siehst den mittleren Verlauf nach Steuer.</p>
+          <svg id="phasenbild" role="img" aria-labelledby="phasenbeschreibung" viewBox="0 0 480 442">
+            <desc id="phasenbeschreibung"></desc>
+            <g id="phasenbalken"></g>
+            <g fill="var(--hell)">
+              <path d="M10 312H176V338L154 333L134 338L114 333L94 338L74 333L54 338L34 333L10 338Z"/>
+              <path d="M304 312H470V338L448 333L428 338L408 333L388 338L368 333L348 338L328 333L304 338Z"/>
+            </g>
+            <path d="M10 338L34 333L54 338L74 333L94 338L114 333L134 338L154 333L176 338M304 338L328 333L348 338L368 333L388 338L408 333L428 338L448 333L470 338" fill="none" stroke="var(--sekundaer)" stroke-width="1.5"/>
+            <text x="93" y="328" class="phase">Weitere Ausgaben</text>
+            <text x="387" y="328" class="phase">Weitere Ausgaben</text>
+            <path d="M4 312H476M468 306L476 312L468 318" stroke-width="2" fill="none" stroke="var(--tinte)"/>
+            <text class="heute" x="93" y="368">Heute</text>
+            <text class="heute" x="387" y="368">Morgen</text>
+            <text class="phase" x="93" y="391">Ansparphase</text>
+            <text class="phase" x="387" y="391">Auszahlungsphase</text>
+            <text class="summe" x="93" y="428" id="heute-summe"></text>
+            <text class="phase" x="240" y="426">Konsum</text>
+            <text class="summe" x="387" y="428" id="morgen-summe"></text>
+          </svg>
+          <p class="fazit">Du sparst <span data-e="spardauer">–</span> lang <b data-e="verzicht">–</b>. Danach bekommst du 18 Jahre lang <b data-e="ausgabe">–</b> aus dem Depot. Das ist der mittlere Verlauf nach Steuer.</p>
+          <p class="tagesannahme">Wie in <a href="#verschieben">Kapitel 1</a> reicht das Gehalt für zwei Pizzen am Tag, die Rente für eine halbe. Wir rechnen mit 30 Tagen pro Monat.</p>
         </figure>
       </div>
       <section class="szenarien" id="szenarien" aria-labelledby="szenarien-t">
@@ -606,9 +624,9 @@
         <fieldset class="feld szenariowahl">
           <legend class="unsichtbar">Szenario für den Vergleich wählen</legend>
           <div class="stufenwahl">
-            <label><input type="radio" name="szenario" value="p10"><span>Schlecht</span></label>
-            <label><input type="radio" name="szenario" value="p50" checked><span>Mittel</span></label>
-            <label><input type="radio" name="szenario" value="p90"><span>Gut</span></label>
+            <label><input type="radio" name="szenario" value="p10"><span><svg class="stimmung" aria-hidden="true"><use href="#schlecht"/></svg>Schlecht</span></label>
+            <label><input type="radio" name="szenario" value="p50" checked><span><svg class="stimmung" aria-hidden="true"><use href="#mittel"/></svg>Mittel</span></label>
+            <label><input type="radio" name="szenario" value="p90"><span><svg class="stimmung" aria-hidden="true"><use href="#gut"/></svg>Gut</span></label>
           </div>
         </fieldset>
         <figure class="verteilung">
@@ -628,7 +646,7 @@
         <p class="steuerbruecke feldhilfe">Von <b data-e="brutto">–</b> bleiben nach Steuer <b data-e="szenariowert">–</b>.</p>
         <table class="buchung ergebnistabelle">
           <caption class="unsichtbar">Kapital bei Rentenbeginn nach Steuer in heutigen Euro</caption>
-          <thead><tr><th scope="col">Anlage</th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
+          <thead><tr><th scope="col">Anlage</th><th scope="col"><svg class="stimmung" aria-hidden="true"><use href="#schlecht"/></svg>Schlecht</th><th scope="col"><svg class="stimmung" aria-hidden="true"><use href="#mittel"/></svg>Mittel</th><th scope="col"><svg class="stimmung" aria-hidden="true"><use href="#gut"/></svg>Gut</th></tr></thead>
           <tbody>
             <tr class="mitzeile"><th scope="row">Vorsorge&shy;depot</th><td data-e="mit.p10">–</td><td data-e="mit.p50">–</td><td data-e="mit.p90">–</td></tr>
             <tr><th scope="row">Sparplan ohne Zulage</th><td data-e="ohne.p10">–</td><td data-e="ohne.p50">–</td><td data-e="ohne.p90">–</td></tr>

@@ -1,6 +1,6 @@
 import { PIZZA } from './modell.js';
 
-const GEHALT = 2, RENTE = 0.5;
+export const GEHALT = 2, RENTE = 0.5;
 const INFLATION = 2.5, JAHRE = 30;
 const NS = 'http://www.w3.org/2000/svg';
 const anzahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
@@ -21,6 +21,16 @@ export function konsum(sparbetrag, rendite) {
 
 function pizzen(wert) {
   return anzahl.format(wert) + (wert === 1 ? ' Pizza' : ' Pizzen');
+}
+
+export function pizzastueck(anteil) {
+  const winkel = 2 * Math.PI * anteil;
+  const radius = 50 / Math.max(Math.abs(Math.sin(winkel)), Math.abs(Math.cos(winkel)));
+  const x = 50 + radius * Math.sin(winkel);
+  const y = 50 - radius * Math.cos(winkel);
+  const ecken = ['100% 0%', '100% 100%', '0% 100%', '0% 0%']
+    .filter((_, j) => anteil > (j + 0.5) / 4);
+  return `fill-box polygon(${['50% 50%', '50% 0%', ...ecken, x + '% ' + y + '%'].join(',')})`;
 }
 
 function portionen(gruppe, wert, hoehe) {
@@ -47,15 +57,7 @@ function portionen(gruppe, wert, hoehe) {
     pizza.setAttribute('height', groesse);
     pizza.setAttribute('x', i * groesse);
     const anteil = wert - i;
-    if (anteil < 1) {
-      const winkel = 2 * Math.PI * anteil;
-      const radius = 50 / Math.max(Math.abs(Math.sin(winkel)), Math.abs(Math.cos(winkel)));
-      const x = 50 + radius * Math.sin(winkel);
-      const y = 50 - radius * Math.cos(winkel);
-      const ecken = ['100% 0%', '100% 100%', '0% 100%', '0% 0%']
-        .filter((_, j) => anteil > (j + 0.5) / 4);
-      pizza.style.clipPath = `fill-box polygon(${['50% 50%', '50% 0%', ...ecken, x + '% ' + y + '%'].join(',')})`;
-    }
+    if (anteil < 1) pizza.style.clipPath = pizzastueck(anteil);
     gruppe.append(pizza);
   }
 }

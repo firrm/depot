@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { VORGABEN, simuliere, renteEuroProMonat, rentePizzenProMonat } from '../js/modell.js';
-import { auszahlungsjahr, monatsband, szenario, pizzamengen, foerderungImStartjahr, pizzaVergleich, kinderdauer } from '../js/rechner.js';
+import { auszahlungsjahr, monatsband, szenario, konsumphasen, foerderungImStartjahr, pizzaAnzahl, kinderdauer } from '../js/rechner.js';
 
 test('Monatsraten treffen Mindestbeitrag, Stufenwechsel und Höchstbetrag', () => {
   for (const [sparrateMonat, grund] of [[5, 0], [10, 60], [25, 150], [30, 180],
@@ -38,9 +38,9 @@ test('Monatliche Auszahlung verwendet vor der Umrechnung volle Präzision', () =
 });
 
 test('Pizza als Übersetzung der Auszahlung', () => {
-  assert.equal(pizzaVergleich(1.32), '0,13 Pizzen');
-  assert.equal(pizzaVergleich(10), '1 Pizza');
-  assert.equal(pizzaVergleich(340.21), '34,02 Pizzen');
+  assert.equal(pizzaAnzahl(0.132), '0,13 Pizzen');
+  assert.equal(pizzaAnzahl(1), '1 Pizza');
+  assert.equal(pizzaAnzahl(34.021), '34,02 Pizzen');
 });
 
 test('Monatliche Zulage enthält nur laufende Beträge', () => {
@@ -71,23 +71,36 @@ test('Die Auszahlungsspanne folgt den Depotwerten nach Steuer', () => {
   }
 });
 
-test('Pizza zeigt Eigenbeitrag und Nettoauszahlung pro Monat', () => {
+test('Tag und Woche verbinden Kapitel 1 mit dem Depot', () => {
   const beispiel = simuliere(VORGABEN);
   const rente = renteEuroProMonat(beispiel.ende.mit.p50);
-  const { heute, morgen, faktor } = pizzamengen(VORGABEN.sparrateMonat, rente);
-  assert.equal(heute, 15);
-  assert.equal(morgen.toFixed(2), '34.02');
-  assert.equal(faktor, 1);
-  assert.deepEqual(pizzamengen(5, 1.32), { heute: 0.5, morgen: 0.132, faktor: 1 });
+  const tag = konsumphasen(150, rente, 1);
+  assert.equal(tag.sparen, 5);
+  assert.equal(pizzaAnzahl(tag.verzicht), '½ Pizza');
+  assert.equal(pizzaAnzahl(tag.heute), '1½ Pizzen');
+  assert.equal(pizzaAnzahl(tag.rente), '½ Pizza');
+  assert.equal(pizzaAnzahl(tag.depot), '1,13 Pizzen');
+  assert.equal(pizzaAnzahl(tag.morgen), '1,63 Pizzen');
+  const woche = konsumphasen(150, rente, 7);
+  assert.equal(woche.sparen, 35);
+  assert.equal(pizzaAnzahl(woche.morgen), '11,44 Pizzen');
+  assert.equal(woche.netto.toFixed(2), '79.38');
 });
 
-test('Beide Phasen behalten bei großen Beträgen denselben Maßstab', () => {
-  for (const auszahlung of [400, 401, 801, 2001, 5256.16, 10000]) {
-    const { heute, morgen, faktor } = pizzamengen(300, auszahlung);
-    assert.ok(heute <= 40 && morgen <= 40);
-    assert.ok(Math.abs(heute * faktor - 30) < 1e-8);
-    assert.ok(Math.abs(morgen * faktor - auszahlung / 10) < 1e-8);
+test('Beide Konsumbudgets stimmen auch an den Grenzen', () => {
+  for (const tage of [1, 7]) {
+    for (const rate of [5, 10, 30, 150, 300]) {
+      for (const geld of [0.63, 1.32, 5256.16]) {
+        const m = konsumphasen(rate, geld, tage);
+        assert.equal(m.heute + m.verzicht, tage * 2);
+        assert.equal(m.morgen, m.rente + m.depot);
+        assert.equal(m.rente, tage / 2);
+        assert.ok(m.heute >= 0);
+        assert.ok(Math.abs(m.depot * 10 - geld / 30 * tage) < 1e-8);
+      }
+    }
   }
+  assert.equal(pizzaAnzahl(0.002), '< 0,01 Pizzen');
 });
 
 test('Die Rangfolge umfasst alle simulierten Nettoergebnisse', () => {

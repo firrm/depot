@@ -243,11 +243,11 @@ Der Risikoregler rastet bei fünf Aktienanteilen ein. Über der Farbspur steht d
 
 Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen das Kapital bei Rentenbeginn und die Dauer des Auszahlplans. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Kosten, Steuern und Inflation stehen über den Familienangaben und sind zunächst aufgeklappt.
 
-Unter der Kurve vergleicht die Pizzagrafik den monatlichen Eigenbeitrag mit der mittleren Nettoauszahlung. „Heute“ bezeichnet wie in Kapitel 1 die Ansparphase, „Morgen“ die Auszahlungsphase. Beide Seiten nutzen denselben Maßstab. Ab mehr als 40 Pizzen gibt die Legende an, wie viele Pizzen ein Symbol darstellt. Die Mengen stehen zusätzlich als Zahlen unter der Grafik.
+Unter der Kurve zeigt die Pizzagrafik den Konsum pro Tag oder Woche. Wie in Kapitel 1 reicht das Gehalt im Beispiel für zwei Pizzen am Tag, die Rente für eine halbe. Die Sparrate mindert den heutigen Konsum, die mittlere Nettoauszahlung ergänzt die Rente. Beide Balken nutzen denselben Maßstab und zeigen unter der Achse weitere Ausgaben. Für die Umrechnung hat jeder Monat 30 Tage.
 
 Die Szenarien ordnen 2.000 simulierte Depotwerte nach Steuer von klein nach groß. Jedes der zehn Felder umfasst 200 Ergebnisse. Die Höhe zeigt das Kapital, die horizontale Position den Rang. Der gelbe Punkt markiert die Auswahl. Die Anteile unterhalb und oberhalb der Auswahl stehen in Prozent unter der Grafik.
 
-„Schlecht“, „Mittel“ und „Gut“ wechseln zwischen dem 10., 50. und 90. Perzentil. Die Auswahl aktualisiert die Monatszahlung im Szenario, den Übergang von brutto zu netto und den Vergleich mit dem Sparplan ohne Zulage. Die gewählte Spalte erscheint hellgelb. Die Hauptauszahlung über der Depotkurve zeigt weiterhin den mittleren Verlauf.
+„Schlecht“, „Mittel“ und „Gut“ wechseln zwischen dem 10., 50. und 90. Perzentil. Gesichter mit unterschiedlichem Ausdruck begleiten die Begriffe im Schalter und in der Tabelle. Im aktiven Schalter erscheint das Gesicht gelb. Die Auswahl aktualisiert die Monatszahlung im Szenario, den Übergang von brutto zu netto und den Vergleich mit dem Sparplan ohne Zulage. Die gewählte Spalte erscheint hellgelb. Die Hauptauszahlung über der Depotkurve zeigt weiterhin den mittleren Verlauf.
 
 Die Tabelle zeigt die Kaufkraft bei Rentenbeginn nach Steuer. Unter „schlecht“, „mittel“ und „gut“ stehen das 10., 50. und 90. Perzentil. Die Depotzeile liegt auf Hellblau. Liegt der Wert unter den realen Einzahlungen, ergänzt der Rechner die Zahl um „Verlust“.
 
