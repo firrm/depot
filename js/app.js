@@ -137,7 +137,7 @@ function zeigeAuszug(e, r) {
     tbody.append(tr);
   });
   const aq = Math.round(e.aktienquote * 100);
-  $('#auszug-titel').textContent = `Auszug: ${zahl.format(e.sparrateMonat)} € im Monat, ${aq} % Aktien, mittlerer Verlauf, in Pizzen`;
+  $('#auszug-titel').textContent = `${zahl.format(e.sparrateMonat)} € monatlich · ${aq} % Aktien · mittlerer Verlauf in Pizzen`;
 }
 
 function zeigeFoerderung(e) {
@@ -407,7 +407,12 @@ function starteNavigation() {
   }
 
   function zeigeSeite() {
+    if (['#was', '#was-t'].includes(location.hash)) {
+      history.replaceState(history.state, '', '#zulage');
+    }
     const ziel = document.getElementById(location.hash.slice(1));
+    const fach = ziel?.closest('details');
+    if (fach) fach.open = true;
     const seite = ziel?.closest('.seite');
     const index = seiten.indexOf(seite);
     if (seite?.id === 'risiko' && $('#spannweiten').hidden) starteRisiko();

@@ -99,8 +99,8 @@ h1 { font-size: clamp(2.35rem, 12.5vw, 4rem); line-height: .99; letter-spacing: 
 .linienplan a svg:last-child, .weiter svg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; }
 .linienplan small { display: block; font-size: .9375rem; line-height: 1.55; font-weight: 450; letter-spacing: 0; }
 .linienplan a:first-of-type, .bereiche a:first-child, .kapitel li { --farbe: var(--blau); }
-.linienplan a:nth-of-type(2), .bereiche a:nth-child(2), .kapitel li:nth-child(6) { --farbe: var(--gelb); }
-.linienplan a:last-child, .bereiche a:last-child, .kapitel li:nth-child(n+7) { --farbe: var(--violett); }
+.linienplan a:nth-of-type(2), .bereiche a:nth-child(2), .kapitel li:nth-child(5) { --farbe: var(--gelb); }
+.linienplan a:last-child, .bereiche a:last-child, .kapitel li:nth-child(n+6) { --farbe: var(--violett); }
 .linienplan a::before {
   content: "";
   position: absolute;
@@ -241,10 +241,9 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 @media (min-width: 58rem) {
   .seite, .zeitvergleich { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 5%; align-items: start; }
   .seite > *, .zeitvergleich, .studi { grid-column: 1 / -1; }
-  .seite:has(.rechts) > .lesespalte, #was > .lesespalte { grid-column: 1; }
-  .seite > .rechts, .seite > .auszug { grid-column: 2; grid-row: 1 / 3; }
-  #was > .konditionen { grid-column: 1 / -1; grid-row: auto; }
-  #inflation .lesespalte, #was .lesespalte { grid-row: 1 / 3; }
+  .seite:has(.rechts) > .lesespalte { grid-column: 1; }
+  .seite > .rechts { grid-column: 2; grid-row: 1 / 3; }
+  #inflation .lesespalte { grid-row: 1 / 3; }
   #risiko, #zulage { grid-template-rows: auto 1fr auto; }
   #risiko .studi > div:has(#mischung:not([hidden])) {
     display: grid;
@@ -252,7 +251,7 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
     gap: 5%;
     max-width: none;
   }
-  .konsum, .laufzeit, .auszug { margin-top: .5rem; }
+  .konsum, .laufzeit { margin-top: .5rem; }
 }
 
 /* Kaufkraft */

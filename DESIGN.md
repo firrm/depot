@@ -137,7 +137,7 @@ Im Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich ze
 
 **Key Characteristics:**
 
-- Drei gleichrangige Einstiege, acht direkt verlinkte Haltestellen.
+- Drei gleichrangige Einstiege, sieben direkt verlinkte Haltestellen.
 - Kräftige Archivo, dunkle Tinte und offene Flächen.
 - Eine Pizza entspricht 10 € heutiger Kaufkraft.
 
@@ -211,7 +211,7 @@ Kreise markieren Halte, Reglergriffe und Messpunkte. Knöpfe, Tabellen, Eingabef
 
 Der dunkle Kopf verbindet den Link zur Startseite mit dem Monat. Der Linienplan kombiniert eine SVG-Zeichnung mit drei ganzflächig verlinkten Zeilen (mindestens 5.7rem hoch, ab 60rem 6.5rem). Bei Hover und Tastaturfokus füllt sich der Halt in Streckenfarbe und der Text wird unterstrichen.
 
-Im Kapitel unterstreicht die Streckenfarbe den aktiven Bereich (`aria-current="location"`) und den Bereich unter dem Zeiger. Die Halte 1 bis 5 sind blau, 6 gelb, 7 und 8 violett. Hover füllt den Kreis mit Tinte. Der Standort (`aria-current="step"`) trägt zusätzlich eine äußere Kontur und einen fetten Namen.
+Im Kapitel unterstreicht die Streckenfarbe den aktiven Bereich (`aria-current="location"`) und den Bereich unter dem Zeiger. Die Halte 1 bis 4 sind blau, 5 gelb, 6 und 7 violett. Hover füllt den Kreis mit Tinte. Der Standort (`aria-current="step"`) trägt zusätzlich eine äußere Kontur und einen fetten Namen.
 
 ### Vor und zurück
 
@@ -228,6 +228,10 @@ Blau zeigt heutigen Konsum und Rente. Eine gestrichelte Kontur zeigt den Verzich
 Alle drei Anlagen teilen eine Skala in Pizzen. Die gestrichelte Linie markiert die reale Einzahlung. Offene Kreise zeigen das 10. und 90. Perzentil, ein gefüllter Punkt den Median. Beim Wechsel des Verlaufs wandert die Pizza in 440 ms zum gewählten Wert. Bei reduzierter Bewegung springt sie direkt dorthin. Bis 23rem bleiben drei Skalenwerte sichtbar. Die Tabelle lässt sich aufklappen.
 
 Das μ-σ-Diagramm im Studierendenbereich zeigt nominale Jahreswerte. Der gelbe Punkt folgt dem Regler für den Aktienanteil. Die horizontale Achse misst die Standardabweichung, die vertikale die erwartete Rendite.
+
+### Depot und Zulage
+
+„Depot & Zulage“ verbindet die Einführung ins Altersvorsorgedepot mit dem Renditevergleich. Förderregeln und Depotauszug lassen sich einzeln aufklappen. Der Auszug folgt den Eingaben im Rechner.
 
 ### Eingaben
 

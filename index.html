@@ -6,7 +6,7 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=15">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
@@ -19,7 +19,7 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=11"></script>
+<script type="module" src="js/app.js?v=12"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -117,13 +117,12 @@
     <nav class="kapitel" aria-label="Kapitel">
       <ol>
         <li><a href="#verschieben"><b>1</b> <span>Warum investieren?</span></a></li>
-        <li><a href="#was"><b>2</b> <span>Das Depot</span></a></li>
-        <li><a href="#inflation"><b>3</b> <span>Inflation</span></a></li>
-        <li><a href="#risiko"><b>4</b> <span>Risiko</span></a></li>
-        <li><a href="#zulage"><b>5</b> <span>Zulage</span></a></li>
-        <li><a href="#rechner"><b>6</b> <span>Rechner</span></a></li>
-        <li><a href="#anbieter"><b>7</b> <span>Anbieter</span></a></li>
-        <li><a href="#achten"><b>8</b> <span>Worauf achten?</span></a></li>
+        <li><a href="#inflation"><b>2</b> <span>Inflation</span></a></li>
+        <li><a href="#risiko"><b>3</b> <span>Risiko</span></a></li>
+        <li><a href="#zulage"><b>4</b> <span>Depot &amp; Zulage</span></a></li>
+        <li><a href="#rechner"><b>5</b> <span>Rechner</span></a></li>
+        <li><a href="#anbieter"><b>6</b> <span>Anbieter</span></a></li>
+        <li><a href="#achten"><b>7</b> <span>Worauf achten?</span></a></li>
       </ol>
     </nav>
   </div>
@@ -278,41 +277,6 @@
   </div>
 </section>
 
-<section class="seite" id="was" aria-labelledby="was-t">
-  <div class="lesespalte">
-    <h2 id="was-t">Was ist das Alters&shy;vorsorge&shy;depot?</h2>
-    <p>Ab dem 1. Januar 2027 gibt es eine neue, staatlich geförderte Form der privaten Altersvorsorge. Sie ersetzt die Riester-Rente für neue Verträge. Statt einer Versicherung bekommst du ein Depot mit Fonds, meist börsengehandelten Indexfonds (ETFs). Was du einzahlst, wird am Kapitalmarkt angelegt, und der Staat zahlt jedes Jahr eine Zulage dazu.</p>
-    <p>Eine Garantie, dass am Ende mindestens deine Einzahlungen da sind, hat das Standardprodukt nicht. Dafür darf es mehr in Aktien anlegen und hat einen Kostendeckel. Garantieprodukte gibt es daneben weiterhin.</p>
-  </div>
-  <figure class="auszug" aria-labelledby="auszug-titel">
-    <figcaption id="auszug-titel">Auszug: 150 € im Monat, 75 % Aktien, mittlerer Verlauf, in Pizzen</figcaption>
-    <table class="buchung" id="auszug">
-      <thead><tr><th scope="col">Jahr</th><th scope="col">Einzahlung</th><th scope="col">Zulage</th><th scope="col">Stand real*</th></tr></thead>
-      <tbody>
-        <tr><td>2027</td><td>180</td><td class="gelb">+53</td><td>237</td></tr>
-        <tr><td>2028</td><td>176</td><td class="gelb">+51</td><td>476</td></tr>
-        <tr><td>2029</td><td>171</td><td class="gelb">+50</td><td>713</td></tr>
-        <tr class="luecke"><td colspan="4">…</td></tr>
-        <tr class="summe"><td>2056</td><td>88</td><td class="gelb">+26</td><td>≈ 7.912</td></tr>
-      </tbody>
-    </table>
-    <p class="anm">* Alle Spalten zeigen heutige Kaufkraft vor Steuer.</p>
-    <p class="anm">Berechnet am 21.12.2026</p>
-  </figure>
-  <dl class="konditionen rechts">
-    <div><dt>Grundzulage</dt><dd>50 % auf die ersten 360 € Eigenbeitrag, 25 % auf die nächsten 1.440 €, höchstens <b>540 € im Jahr</b></dd></div>
-    <div><dt>Mindestbeitrag</dt><dd>120 € im Jahr, sonst gibt es keine Zulage</dd></div>
-    <div><dt>Kinderzulage</dt><dd>1 € je gespartem Euro, bis 300 € pro Kind mit Kindergeld und Jahr</dd></div>
-    <div><dt>Berufseinsteiger</dt><dd>einmalig 200 €, wenn du zu Beginn des Jahres jünger als 25 bist</dd></div>
-    <div><dt>Einzahlung</dt><dd>bis 6.840 € im Jahr, gefördert werden 1.800 €</dd></div>
-    <div><dt>Kostendeckel</dt><dd>höchstens 1,0 % im Jahr im Standardprodukt</dd></div>
-    <div><dt>Auszahlung</dt><dd>frühestens ab 65, spätestens ab 70; als Auszahlplan bis mindestens 85 oder als lebenslange Rente</dd></div>
-    <div><dt>Steuer</dt><dd>Einzahlungen sind gefördert, die Auszahlungen werden im Alter versteuert</dd></div>
-    <div><dt>Wer bekommt sie?</dt><dd>wer bisher Riester-berechtigt war, vor allem rentenversicherte Beschäftigte und Beamte; neu auch viele Selbstständige und Mitglieder berufsständischer Versorgungswerke</dd></div>
-  </dl>
-  <p class="quelle">Quelle: Bundesfinanzministerium, Fragen und Antworten zur Reform der privaten Altersvorsorge, abgerufen am 21.12.2026.</p>
-</section>
-
 <section class="seite" id="inflation" aria-labelledby="inflation-t">
   <div class="lesespalte">
     <h2 id="inflation-t">Die Inflation isst mit</h2>
@@ -428,10 +392,11 @@
 </section>
 
 <section class="seite" id="zulage" aria-labelledby="zulage-t">
-  <div class="lesespalte">
+  <div class="lesespalte" id="was">
     <h2 id="zulage-t">Wie hilft dir die Zulage?</h2>
-    <p class="vorspann">Der Staat spart mit. Für dasselbe Ziel brauchst du deshalb <b>weniger Rendite</b>. So kannst du <b>weniger Risiko</b> eingehen.</p>
-    <p>Du sparst 30 Jahre lang 150 € im Monat. Im Alter möchtest du die Kaufkraft deiner Einzahlungen behalten. Das sind <b>3.862 Pizzen</b> zu heutigen Preisen.</p>
+    <p class="vorspann">Im Alters&shy;vorsorge&shy;depot spart der Staat mit. Für dasselbe Ziel brauchst du deshalb <b>weniger Rendite</b>. So kannst du <b>weniger Risiko</b> eingehen.</p>
+    <p>Ab 2027 kannst du Beiträge und Zulagen in Fonds anlegen. Im Standarddepot kannst du Geld verlieren.</p>
+    <p>Du sparst 30 Jahre lang 150 € im Monat. Dein Ziel sind <b>3.862 Pizzen</b>, die Kaufkraft deiner Beiträge.</p>
   </div>
   <div class="rechts foerdervergleich">
     <figure class="huerde">
@@ -477,9 +442,43 @@
     </figure>
   </div>
   <div class="lesespalte">
-    <p><b>Warum reicht weniger Rendite?</b> Zu deinen 1.800 € im Jahr kommen im Beispiel <b class="marker">540 € vom Staat</b>. Diesen Teil müssen deine Anlagen nicht erwirtschaften. Du kannst deshalb eine Mischung wählen, die weniger schwankt. Bei gleicher Mischung schwanken die Kurse wie zuvor.</p>
-    <p><b>Warum zählen die Kosten?</b> Jedes Jahr zieht der Anbieter Gebühren vom gesamten Depot ab. Auf dieses Geld bekommst du künftig auch keine Erträge mehr. Je höher die Gebühren, desto mehr Rendite brauchst du wieder für dein Ziel.</p>
-    <p>Die Zulage hängt von deinen Beiträgen und deiner Situation ab. Die Kosten hängen vom Anbieter ab. Im <a href="#anbieter">Vergleich</a> siehst du, wie viele Pizzen dich die Gebühren kosten.</p>
+    <p><b>Warum reicht weniger Rendite?</b> Du zahlst im Beispiel 1.800 € im Jahr ein. Dazu kommen <b class="marker">540 € vom Staat</b>. Diesen Teil müssen deine Anlagen nicht erwirtschaften. Du kannst deshalb eine Mischung wählen, die weniger schwankt. Bei gleicher Mischung schwanken die Kurse wie zuvor.</p>
+    <p><b>Warum zählen die Kosten?</b> Jährlich zieht der Anbieter Gebühren vom gesamten Depot ab. Auf dieses Geld bekommst du keine Erträge mehr. Je höher die Gebühren, desto mehr Rendite brauchst du.</p>
+    <p>Die Kosten hängen vom Anbieter ab. Der <a href="#anbieter">Vergleich</a> zeigt dir die Gebühren in Pizzen.</p>
+    <details class="einstellung">
+      <summary>Wer bekommt wie viel Zulage?</summary>
+      <p>Wer bisher Riester-Förderung bekommen konnte, bleibt förderberechtigt. Dazu zählen vor allem rentenversicherte Beschäftigte und Beamte. Neu sind viele Selbstständige und Mitglieder berufsständischer Versorgungswerke dabei.</p>
+      <dl class="konditionen">
+        <div><dt>Grundzulage</dt><dd>50 % auf die ersten 360 € Eigenbeitrag, 25 % auf die nächsten 1.440 €, höchstens <b>540 € im Jahr</b></dd></div>
+        <div><dt>Mindestbeitrag</dt><dd>120 € im Jahr, sonst gibt es keine Zulage</dd></div>
+        <div><dt>Kinderzulage</dt><dd>1 € je gespartem Euro, bis 300 € pro Kind mit Kindergeld und Jahr</dd></div>
+        <div><dt>Berufseinsteiger</dt><dd>einmalig 200 €, wenn du zu Beginn des Jahres jünger als 25 bist</dd></div>
+        <div><dt>Einzahlung</dt><dd>bis 6.840 € im Jahr, gefördert werden 1.800 €</dd></div>
+        <div><dt>Kostendeckel</dt><dd>höchstens 1,0 % Effektivkosten im Jahr im Standarddepot</dd></div>
+        <div><dt>Auszahlung</dt><dd>Beginn zwischen 65 und 70 Jahren, als Auszahlplan bis mindestens 85 oder als lebenslange Rente</dd></div>
+        <div><dt>Steuer</dt><dd>Einzahlungen sind gefördert, die Auszahlungen werden im Alter versteuert</dd></div>
+      </dl>
+      <p>Ab 2027 kannst du keinen neuen Riester-Vertrag abschließen. Im Depot kannst du etwa börsengehandelte Fonds (ETFs) wählen. Das Standarddepot garantiert dir deine Einzahlungen nicht. Daneben gibt es weiterhin Produkte mit Garantie.</p>
+      <p class="quelle"><a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">Bundesfinanzministerium zur Reform der privaten Altersvorsorge</a></p>
+    </details>
+    <details class="einstellung">
+      <summary>Dein Depotauszug in Pizzen</summary>
+      <figure class="auszug" aria-labelledby="auszug-titel">
+        <figcaption id="auszug-titel">150 € monatlich · 75 % Aktien · mittlerer Verlauf in Pizzen</figcaption>
+        <table class="buchung" id="auszug">
+          <thead><tr><th scope="col">Jahr</th><th scope="col">Einzahlung</th><th scope="col">Zulage</th><th scope="col">Stand real*</th></tr></thead>
+          <tbody>
+            <tr><td>2027</td><td>180</td><td class="gelb">+53</td><td>237</td></tr>
+            <tr><td>2028</td><td>176</td><td class="gelb">+51</td><td>476</td></tr>
+            <tr><td>2029</td><td>171</td><td class="gelb">+50</td><td>713</td></tr>
+            <tr class="luecke"><td colspan="4">…</td></tr>
+            <tr class="summe"><td>2056</td><td>88</td><td class="gelb">+26</td><td>≈ 7.912</td></tr>
+          </tbody>
+        </table>
+        <p class="anm">* Alle Spalten zeigen heutige Kaufkraft vor Steuer.</p>
+        <p class="anm">Deine Einstellungen im <a href="#rechner">Rechner</a> bestimmen diesen Auszug.</p>
+      </figure>
+    </details>
   </div>
   <details class="studi">
     <summary>Für Studierende · Zulage, Kosten und Rendite</summary>
