@@ -120,6 +120,10 @@ test('statische Beispiele entsprechen der Simulation', async () => {
       (t === 30 ? '≈ ' : '') + pizzen(r.band.mit.p50[t])];
   }));
   const risiko = html.split('id="risiko"')[1].split('</table>')[0];
+  const summe = VORGABEN.sparrateMonat * 12 * VORGABEN.jahre;
+  assert.ok(risiko.includes(pizzen(summe) + ' Pizzen'));
+  assert.ok(risiko.includes(pizzen(r.eingezahltReal) + ' Pizzen'));
   assert.deepEqual(zellen(risiko), [0, 0.5, 1].map(aktienquote =>
-    Object.values(simuliere({ aktienquote }).ende.ohne).map(pizzen)));
+    Object.values(simuliere({ aktienquote }).ende.ohne).map(wert =>
+      pizzen(wert) + (wert < r.eingezahltReal ? '<small>Verlust</small>' : ''))));
 });

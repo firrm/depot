@@ -189,7 +189,7 @@ Die Seite beginnt einspaltig. Der Plan nutzt bis zu 34rem und reicht auf schmale
 | bis 48rem | Je Anbieter stehen Name und Hinweis über drei beschrifteten Messwerten. |
 | ab 58rem | Text und Beispiel teilen sich zwei gleiche Spalten mit 5 % Abstand. Der Rechner teilt Eingaben und Ergebnis im Verhältnis 2 zu 3 mit 6 % Abstand. |
 | ab 60rem | Frage und Plan stehen nebeneinander (1.1fr und 1fr, 4 % Abstand). Der Fuß wird zweispaltig. |
-| über 64rem | Die Kapitelnamen erscheinen unter den Nummern. Zuvor bleiben sie für Screenreader zugänglich. |
+| über 64rem | Die Kapitelnamen erscheinen unter den Nummern. Auf kleineren Geräten öffnet die aktuelle Kapitelangabe eine beschriftete Übersicht. |
 
 Im Druck beginnt jedes Kapitel auf einer neuen Seite. Die Wege zwischen den Kapiteln entfallen.
 
@@ -231,13 +231,13 @@ Das μ-σ-Diagramm im Studierendenbereich zeigt nominale Jahreswerte. Der gelbe 
 
 ### Depot und Zulage
 
-„Depot & Zulage“ verbindet die Einführung ins Altersvorsorgedepot mit dem Renditevergleich. Förderregeln und Depotauszug lassen sich einzeln aufklappen. Der Auszug folgt den Eingaben im Rechner.
+„Depot & Zulage“ verbindet die Einführung ins Altersvorsorgedepot mit dem Renditevergleich. Förderregeln und Depotauszug lassen sich einzeln aufklappen. Der Auszug folgt den Eingaben im Rechner. Beispiel und Rechner teilen sich automatisch denselben Kostenplan. Im Lehrbeispiel bleiben 150 € monatlich und 30 Jahre Laufzeit fest.
 
 ### Eingaben
 
 Über dem Regler stehen links die Frage und rechts der blaue Wert. Der gelbe Griff mit dunklem Rand läuft auf einer 0.4rem starken Spur innerhalb einer 2.75rem hohen Bedienfläche. Der blaue Abschnitt folgt dem Wert. Im Rechner startet die Berechnung 150 ms nach der letzten Eingabe.
 
-Die Stufenwahl verbindet gleich breite Radiofelder. Hover tönt ein Feld hellblau, die aktive Stufe erscheint hell auf Tinte. Für Kinder und Restjahre dienen native Auswahllisten, für die Altersfrage ein Kontrollkästchen.
+Die Stufenwahl verbindet gleich breite Radiofelder. Hover tönt ein Feld hellblau, die aktive Stufe erscheint hell auf Tinte. Für Kinder und Restjahre dienen native Auswahllisten, für die Altersfrage ein Kontrollkästchen. Passt das angegebene Alter nicht zur Auszahlung mit 67, erklärt ein Hinweis den Konflikt. Ein Knopf setzt die Laufzeit auf 43 Jahre.
 
 ### Ergebnisse und Diagramm
 
@@ -245,9 +245,9 @@ Direkt unter der Sparrate steht die monatliche Zulage. Sie entspricht einem Zwö
 
 Der Risikoregler rastet bei fünf Aktienanteilen ein. Über der Farbspur steht die Aktienquote, darunter die Aufteilung in Aktien und Anleihen. Darunter steht die Spanne der monatlichen Nettoauszahlungen für die mittleren 80 % der Simulationen.
 
-Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen das Kapital bei Rentenbeginn und die Dauer des Auszahlplans. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Kosten, Steuern und Inflation stehen über den Familienangaben und sind zunächst aufgeklappt.
+Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen das Kapital bei Rentenbeginn und die Dauer des Auszahlplans. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Kosten, Steuern und Inflation stehen über den Familienangaben und sind zunächst aufgeklappt. Mobil begleitet eine kompakte Zeile mit Nettozahlung und Spanne die weiteren Regler. Der Pizzavergleich folgt dort unter den Eingaben. Auf großen Bildschirmen stehen Verteilung und Tabelle nebeneinander unter beiden Spalten.
 
-Unter der Kurve zeigt die Pizzagrafik den Konsum pro Tag oder Woche. Wie in Kapitel 1 reicht das Gehalt im Beispiel für zwei Pizzen am Tag, die Rente für eine halbe. Die Sparrate mindert den heutigen Konsum, die mittlere Nettoauszahlung ergänzt die Rente. Beide Balken nutzen denselben Maßstab und zeigen unter der Achse weitere Ausgaben. Für die Umrechnung hat jeder Monat 30 Tage.
+Unter der Kurve zeigt die Pizzagrafik den Konsum pro Tag oder Woche. Wie in Kapitel 1 reicht das Gehalt im Beispiel für zwei Pizzen am Tag, die Rente für eine halbe. Die Sparrate mindert den heutigen Konsum, die mittlere Nettoauszahlung ergänzt die Rente. Beide Balken nutzen denselben Maßstab und zeigen unter der Achse weitere Ausgaben. Für die Umrechnung hat jeder Monat 30 Tage. Über zwölf Pizzen pro Abschnitt steht eine Pizza mit Multiplikator für die Menge.
 
 Die Szenarien ordnen 2.000 simulierte Depotwerte nach Steuer von klein nach groß. Jedes der zehn Felder umfasst 200 Ergebnisse. Die Höhe zeigt das Kapital, die horizontale Position den Rang. Der gelbe Punkt markiert die Auswahl. Die Anteile unterhalb und oberhalb der Auswahl stehen in Prozent unter der Grafik.
 
@@ -259,7 +259,7 @@ Der Verlauf zeigt reale Werte vor Steuer. Die blaue Linie zeigt den Median des V
 
 ### Anbietervergleich und Hinweise
 
-Der violette Balken zeigt die Kosten über die Laufzeit, die gelbe Marke den Wert der Zulagen. Bei Hover und Auswahl wird der unterstrichene Anbietername dunkler. Die Auswahl (`aria-pressed`) hinterlegt die Zeile hellblau und übernimmt den Kostenplan in den Rechner. Wer den Kostenregler bewegt, löst die Auswahl.
+Der violette Balken zeigt die Kosten über die Laufzeit, die gelbe Marke den Wert der Zulagen. Bei Hover und Auswahl wird der unterstrichene Anbietername dunkler. Die Auswahl (`aria-pressed`) hinterlegt die Zeile hellblau und übernimmt den Kostenplan in den Rechner. Wer den Kostenregler bewegt, löst die Auswahl. Abwählen in der Liste stellt den zuvor eingestellten Satz wieder her. Fehlen Zulagen, entfallen gelbe Marke und Anteilsspalte. Die Quellen stehen unter der Methodik als Linkliste.
 
 Der volle Vergleich setzt acht bestätigte Anbieter aus mindestens drei Typen voraus. Angekündigte Angebote stehen in Schiefer ohne berechnete Werte. Ein hellgelber Hinweis kennzeichnet den Ladevorgang, Fehler und Daten, die älter als sieben Monate sind. Quellen und Stand bleiben beim Vergleich. Über der Liste steht dauerhaft, dass die Auswahl unvollständig sein kann und keine Empfehlung darstellt.
 

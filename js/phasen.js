@@ -22,10 +22,12 @@ function portion(menge, x, y, breite, hoehe) {
 
 function beschriftung(titel, menge, x, y, h, hell = false) {
   const klein = h < 115;
-  const text = pizzaAnzahl(menge);
+  const gruppiert = menge > 12;
+  const text = gruppiert ? '× ' + menge.toLocaleString('de-DE', { maximumFractionDigits: 2 }) : pizzaAnzahl(menge);
+  const anzahl = gruppiert ? 1 : menge;
   const verschiebung = klein ? 24 : 0;
-  const bild = klein ? portion(menge, -55, 0, 46, 46)
-    : portion(menge, 0, -26, 142, Math.min(115, h - 68));
+  const bild = klein ? portion(anzahl, -55, 0, 46, 46)
+    : portion(anzahl, 0, -26, 142, Math.min(115, h - 68));
   const farbe = hell ? 'weiss' : '';
   const eng = klein && text.length > 8 ? 'kompakt' : '';
   const oben = klein ? -6 : Math.min(65, h / 4 - 9);

@@ -59,6 +59,10 @@ summary:focus-visible, .stufenwahl input:focus-visible + span {
 .kopf span { font-size: .9375rem; }
 .fuss-innen { display: grid; gap: .75rem; padding-block: 2rem; font-size: .9375rem; }
 .fuss p { max-width: 76ch; }
+.fusslinks { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+.fusslinks a { padding-block: .7rem; }
+.fuss p, .seite p, figcaption, .merkposten li { text-wrap: pretty; }
+.fuss p:last-child { text-wrap: balance; }
 .fuss p + p { margin-top: .75rem; }
 
 /* Drei Linien zum Einstieg */
@@ -401,6 +405,7 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 .vergleichstabelle { margin-top: 1rem; border-top: 1px solid var(--linie); }
 .vergleichstabelle summary { padding-block: .8rem; cursor: pointer; font-size: 1rem; font-weight: 680; }
 .vergleichstabelle summary:hover { color: var(--blau); }
+.vergleichstabelle .anm { margin-top: .8rem; }
 @media (max-width: 28rem) {
   .risiko-zeile { font-size: 1rem; row-gap: 2.1rem; }
   .risiko-achse, .einsatz, .risiko-wert small { font-size: .85rem; }
