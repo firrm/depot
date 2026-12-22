@@ -42,7 +42,7 @@
       "name": "flatex",
       "typ": "Direktbank",
       "status": "bestaetigt",
-      "kosten_dauerhaft": 0.00065,
+      "kosten_dauerhaft": { "aktien": 0.0006, "anleihen": 0.0007 },
       "aktion": {
         "kosten": 0.0,
         "bis": "2031-12-31",
@@ -53,14 +53,14 @@
       "frei_waehlbar": true,
       "quelle": "https://www.flatex.de/altersvorsorgedepot/",
       "geprueft_am": "2026-12-21",
-      "notiz": "Erstattung 'erste fünf Jahre ab Produktstart' (Enddatum 31.12.2031 abgeleitet), wird quartalsweise aufs Cash-Konto erstattet; Dauerwert Mittel aus 0,06–0,07 %, ETFs noch in Auflage.",
-      "hinweis": "Erstattet die Fondskosten bis Ende 2031, danach rund 0,065 %."
+      "notiz": "Erstattung 'erste fünf Jahre ab Produktstart' (Enddatum 31.12.2031 abgeleitet), wird quartalsweise aufs Cash-Konto erstattet; ETFs noch in Auflage.",
+      "hinweis": "Erstattet die Fondskosten bis Ende 2031."
     },
     {
       "name": "comdirect",
       "typ": "Direktbank",
       "status": "bestaetigt",
-      "kosten_dauerhaft": 0.0036,
+      "kosten_dauerhaft": { "aktien": 0.004, "anleihen": 0.0025 },
       "aktion": {
         "kosten": 0.001,
         "bis": null,
@@ -72,8 +72,8 @@
       "frei_waehlbar": true,
       "quelle": "https://www.comdirect.de/altersvorsorge/altersvorsorgedepot.html",
       "geprueft_am": "2026-12-21",
-      "notiz": "0,1 % ist effektiv nach teilweiser TER-Erstattung, jährlich rückwirkend; Aktion ohne Enddatum, endet bei Widerruf der Einwilligung. Dauerwert 0,36 % = reguläre TER bei 75 % Aktien (0,75·0,40 + 0,25·0,25).",
-      "hinweis": "Erstattet Kosten „bis auf Weiteres“ und nur mit Werbeeinwilligung. Gerechnet mit den regulären rund 0,36 %."
+      "notiz": "0,1 % ist effektiv nach teilweiser TER-Erstattung, jährlich rückwirkend; Aktion ohne Enddatum, endet bei Widerruf der Einwilligung.",
+      "hinweis": "Erstattet Kosten „bis auf Weiteres“ und nur mit Werbeeinwilligung."
     },
     {
       "name": "ING",
@@ -107,7 +107,7 @@
       "name": "Consorsbank",
       "typ": "Direktbank",
       "status": "bestaetigt",
-      "kosten_dauerhaft": 0.0012,
+      "kosten_dauerhaft": { "aktien": 0.0012, "anleihen": 0.001 },
       "aktion": {
         "kosten": 0.0,
         "bis": "2030-12-31",
@@ -118,7 +118,7 @@
       "frei_waehlbar": true,
       "quelle": "https://www.consorsbank.de/web/Sparen-Anlegen/Anlegen/Altersvorsorgedepot",
       "geprueft_am": "2026-12-21",
-      "notiz": "Dauerwert gerundet auf den Aktien-ETF (0,12 %), da meist aktienlastig; Bonus wird jährlich im Januar gutgeschrieben und reinvestiert.",
+      "notiz": "Der Anbieter reinvestiert den Bonus jährlich im Januar.",
       "hinweis": "Erstattet die Fondskosten bis Ende 2030 als Bonus ins Depot."
     },
     {
@@ -220,7 +220,7 @@
       "quelle": "https://www.quirion.de/presse/quirion-vervollstaendigt-angebot-zum-altersvorsorgedepot",
       "geprueft_am": "2026-12-21",
       "notiz": "TER 0,07–0,08 % und fondsinterne Transaktionskosten werden laut quirion freiwillig erstattet, ohne Enddatum; Pro-Variante 0,48 % + 0,13–0,20 % ist gemanagt, nicht frei wählbar.",
-      "hinweis": "Erstattet die Fondskosten freiwillig, ohne Enddatum. Gerechnet mit den regulären 0,075 %."
+      "hinweis": "Erstattet die Fondskosten freiwillig, ohne Enddatum. Wir schätzen 0,075 % als Mittelwert aus 0,07–0,08 %."
     },
     {
       "name": "Revolut",
@@ -292,7 +292,7 @@
     }
   ],
   "regeln": [
-    "kosten_dauerhaft = reguläre Effektivkosten laut Anbieter, ohne Rabatte.",
+    "kosten_dauerhaft enthält einen Satz oder Sätze je Anlageklasse.",
     "Rabatte mit Enddatum stehen in aktion und werden gerechnet.",
     "Freiwillige Erstattung ohne Enddatum: aktion.freiwillig = true, wird nicht gerechnet, nur im hinweis genannt.",
     "Ohne veröffentlichte reguläre Kosten: status angekuendigt.",

@@ -2,9 +2,24 @@ import { VORGABEN, PIZZA, portfolio, deterministisch } from './modell.js';
 
 export const TYPEN = ['Neobroker', 'Direktbank', 'Sparkasse', 'Filialbank', 'Robo', 'Fondsgesellschaft', 'Versicherer'];
 const STATUS = ['bestaetigt', 'angekuendigt'];
-const PFLICHT = ['name', 'typ', 'status', 'kosten_dauerhaft', 'anlage', 'quelle', 'geprueft_am'];
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 const MONATE_GUELTIG = 7;
+
+function gueltigesDatum(text) {
+  if (typeof text !== 'string' || !DATUM.test(text)) return false;
+  const datum = new Date(text);
+  return Number.isFinite(datum.getTime()) && datum.toISOString().slice(0, 10) === text;
+}
+
+function gueltigerSatz(satz) {
+  return Number.isFinite(satz) && satz >= 0 && satz <= 0.02;
+}
+
+export function dauerKosten(a, aktienquote) {
+  const k = a.kosten_dauerhaft;
+  if (typeof k === 'number') return k;
+  return aktienquote * k.aktien + (1 - aktienquote) * k.anleihen;
+}
 
 // Nur https mit sauberer Schreibweise
 function sichereQuelle(text) {
@@ -25,25 +40,38 @@ export function pruefe(daten) {
   const fehler = [];
   if (daten?.schema !== 1 || !Array.isArray(daten.anbieter)) return ['Schema 1 mit Liste erwartet'];
   daten.anbieter.forEach((a, i) => {
+    if (!a || typeof a !== 'object' || Array.isArray(a)) {
+      fehler.push(`${i}: Anbieter fehlt`);
+      return;
+    }
     const wo = `${i} (${a.name ?? '?'})`;
-    for (const feld of PFLICHT) if (a[feld] === undefined || a[feld] === '') fehler.push(`${wo}: ${feld} fehlt`);
+    for (const feld of ['name', 'anlage']) {
+      if (typeof a[feld] !== 'string' || !a[feld].trim()) fehler.push(`${wo}: ${feld} fehlt`);
+    }
     if (!TYPEN.includes(a.typ)) fehler.push(`${wo}: Typ unbekannt`);
     if (!STATUS.includes(a.status)) fehler.push(`${wo}: Status unbekannt`);
-    if (typeof a.kosten_dauerhaft !== 'number' || a.kosten_dauerhaft < 0 || a.kosten_dauerhaft > 0.02)
+    const k = a.kosten_dauerhaft;
+    if (!gueltigerSatz(k) && !(gueltigerSatz(k?.aktien) && gueltigerSatz(k?.anleihen)))
       fehler.push(`${wo}: Kosten unplausibel`);
-    if (!DATUM.test(a.geprueft_am ?? '')) fehler.push(`${wo}: Prüfdatum ungültig`);
-    if (a.quelle && !sichereQuelle(a.quelle)) fehler.push(`${wo}: Quelle ungültig`);
-    if (a.aktion) {
-      if (typeof a.aktion.kosten !== 'number') fehler.push(`${wo}: Aktionskosten fehlen`);
-      if (a.aktion.bis !== null && !DATUM.test(a.aktion.bis)) fehler.push(`${wo}: Aktionsende ungültig`);
+    if (!gueltigesDatum(a.geprueft_am)) fehler.push(`${wo}: Prüfdatum ungültig`);
+    if (!sichereQuelle(a.quelle)) fehler.push(`${wo}: Quelle ungültig`);
+    if (a.aktion != null) {
+      const { kosten, bis, bis_betrag, freiwillig } = a.aktion;
+      if (!gueltigerSatz(kosten)) fehler.push(`${wo}: Aktionskosten ungültig`);
+      if (bis !== null && !gueltigesDatum(bis)) fehler.push(`${wo}: Aktionsende ungültig`);
+      if (bis_betrag != null && !(Number.isFinite(bis_betrag) && bis_betrag > 0))
+        fehler.push(`${wo}: Betragsgrenze ungültig`);
+      if (freiwillig !== undefined && typeof freiwillig !== 'boolean')
+        fehler.push(`${wo}: Erstattungsart ungültig`);
     }
   });
   return fehler;
 }
 
 // Kostensatz eines Jahres samt Aktion
-export function kostenplan(anbieter, start = new Date('2027-01-01')) {
-  const { aktion, kosten_dauerhaft: dauer } = anbieter;
+export function kostenplan(anbieter, start = new Date('2027-01-01'), aktienquote = VORGABEN.aktienquote) {
+  const { aktion } = anbieter;
+  const dauer = dauerKosten(anbieter, aktienquote);
   return (t, wert) => {
     if (!aktion || aktion.freiwillig) return dauer;
     const jahresBeginn = new Date(Date.UTC(start.getUTCFullYear() + t - 1, 0, 1));
@@ -58,7 +86,7 @@ export function kostenUeberLaufzeit(anbieter, eingabe, start) {
   const e = { ...VORGABEN, ...eingabe, steuerAlter: 0 };
   const r = portfolio(e.aktienquote).mu;
   const ohne = deterministisch({ ...e, kosten: 0, kostenJahr: undefined }, r, true);
-  const mit = deterministisch({ ...e, kostenJahr: kostenplan(anbieter, start) }, r, true);
+  const mit = deterministisch({ ...e, kostenJahr: kostenplan(anbieter, start, e.aktienquote) }, r, true);
   const euroReal = Math.max(0, ohne - mit) / (1 + e.inflation) ** e.jahre;
   return { euroReal, pizzen: euroReal / PIZZA };
 }

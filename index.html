@@ -9,7 +9,15 @@
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f5c3f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f2b705'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d7301f'/%3E%3C/svg%3E">
-<script type="module" src="js/app.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "./js/modell.js": "./js/modell.js?v=2",
+    "./js/anbieter.js": "./js/anbieter.js?v=2"
+  }
+}
+</script>
+<script type="module" src="js/app.js?v=2"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -64,14 +72,14 @@
     <table class="buchung" id="auszug">
       <thead><tr><th scope="col">Jahr</th><th scope="col">Einzahlung</th><th scope="col">Zulage</th><th scope="col">Stand real*</th></tr></thead>
       <tbody>
-        <tr><td>2027</td><td>180</td><td class="gelb">+54</td><td>237</td></tr>
-        <tr><td>2028</td><td>180</td><td class="gelb">+54</td><td>476</td></tr>
-        <tr><td>2029</td><td>180</td><td class="gelb">+54</td><td>713</td></tr>
+        <tr><td>2027</td><td>180</td><td class="gelb">+53</td><td>237</td></tr>
+        <tr><td>2028</td><td>176</td><td class="gelb">+51</td><td>476</td></tr>
+        <tr><td>2029</td><td>171</td><td class="gelb">+50</td><td>713</td></tr>
         <tr class="luecke"><td colspan="4">…</td></tr>
-        <tr class="summe"><td>2056</td><td>180</td><td class="gelb">+54</td><td>≈ 7.912</td></tr>
+        <tr class="summe"><td>2056</td><td>88</td><td class="gelb">+26</td><td>≈ 7.912</td></tr>
       </tbody>
     </table>
-    <p class="anm">* Kaufkraft heute, vor Steuer im Alter.</p>
+    <p class="anm">* Alle Spalten zeigen heutige Kaufkraft vor Steuer.</p>
     <p class="stempel">Gerechnet 21.12.2026<br><small>in Pizzen</small></p>
   </figure>
 </section>
@@ -86,7 +94,7 @@
   <dl class="konditionen rechts">
     <div><dt>Grundzulage</dt><dd>50 % auf die ersten 360 € Eigenbeitrag, 25 % auf die nächsten 1.440 €, höchstens <b>540 € im Jahr</b></dd></div>
     <div><dt>Mindestbeitrag</dt><dd>120 € im Jahr, sonst gibt es keine Zulage</dd></div>
-    <div><dt>Kinderzulage</dt><dd>1 € je gespartem Euro, bis 300 € je Kind und Jahr</dd></div>
+    <div><dt>Kinderzulage</dt><dd>1 € je gespartem Euro, bis 300 € pro Kind mit Kindergeld und Jahr</dd></div>
     <div><dt>Berufseinsteiger</dt><dd>einmalig 200 €, wenn du zu Beginn des Jahres jünger als 25 bist</dd></div>
     <div><dt>Einzahlung</dt><dd>bis 6.840 € im Jahr, gefördert werden 1.800 €</dd></div>
     <div><dt>Kostendeckel</dt><dd>höchstens 1,0 % im Jahr im Standardprodukt</dd></div>
@@ -150,7 +158,7 @@
       <thead><tr><th scope="col">Anlage</th><th scope="col">schlechter Verlauf</th><th scope="col">mittlerer</th><th scope="col">guter</th></tr></thead>
       <tbody>
         <tr><th scope="row">nur Anleihen</th><td class="rot">3.039</td><td class="rot">3.620</td><td>4.399</td></tr>
-        <tr><th scope="row">halb, halb</th><td class="rot">3.430</td><td>4.920</td><td>7.355</td></tr>
+        <tr><th scope="row">halb, halb</th><td class="rot">3.388</td><td>4.806</td><td>7.123</td></tr>
         <tr><th scope="row">nur Aktien</th><td class="rot">3.082</td><td>6.007</td><td>13.085</td></tr>
       </tbody>
     </table>
@@ -236,9 +244,12 @@
         <input type="range" id="e-kosten" name="kosten" min="0" max="1" step="0.01" value="0.2">
         <p class="feldhilfe">Im <a href="#anbieter">Vergleich</a> kannst du einen Anbieter wählen.</p>
       </div>
-      <div class="feld zeile">
-        <label for="e-kinder">Kinder mit Kindergeld</label>
-        <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+      <div class="feld" id="kindergeld">
+        <div class="feld zeile">
+          <label for="e-kinder">Kinder mit Kindergeld</label>
+          <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+        </div>
+        <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Jahre bekommst du noch Kindergeld? Zähle 2027 mit. Passe die Vorgabe je Kind an.</p>
       </div>
       <div class="feld zeile">
         <label class="haken"><input type="checkbox" id="e-unter25" name="unter25"> Ich bin jünger als 25</label>
@@ -280,7 +291,9 @@
       <p class="formel"><var>EW</var> = <var>b</var> · (1 + <var>r</var>) · ((1 + <var>r</var>)<sup><var>T</var></sup> − 1) / <var>r</var></p>
       <p><b>Simulation.</b> Die Jahresrendite ist lognormal: ln(1 + <var>R</var>) ~ N(<var>m</var>, <var>s</var><sup>2</sup>) mit <var>s</var><sup>2</sup> = ln(1 + <var>σ</var><sup>2</sup>/(1 + <var>μ</var>)<sup>2</sup>) und <var>m</var> = ln(1 + <var>μ</var>) − <var>s</var><sup>2</sup>/2. 2.000 Pfade mit festem Startwert des Zufallsgenerators, damit gleiche Eingaben gleiche Bilder liefern. Angezeigt werden das 10-%-, 50-%- und 90-%-Quantil.</p>
       <p><b>Kosten</b> mindern die Rendite jährlich: (1 + <var>R</var>)(1 − <var>k</var>). Der Vergleichssparplan ohne Zulage hat 0,2 % Kosten.</p>
-      <p><b>Steuer.</b> Im Vorsorgedepot wird der geförderte Teil (Beiträge bis 1.800 € plus Zulagen und deren Erträge) voll mit deinem Steuersatz im Alter belastet; Erträge auf Beiträge über 1.800 € vereinfacht zur Hälfte. Der Sparplan ohne Zulage zahlt am Ende Abgeltungsteuer mit Soli (26,375 %) auf den Gewinn, gemindert um die Teilfreistellung für Aktienfonds (30 % ab 50 % Aktien, 15 % ab 25 %). Sparerpauschbetrag und Günstigerprüfung (Steuererstattung über die Zulage hinaus) sind nicht berücksichtigt; Gutverdiener schneiden deshalb eher besser ab als hier gezeigt.</p>
+      <p><b>Steuer im Vorsorgedepot.</b> Dein Steuersatz im Alter gilt für den geförderten Teil. Dieser umfasst Beiträge bis 1.800 € jährlich, Zulagen und Erträge. Bei höheren Beiträgen besteuert das Modell zusätzlich die Mehrerträge. Ab zwölf Vertragsjahren zählt davon die Hälfte.</p>
+      <p><b>Steuer im freien Sparplan.</b> Wir modellieren einen einzelnen Fonds mit fester Aktienquote. Ab 25 % Aktien gelten 15 % Teilfreistellung. Erst über 50 % gelten 30 %. Maßgeblich sind die Anlagebedingungen des jeweiligen Fonds. Auf den verbleibenden Gewinn entfallen 26,375 % Abgeltungsteuer einschließlich Solidaritätszuschlag.</p>
+      <p>Wir lassen den Sparerpauschbetrag im freien Sparplan außen vor. Auch zusätzliche Steuererstattungen durch die Günstigerprüfung bleiben unberücksichtigt.</p>
       <p><b>Auszahlung.</b> Die Monatsrente in Pizzen nimmt einen Auszahlplan von 67 bis 85 mit 1 % realer Verzinsung an: <var>R</var><sub>Monat</sub> = <var>K</var> · <var>i</var> / (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>).</p>
       <p class="vorlesung">Vorlesungen: Investition und Finanzierung (BSc), Finanzmathematik; Digital Finance (BSc), Zufallszahlen und Value at Risk.</p>
     </div>
@@ -292,6 +305,7 @@
   <div class="lesespalte">
     <h2 id="anbieter-t">Anbieter nach Kosten</h2>
     <p>Die Zulage ist überall gleich. Was sich unterscheidet, sind die Kosten – und die nehmen dir Jahr für Jahr einen Teil deines Depots. Hier siehst du, wie viele Pizzen dich die Kosten eines Anbieters über deine Laufzeit kosten, mit deinen Einstellungen aus dem Rechner.</p>
+    <p>Wir gewichten bekannte Fondskosten nach deiner Aktienquote. Die Aufteilung bleibt im Modell über die Laufzeit konstant.</p>
     <p class="stand" id="stand">Stand der Anbieterdaten: wird geladen …</p>
   </div>
   <div id="vergleich" class="vergleich" aria-live="polite">
@@ -318,7 +332,7 @@
   <div class="fuss-innen">
     <p><b>Verantwortlich:</b> Lehrstuhl FiRRM, Fakultät Wirtschaftswissenschaften, TU Dortmund. <a href="https://www.wiwi.tu-dortmund.de/">Kontakt über die Fakultät</a> · <a href="https://www.tu-dortmund.de/impressum/">Impressum</a> · <a href="https://www.tu-dortmund.de/datenschutz/">Datenschutz</a></p>
     <p>Diese Seite erklärt und rechnet mit vereinfachten Annahmen. Sie ist keine Anlageberatung. Sie setzt keine Cookies und speichert keine Eingaben.</p>
-    <p><b>Quellen:</b> <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF, Fragen und Antworten zur Reform der privaten Altersvorsorge</a>; Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156; Anbieterseiten wie im Vergleich verlinkt.</p>
+    <p><b>Quellen:</b> <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF, Fragen und Antworten zur Reform der privaten Altersvorsorge</a>; Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156; <a href="https://www.gesetze-im-internet.de/invstg_2018/__2.html">§ 2</a> und <a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html">§ 20 InvStG</a>; Anbieterseiten wie im Vergleich verlinkt.</p>
     <p>Texte <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code und Anbieterdaten MIT-Lizenz.</p>
   </div>
 </footer>

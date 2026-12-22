@@ -75,3 +75,51 @@ test('simuliere nutzt einen Kostenplan je Jahr', () => {
   const r = simuliere({ ...basis, kostenJahr: (t) => (t === 1 ? 0 : 0.5) });
   nah(r.ende.mit.p50, ((1800 * 1.03 + 540) + 1800) * 1.03 * 0.5 + 540, 1e-6);
 });
+
+test('genau 50 Prozent gelten als Mischfonds', () => {
+  for (const [quote, frei] of [[0.249, 0], [0.25, 0.15], [0.5, 0.15], [0.501, 0.3]]) {
+    nah(steuerOhne(15000, 10000, quote), 5000 * 0.26375 * (1 - frei));
+  }
+});
+
+test('Kinderzulagen enden einzeln, Bonus nur im ersten Jahr', () => {
+  const e = { jahre: 4, kinder: 2, kinderJahre: [1, 3], unter25: true, pfade: 5 };
+  const r = simuliere(e);
+  assert.equal(r.zulageSumme, 4 * 540 + 4 * 300 + 200);
+  assert.deepEqual(r.jahreswerte.map(j => j.zulage), [1340, 840, 840, 540]);
+});
+
+test('Auszug und Summen verwenden dieselbe Kaufkraft', () => {
+  const r = simuliere({ pfade: 5 });
+  nah(r.jahreswerte[29].beitragReal, 1800 / 1.025 ** 29);
+  nah(r.jahreswerte[29].zulageReal, 540 / 1.025 ** 30);
+  nah(r.jahreswerte.reduce((s, j) => s + j.beitragReal, 0), r.eingezahltReal);
+  nah(r.jahreswerte.reduce((s, j) => s + j.zulageReal, 0), r.zulageReal);
+});
+
+test('zehn Förderjahre erhöhen den Median wie berechnet', () => {
+  const r = simuliere({ kinder: 1, kinderJahre: [10] });
+  assert.equal(r.zulageSumme, 19200);
+  nah(r.ende.mit.p50, 71436.70, 0.01);
+});
+
+test('statische Beispiele entsprechen der Simulation', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const pizzen = (x) => Math.round(x / 10).toLocaleString('de-DE');
+  function zellen(tabelle) {
+    return [...tabelle.matchAll(/<tr[^>]*>(.*?)<\/tr>/g)]
+      .map(m => [...m[1].matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(z => z[1]))
+      .filter(zeile => zeile.length > 1);
+  }
+  const auszug = html.split('id="auszug">')[1].split('</table>')[0];
+  const r = simuliere(VORGABEN);
+  assert.deepEqual(zellen(auszug), [1, 2, 3, 30].map(t => {
+    const j = r.jahreswerte[t - 1];
+    return [String(2026 + t), pizzen(j.beitragReal), '+' + pizzen(j.zulageReal),
+      (t === 30 ? '≈ ' : '') + pizzen(r.band.mit.p50[t])];
+  }));
+  const risiko = html.split('id="risiko"')[1].split('</table>')[0];
+  assert.deepEqual(zellen(risiko), [0, 0.5, 1].map(aktienquote =>
+    Object.values(simuliere({ aktienquote }).ende.ohne).map(pizzen)));
+});

@@ -3,6 +3,7 @@ import { zulage, FOERDERUNG } from './foerderung.js';
 
 export const PIZZA = 10;
 export const KOSTEN_FREI = 0.002;
+export const KINDERJAHRE_VORGABE = 18;
 export const MARKT = {
   aktien: { mu: 0.07, sigma: 0.17 },
   anleihen: { mu: 0.03, sigma: 0.05 },
@@ -26,7 +27,7 @@ export function portfolio(aktienquote) {
 }
 
 export function teilfreistellung(aktienquote) {
-  return aktienquote >= 0.5 ? 0.3 : aktienquote >= 0.25 ? 0.15 : 0;
+  return aktienquote > 0.5 ? 0.3 : aktienquote >= 0.25 ? 0.15 : 0;
 }
 
 // Abgeltungsteuer auf Gewinne im freien Sparplan
@@ -54,7 +55,11 @@ export function jahresBeitraege(e) {
 
 export function zulageImJahr(e, t) {
   const { beitrag } = jahresBeitraege(e);
-  return zulage({ eigenbeitrag: beitrag, kinder: e.kinder, bonus: e.unter25 && t === 1 }).summe;
+  let kinder = 0;
+  for (let i = 0; i < e.kinder; i++) {
+    if (t <= (e.kinderJahre?.[i] ?? KINDERJAHRE_VORGABE)) kinder++;
+  }
+  return zulage({ eigenbeitrag: beitrag, kinder, bonus: e.unter25 && t === 1 }).summe;
 }
 
 function quantil(sortiert, q) {
@@ -75,6 +80,10 @@ export function simuliere(eingabe) {
   const { beitrag, gefoerdert: beitragG, frei: beitragF } = jahresBeitraege(e);
   const T = e.jahre, n = e.pfade, r = zufall(e.seed);
   const deflator = (t) => (1 + e.inflation) ** t;
+  const jahreswerte = Array.from({ length: T }, (_, i) => {
+    const zulage = zulageImJahr(e, i + 1);
+    return { zulage, beitragReal: beitrag / deflator(i), zulageReal: zulage / deflator(i + 1) };
+  });
 
   const bandMit = Array.from({ length: T + 1 }, () => new Float64Array(n));
   const bandOhne = Array.from({ length: T + 1 }, () => new Float64Array(n));
@@ -86,7 +95,7 @@ export function simuliere(eingabe) {
     for (let t = 1; t <= T; t++) {
       const brutto = Math.exp(m + s * r.normal());
       const netto = brutto * (1 - kostenSatz(t, g + f + beitrag)), nettoFrei = brutto * (1 - KOSTEN_FREI);
-      g = (g + beitragG) * netto + zulageImJahr(e, t);
+      g = (g + beitragG) * netto + jahreswerte[t - 1].zulage;
       f = (f + beitragF) * netto;
       o = (o + beitrag) * nettoFrei;
       bandMit[t][p] = (g + f) / deflator(t);
@@ -106,12 +115,13 @@ export function simuliere(eingabe) {
   }
 
   let zulageSumme = 0, zulageReal = 0, eingezahltReal = 0;
-  for (let t = 1; t <= T; t++) {
-    const z = zulageImJahr(e, t);
-    zulageSumme += z; zulageReal += z / deflator(t); eingezahltReal += beitrag / deflator(t - 1);
+  for (const jahr of jahreswerte) {
+    zulageSumme += jahr.zulage;
+    zulageReal += jahr.zulageReal;
+    eingezahltReal += jahr.beitragReal;
   }
   return { band, ende: { mit: quantile(endeMit), ohne: quantile(endeOhne) },
-    eingezahltReal, zulageSumme, zulageReal };
+    jahreswerte, eingezahltReal, zulageSumme, zulageReal };
 }
 
 // Sparplan mit fester Rendite, nominal

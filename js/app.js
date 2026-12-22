@@ -1,16 +1,17 @@
 import {
-  VORGABEN, PIZZA, simuliere, noetigeRendite, zulageAlsRendite, rentePizzenProMonat, jahresBeitraege, zulageImJahr,
+  VORGABEN, PIZZA, KINDERJAHRE_VORGABE, simuliere, noetigeRendite, zulageAlsRendite, rentePizzenProMonat,
   zulageWertReal,
 } from './modell.js';
 import { FOERDERUNG } from './foerderung.js';
-import { pruefe, kostenUeberLaufzeit, kostenplan, stand, freigegeben, bestaetigte, maskiere } from './anbieter.js';
+import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegeben, bestaetigte, maskiere } from './anbieter.js';
 import { zeichneBand } from './grafik.js';
 
 const START_JAHR = 2027;
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
 const prozent = (x, stellen = 1) => `${(x * 100).toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })} %`;
 const pizzen = (euro) => zahl.format(euro / PIZZA);
-const satz = (x) => prozent(x, Math.round(x * 1e5) % 10 ? 3 : 2);
+const kostenFormat = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+const satz = (x) => `${kostenFormat.format(x * 100)} %`;
 
 const $ = (sel, wurzel = document) => wurzel.querySelector(sel);
 const $$ = (sel, wurzel = document) => [...wurzel.querySelectorAll(sel)];
@@ -19,6 +20,30 @@ const form = $('#eingaben');
 let anbieterDaten = null;
 let gewaehlt = null;
 let letzteGrafik = null;
+
+function zeigeKinderjahre() {
+  const anzahl = Number(form.elements.kinder.value);
+  const gruppe = $('#kindergeld');
+  $('#kindergeld-hilfe').hidden = !anzahl;
+  const felder = $$('select[name="kinderJahre"]', gruppe);
+  for (const feld of felder.slice(anzahl)) feld.parentElement.remove();
+  for (let i = felder.length; i < anzahl; i++) {
+    const zeile = document.createElement('div');
+    zeile.className = 'feld zeile';
+    const label = document.createElement('label');
+    const auswahl = document.createElement('select');
+    auswahl.id = label.htmlFor = `e-kind-${i + 1}`;
+    label.textContent = `Kind ${i + 1} · Restjahre`;
+    auswahl.name = 'kinderJahre';
+    auswahl.setAttribute('aria-describedby', 'kindergeld-hilfe');
+    for (let j = 1; j <= Number(form.elements.jahre.max); j++) {
+      auswahl.add(new Option(String(j), String(j), j === KINDERJAHRE_VORGABE));
+    }
+    auswahl.value = String(KINDERJAHRE_VORGABE);
+    zeile.append(label, auswahl);
+    gruppe.append(zeile);
+  }
+}
 
 // Formular in Eingaben übersetzen
 function leseEingaben() {
@@ -32,23 +57,28 @@ function leseEingaben() {
     steuerAlter: Number(f.get('steuer')) / 100,
     kosten: Number(f.get('kosten')) / 100,
     kinder: Number(f.get('kinder')),
+    kinderJahre: f.getAll('kinderJahre').map(Number),
     unter25: f.get('unter25') === 'on',
   };
-  if (gewaehlt) e.kostenJahr = kostenplan(gewaehlt);
+  if (gewaehlt) e.kostenJahr = kostenplan(gewaehlt, undefined, e.aktienquote);
   return e;
 }
 
 function zeigeRegler() {
+  const dauer = gewaehlt && dauerKosten(gewaehlt, Number(form.elements.aktienquote.value));
+  if (gewaehlt) form.elements.kosten.value = String(dauer * 100);
   const text = {
     sparrate: (v) => `${zahl.format(v)} €`,
     jahre: (v) => `${v} Jahre`,
     inflation: (v) => prozent(v / 100),
     steuer: (v) => `${v} %`,
-    kosten: (v) => prozent(v / 100, 2),
+    kosten: (v) => satz(dauer ?? v / 100),
   };
   for (const [name, format] of Object.entries(text)) {
     const input = form.elements[name];
-    $(`[data-zeige="${name}"]`).textContent = format(Number(input.value));
+    const wert = format(Number(input.value));
+    $(`[data-zeige="${name}"]`).textContent = wert;
+    input.setAttribute('aria-valuetext', wert);
     const anteil = (input.value - input.min) / (input.max - input.min);
     input.style.setProperty('--fuell', `${anteil * 100}%`);
   }
@@ -60,21 +90,19 @@ function setze(schluessel, text) {
 
 function stempeln(knoten, text) {
   if (!knoten) return;
-  if (text) knoten.innerHTML = text;
+  if (text) knoten.textContent = text;
   knoten.classList.remove('druck');
   void knoten.offsetWidth;
   knoten.classList.add('druck');
 }
 
-function eingezahltVerlauf(e) {
-  const { beitrag } = jahresBeitraege(e);
+function eingezahltVerlauf(jahreswerte) {
   const reihe = [0];
-  for (let t = 1; t <= e.jahre; t++) reihe.push(reihe[t - 1] + beitrag / (1 + e.inflation) ** (t - 1));
+  for (const jahr of jahreswerte) reihe.push(reihe.at(-1) + jahr.beitragReal);
   return reihe;
 }
 
 function zeigeAuszug(e, r) {
-  const { beitrag } = jahresBeitraege(e);
   const zeilen = [1, 2, 3].filter((t) => t < e.jahre).concat(e.jahre);
   const tbody = $('#auszug tbody');
   tbody.replaceChildren();
@@ -88,8 +116,8 @@ function zeigeAuszug(e, r) {
     const tr = document.createElement('tr');
     tr.className = t === e.jahre ? 'summe nachlauf' : 'nachlauf';
     tr.style.setProperty('--zeile', String(i));
-    const z = zulageImJahr(e, t);
-    tr.innerHTML = `<td>${START_JAHR - 1 + t}</td><td>${pizzen(beitrag)}</td>`
+    const { beitragReal, zulageReal: z } = r.jahreswerte[t - 1];
+    tr.innerHTML = `<td>${START_JAHR - 1 + t}</td><td>${pizzen(beitragReal)}</td>`
       + `<td class="gelb">${z ? `+${pizzen(z)}` : '0'}</td>`
       + `<td>${t === e.jahre ? '≈ ' : ''}${pizzen(r.band.mit.p50[t])}</td>`;
     tbody.append(tr);
@@ -129,7 +157,7 @@ function rechne() {
   zeigeAuszug(e, r);
   zeigeHinweis(e);
 
-  const eingezahlt = eingezahltVerlauf(e);
+  const eingezahlt = eingezahltVerlauf(r.jahreswerte);
   letzteGrafik = [r.band, { startJahr: START_JAHR, eingezahlt }];
   zeichneBand($('#grafik'), ...letzteGrafik);
   $('#grafik-text').textContent = `Im mittleren Verlauf wächst das Vorsorgedepot bis ${START_JAHR - 1 + e.jahre} vor Steuer auf ${pizzen(r.band.mit.p50.at(-1))} Pizzen, `
@@ -181,7 +209,7 @@ function zeigeVergleich(e) {
       const anteil = zulagePizzen > 0 ? `${zahl.format((k.pizzen / zulagePizzen) * 100)} %` : '–';
       tr.innerHTML = `<th scope="row"><button type="button" class="anbieter-wahl" data-name="${maskiere(a.name)}" aria-pressed="${gewaehlt?.name === a.name}">${maskiere(a.name)}</button>`
         + `<span class="a-typ">${maskiere(a.typ)}</span><span class="a-hinweis">${maskiere(a.hinweis ?? '')}</span></th>`
-        + `<td class="a-kosten">${satz(a.kosten_dauerhaft)}${aktionText(a)}</td>`
+        + `<td class="a-kosten">${satz(dauerKosten(a, e.aktienquote))}${aktionText(a)}</td>`
         + `<td class="a-wert">${zahl.format(k.pizzen)} <small class="a-einheit">Pizzen</small><span class="a-skala" aria-hidden="true"><span class="a-balken" style="width:${(k.pizzen / skala) * 100}%"></span><span class="a-zulage" style="left:${(zulagePizzen / skala) * 100}%"></span></span></td>`
         + `<td class="a-anteil">${anteil}</td>`;
       tr.querySelector('button').addEventListener('click', () => waehle(a));
@@ -225,10 +253,6 @@ function datum(iso) {
 
 function waehle(a) {
   gewaehlt = gewaehlt?.name === a.name ? null : a;
-  if (gewaehlt) {
-    const regler = form.elements.kosten;
-    regler.value = String(Math.round(a.kosten_dauerhaft * 10000) / 100);
-  }
   zeigeRegler();
   rechne();
   if (!gewaehlt) {
@@ -291,6 +315,7 @@ function beobachteRegister() {
 
 let warte;
 form.addEventListener('input', (ereignis) => {
+  if (ereignis.target.name === 'kinder') zeigeKinderjahre();
   if (ereignis.target.name === 'kosten') gewaehlt = null;
   zeigeRegler();
   clearTimeout(warte);
@@ -301,6 +326,7 @@ form.addEventListener('submit', (e) => e.preventDefault());
 // Grafik bei Breitenwechsel neu zeichnen
 new ResizeObserver(() => { if (letzteGrafik) zeichneBand($('#grafik'), ...letzteGrafik); }).observe($('#grafik'));
 
+zeigeKinderjahre();
 zeigeRegler();
 fuelleHuerde();
 rechne();

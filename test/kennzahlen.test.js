@@ -79,3 +79,13 @@ test('Hürde wird bei großer Kinderzulage nicht abgeschnitten', () => {
 test('Zulage-Rendite wird nicht bei 50 Prozent abgeschnitten', () => {
   assert.ok(zulageAlsRendite({ ...VORGABEN, kinder: 3, sparrateMonat: 10, jahre: 5 }) > 0.5);
 });
+
+test('alle Kennzahlen beachten die Förderjahre', async () => {
+  const { zulageWertReal } = await import('../js/modell.js');
+  const kurz = { kinder: 1, kinderJahre: [1], jahre: 5, kosten: 0, steuerAlter: 0 };
+  const lang = { ...kurz, kinderJahre: [5] };
+  nah(deterministisch(kurz, 0, true), 5 * 2340 + 300, 1e-6);
+  assert.ok(noetigeRendite(kurz).mit > noetigeRendite(lang).mit);
+  assert.ok(zulageAlsRendite(kurz) < zulageAlsRendite(lang));
+  assert.ok(zulageWertReal(kurz) < zulageWertReal(lang));
+});

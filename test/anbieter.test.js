@@ -6,7 +6,7 @@ import { VORGABEN } from '../js/modell.js';
 
 const basis = {
   name: 'Test', typ: 'Neobroker', status: 'bestaetigt', kosten_dauerhaft: 0.0015, aktion: null,
-  bedingungen: null, anlage: 'ETF', frei_waehlbar: true, quelle: 'https://example.org', geprueft_am: '2026-12-21',
+  bedingungen: null, anlage: 'ETF', frei_waehlbar: true, quelle: 'https://example.org/', geprueft_am: '2026-12-21',
 };
 
 test('echte anbieter.json ist gültig', () => {
@@ -75,4 +75,36 @@ test('Texte aus den Daten werden maskiert', async () => {
 
 test('Quelle muss eine gültige https-Adresse sein', () => {
   assert.notDeepEqual(pruefe({ schema: 1, anbieter: [{ ...basis, quelle: 'https://exa mple.org/"x' }] }), []);
+});
+
+test('Prüfung erkennt ungültige Daten und Kosten', () => {
+  const check = (a) => pruefe({ schema: 1, anbieter: [a] });
+  assert.deepEqual(check({ ...basis, geprueft_am: '2028-02-29' }), []);
+  for (const fehler of [
+    { quelle: null }, { name: ' ' }, { geprueft_am: '2026-02-29' },
+    { kosten_dauerhaft: { aktien: 0.01 } }, { kosten_dauerhaft: NaN },
+    { aktion: { bis: null, kosten: -0.01 } },
+    { aktion: { bis: '2028-13-01', kosten: 0 } },
+    { aktion: { bis: null, kosten: 0, bis_betrag: -1 } },
+  ]) assert.ok(check({ ...basis, ...fehler }).length, JSON.stringify(fehler));
+  assert.ok(check(null).length);
+});
+
+test('Fondskosten gewichten Aktien und Anleihen', async () => {
+  const { kostenplan } = await import('../js/anbieter.js');
+  const daten = JSON.parse(readFileSync(new URL('../anbieter.json', import.meta.url)));
+  for (const [name, aktien, anleihen] of [
+    ['comdirect', 0.004, 0.0025], ['flatex', 0.0006, 0.0007], ['Consorsbank', 0.0012, 0.001],
+  ]) {
+    const a = daten.anbieter.find(a => a.name === name);
+    for (const quote of [0, 0.25, 0.5, 0.75, 1]) {
+      const erwartet = quote * aktien + (1 - quote) * anleihen;
+      const plan = kostenplan(a, undefined, quote);
+      assert.equal(plan(1, 10000), name === 'comdirect' ? erwartet : 0);
+      assert.equal(plan(6, 10000), erwartet);
+      const e = { aktienquote: quote };
+      assert.deepEqual(kostenUeberLaufzeit(a, e),
+        kostenUeberLaufzeit({ ...a, kosten_dauerhaft: erwartet }, e));
+    }
+  }
 });
