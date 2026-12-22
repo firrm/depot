@@ -1,0 +1,10 @@
+url: https://firrm.github.io
+baseurl: /depot
+
+exclude:
+  - README.md
+  - DESIGN.md
+  - PRODUCT.md
+  - .impeccable
+  - package.json
+  - test/
