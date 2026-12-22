@@ -133,7 +133,7 @@ components:
 
 Auf warmem Papier treffen drei Linien an einer Pizza zusammen. Jede führt direkt zu einem Ziel. Wer ein Kapitel öffnet, sieht dieselben Strecken als Reihe nummerierter Haltestellen. Der gefüllte Kreis zeigt den Standort.
 
-Im Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich zeigt die Pizza, wie viel Kaufkraft die Kosten aufzehren. Der Rechner zeigt Euro und übersetzt nur die monatliche Auszahlung in Pizzen.
+Im Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich zeigt die Pizza, wie viel Kaufkraft die Kosten aufzehren. Im Rechner zeigen Pizzen, wie viel Konsum du von der Ansparphase in die Auszahlungsphase verschiebst.
 
 **Key Characteristics:**
 
@@ -163,7 +163,7 @@ Die Palette **Tinte** verbindet dunkle Schrift auf warmem Weiß mit drei gut unt
 
 ### Named Rules
 
-**Die Regel für Portfoliodaten.** Rot und Grün bleiben ausschließlich Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. „Weniger“ und „mehr“ machen den Unterschied auch ohne Farbe lesbar.
+**Die Regel für Portfoliodaten.** Rot und Grün bleiben ausschließlich Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. Beim Aktienanteil verläuft die Risikoskala von Grün über Gelb zu Rot. „Weniger Risiko“ und „Mehr Risiko“ benennen die Richtung auch ohne Farbe.
 
 ## Typography
 
@@ -239,9 +239,11 @@ Die Stufenwahl verbindet gleich breite Radiofelder. Hover tönt ein Feld hellbla
 
 Direkt unter der Sparrate steht die monatliche Zulage. Sie entspricht einem Zwölftel der Grund- und Kinderzulage im ersten Jahr. Der einmalige Bonus steht separat. Die wählbaren Marken bei 10 €, 30 € und 150 € sitzen am Regler. Ihre Position folgt dem Mittelpunkt des Griffs. Gelb markiert den gewählten Schwellenwert. Die Laufzeit nennt auch das erste Auszahlungsjahr.
 
-Bei den fünf Aktienanteilen zeigt die Länge des Strichs die jährliche Schwankung im Modell. Darunter steht die Spanne der monatlichen Nettoauszahlungen für die mittleren 80 % der Simulationen.
+Der Risikoregler rastet bei fünf Aktienanteilen ein. Über der Farbspur steht die Aktienquote, darunter die Aufteilung in Aktien und Anleihen. Darunter steht die Spanne der monatlichen Nettoauszahlungen für die mittleren 80 % der Simulationen.
 
-Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen das Kapital bei Rentenbeginn und der kleine Pizzavergleich. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Kosten, Steuern und Inflation stehen über den Familienangaben und sind zunächst aufgeklappt.
+Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen das Kapital bei Rentenbeginn und die Dauer des Auszahlplans. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Kosten, Steuern und Inflation stehen über den Familienangaben und sind zunächst aufgeklappt.
+
+Unter der Kurve vergleicht die Pizzagrafik den monatlichen Eigenbeitrag mit der mittleren Nettoauszahlung. „Heute“ bezeichnet wie in Kapitel 1 die Ansparphase, „Morgen“ die Auszahlungsphase. Beide Seiten nutzen denselben Maßstab. Ab mehr als 40 Pizzen gibt die Legende an, wie viele Pizzen ein Symbol darstellt. Die Mengen stehen zusätzlich als Zahlen unter der Grafik.
 
 Die Tabelle zeigt die Kaufkraft bei Rentenbeginn nach Steuer. Unter „schlecht“, „mittel“ und „gut“ stehen das 10., 50. und 90. Perzentil. Die Depotzeile liegt auf Hellblau. Liegt der Wert unter den realen Einzahlungen, ergänzt der Rechner die Zahl um „Verlust“.
 

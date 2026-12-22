@@ -6,12 +6,12 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
-    "./js/rechner.js": "./js/rechner.js?v=2",
+    "./js/rechner.js": "./js/rechner.js?v=3",
     "./js/grafik.js": "./js/grafik.js?v=3",
     "./js/konsum.js": "./js/konsum.js?v=5",
     "./js/modell.js": "./js/modell.js?v=3",
@@ -19,7 +19,7 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=8"></script>
+<script type="module" src="js/app.js?v=9"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -131,7 +131,7 @@
         </div>
       </fieldset>
     </div>
-    <svg viewBox="0 0 420 288" role="img" aria-labelledby="konsum-text" class="konsum-bild">
+    <svg viewBox="0 0 420 312" role="img" aria-labelledby="konsum-text konsum-phasen" class="konsum-bild">
       <desc id="konsum-text">Ohne Sparen isst du heute zwei Pizzen. Morgen reicht die Rente für eine halbe Pizza.</desc>
       <g class="skala">
         <path d="M28 18H414M28 118H414"/>
@@ -175,9 +175,13 @@
       <text x="17" y="224" class="null">0</text>
       <text x="100" y="245">Heute</text>
       <text x="342" y="245">Morgen</text>
-      <text x="221" y="271" class="konsum-label">Konsum</text>
-      <text x="100" y="273" class="summe" id="konsum-heute">2</text>
-      <text x="342" y="273" class="summe" id="konsum-morgen">0,5</text>
+      <g class="konsum-label" id="konsum-phasen">
+        <text x="100" y="266">Ansparphase</text>
+        <text x="342" y="266">Auszahlungsphase</text>
+        <text x="221" y="295">Konsum</text>
+      </g>
+      <text x="100" y="296" class="summe" id="konsum-heute">2</text>
+      <text x="342" y="296" class="summe" id="konsum-morgen">0,5</text>
     </svg>
     <div id="konsum-wahl" hidden>
       <div class="feld">
@@ -200,7 +204,7 @@
     <p id="konsum-fazit" aria-live="polite" aria-atomic="true">Du gibst heute alles aus. Morgen bleibt die halbe Pizza aus der Rente.</p>
   </figure>
   <div class="lesespalte">
-    <p>Eine Pizza kostet heute 10 €. Von deinen 20 € kannst du zwei kaufen. Oder du legst einen Teil des Geldes für später an.</p>
+    <p>Eine Pizza kostet heute 10 €. Von deinen 20 € kannst du zwei kaufen. In der <b>Ansparphase</b> legst du einen Teil für später zurück. In der <b>Auszahlungsphase</b> kannst du das Geld ausgeben.</p>
     <p><b>Was passiert, wenn du 5 € sparst?</b> Du verzichtest heute auf eine halbe Pizza. Damit du morgen eine ganze davon kaufen kannst, muss sich die Kaufkraft deiner Anlage <b>verdoppeln</b>.</p>
     <p>Gelingt das, kommt zur halben Pizza aus der Rente eine ganze dazu. So kannst du dir heute und morgen je <b>1½ Pizzen</b> leisten. Das nennt man <b>Konsumglättung</b>.</p>
     <p class="aktionen"><a class="knopf" href="#rechner">Selbst rechnen</a> <a class="leise" href="#sparbeginn">Welche Rendite brauche ich?</a></p>
@@ -511,19 +515,16 @@
         </div>
       </div>
       <div class="parameter">
-        <fieldset class="feld stufen" aria-describedby="risiko-info">
-          <legend>Aktienanteil und Risiko</legend>
-          <div class="risiko-skala" aria-hidden="true"><span>Weniger Schwankung</span><span>Mehr Schwankung</span></div>
-          <div class="stufenwahl">
-            <label><input type="radio" name="aktienquote" value="0"><span>0 %</span></label>
-            <label><input type="radio" name="aktienquote" value="0.25"><span>25 %</span></label>
-            <label><input type="radio" name="aktienquote" value="0.5"><span>50 %</span></label>
-            <label><input type="radio" name="aktienquote" value="0.75" checked><span>75 %</span></label>
-            <label><input type="radio" name="aktienquote" value="1"><span>100 %</span></label>
+        <div class="feld aktienrisiko">
+          <div class="feld-kopf">
+            <label for="e-aktienquote">Aktienanteil und Risiko</label>
+            <span data-zeige="aktienquote">75 %</span>
           </div>
-          <p class="unsichtbar" id="risiko-info">Mehr Aktien bedeuten im Modell stärkere Kursschwankungen. Den Rest legst du in Anleihen an.</p>
+          <input type="range" id="e-aktienquote" name="aktienquote" min="0" max="1" step="0.25" value="0.75" aria-describedby="risiko-info monatsband">
+          <div class="risiko-skala" aria-hidden="true"><span>Weniger Risiko</span><span>Mehr Risiko</span></div>
+          <p class="feldhilfe" id="risiko-info">75 % Aktien · 25 % Anleihen</p>
           <p class="feldhilfe" id="monatsband">Monatlich nach Steuer in den mittleren 80 % der Simulationen<br><b data-e="unten">–</b> bis <b data-e="oben">–</b></p>
-        </fieldset>
+        </div>
         <details class="einstellung" id="annahmen" open>
           <summary>Kosten, Steuern und Inflation<small id="annahmen-kurz"></small></summary>
           <div class="feld">
@@ -562,7 +563,7 @@
         <p class="auszahlung"><strong data-e="rente">–</strong> im Monat</p>
         <p class="auszahlplan">Nach Steuer · heutige Kaufkraft · mittlerer Verlauf</p>
         <p class="kapital">Kapital bei Rentenbeginn <b data-e="kapital">–</b></p>
-        <p class="einheit">Von 67 bis 85 · rund <span data-e="pizza">–</span> monatlich</p>
+        <p class="einheit">Auszahlplan von 67 bis 85 Jahren</p>
         <p id="kostenquelle" hidden></p>
         <figure class="grafik">
           <figcaption>Depot vor Steuer <span>in heutigen Euro</span></figcaption>
@@ -570,6 +571,33 @@
           <p id="grafik-text" class="unsichtbar"></p>
           <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">Sparplan ohne Zulage</span> <span class="l-ein">Eingezahlt</span></p>
           <p class="anm">Blau und Violett zeigen den mittleren Verlauf. Die Flächen umfassen jährlich die mittleren 80 % der 2.000 Simulationen. Je 10 % liegen darunter und darüber.</p>
+        </figure>
+        <figure class="konsumvergleich">
+          <figcaption>Konsum pro Monat
+            <span id="pizzamassstab">1 Pizza = 10 € in heutiger Kaufkraft</span>
+          </figcaption>
+          <div class="phasen">
+            <div class="phase">
+              <strong>Heute</strong>
+              <span>Ansparphase</span>
+              <span data-e="spardauer">–</span>
+              <div class="pizzafeld" id="pizza-heute" aria-hidden="true"></div>
+              <b data-e="verzicht">–</b>
+              <span><span data-e="beitrag">–</span> sparen</span>
+            </div>
+            <svg class="transferpfeil" viewBox="0 0 100 32" aria-hidden="true">
+              <path d="M4 16H94M81 4L94 16L81 28"/>
+            </svg>
+            <div class="phase">
+              <strong>Morgen</strong>
+              <span>Auszahlungsphase</span>
+              <span>18 Jahre</span>
+              <div class="pizzafeld" id="pizza-morgen" aria-hidden="true"></div>
+              <b data-e="pizza">–</b>
+              <span><span data-e="rente">–</span> netto</span>
+            </div>
+          </div>
+          <p class="anm">Heute verzichtest du auf Konsum. Morgen ergänzt die Auszahlung deine Rente. Du siehst den mittleren Verlauf nach Steuer.</p>
         </figure>
       </div>
       <div class="szenarien">
@@ -606,7 +634,7 @@
       <p><b>Sparplan.</b> Jahresbeitrag <var>b</var> = 12 · Sparrate, eingezahlt am Jahresanfang; Zulage <var>z</var> fließt zum Jahresende ein (in der Praxis kommt sie später über die Zulagenstelle). Ohne Schwankung ergibt sich der Endwert eines vorschüssigen Sparplans:</p>
       <p class="formel"><var>EW</var> = <var>b</var> · (1 + <var>r</var>) · ((1 + <var>r</var>)<sup><var>T</var></sup> − 1) / <var>r</var></p>
       <p><b>Monatliche Zulage.</b> Wir teilen die Grund- und Kinderzulage des ersten Jahres durch zwölf. Den einmaligen Bonus zeigen wir separat. Die Kinderzulage entfällt, wenn der Kindergeldanspruch endet.</p>
-      <p><b>Aktienanteil.</b> Den übrigen Anteil legen wir in Anleihen an. Die Strichlänge zeigt die jährliche Standardabweichung der Rendite. Die Auszahlungsspanne reicht vom 10. bis zum 90. Perzentil.</p>
+      <p><b>Aktienanteil.</b> Den übrigen Anteil legen wir in Anleihen an. Der Farbverlauf zeigt, wie das Schwankungsrisiko im Modell zunimmt. Die Auszahlungsspanne reicht vom 10. bis zum 90. Perzentil.</p>
       <p><b>Simulation.</b> Die Jahresrendite ist lognormal: ln(1 + <var>R</var>) ~ N(<var>m</var>, <var>s</var><sup>2</sup>) mit <var>s</var><sup>2</sup> = ln(1 + <var>σ</var><sup>2</sup>/(1 + <var>μ</var>)<sup>2</sup>) und <var>m</var> = ln(1 + <var>μ</var>) − <var>s</var><sup>2</sup>/2. 2.000 Pfade mit festem Startwert des Zufallsgenerators, damit gleiche Eingaben gleiche Bilder liefern. Angezeigt werden das 10-%-, 50-%- und 90-%-Quantil.</p>
       <p><b>Kosten</b> mindern die Rendite jährlich: (1 + <var>R</var>)(1 − <var>k</var>). Der Sparplan ohne Zulage hat 0,2 % Kosten.</p>
       <p><b>Steuer im Vorsorgedepot.</b> Dein Steuersatz im Alter gilt für den geförderten Teil. Dieser umfasst Beiträge bis 1.800 € jährlich, Zulagen und Erträge. Bei höheren Beiträgen besteuert das Modell zusätzlich die Mehrerträge. Ab zwölf Vertragsjahren zählt davon die Hälfte.</p>

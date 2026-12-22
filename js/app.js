@@ -1,5 +1,5 @@
 import {
-  VORGABEN, PIZZA, KINDERJAHRE_VORGABE, portfolio, simuliere, noetigeRendite, zulageAlsRendite, renteEuroProMonat,
+  VORGABEN, PIZZA, KINDERJAHRE_VORGABE, simuliere, noetigeRendite, zulageAlsRendite, renteEuroProMonat,
   zulageWertReal,
 } from './modell.js';
 import { FOERDERUNG } from './foerderung.js';
@@ -7,7 +7,7 @@ import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegebe
 import { zeichneBand } from './grafik.js';
 import { starteKonsum } from './konsum.js';
 import { starteRisiko } from './risiko.js';
-import { START_JAHR, auszahlungsjahr, monatsband, foerderungImStartjahr, kinderdauer, pizzaVergleich } from './rechner.js';
+import { START_JAHR, auszahlungsjahr, monatsband, foerderungImStartjahr, kinderdauer, pizzaVergleich, pizzamengen } from './rechner.js';
 import { starteZulage } from './zulage.js';
 
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
@@ -78,7 +78,10 @@ function leseEingaben() {
 function zeigeRegler() {
   const dauer = gewaehlt && dauerKosten(gewaehlt, Number(form.elements.aktienquote.value));
   if (gewaehlt) form.elements.kosten.value = String(dauer * 100);
+  const quote = form.elements.aktienquote.valueAsNumber;
+  $('#risiko-info').textContent = `${prozent(quote, 0)} Aktien · ${prozent(1 - quote, 0)} Anleihen`;
   const text = {
+    aktienquote: (v) => prozent(v, 0),
     sparrate: (v) => `${zahl.format(v)} €`,
     jahre: (v) => `in ${v} Jahren · ${auszahlungsjahr(v)}`,
     inflation: (v) => prozent(v / 100),
@@ -170,6 +173,40 @@ function zeigeFoerderung(e) {
   }
 }
 
+function zeichnePizzen(feld, menge) {
+  const ns = 'http://www.w3.org/2000/svg';
+  feld.replaceChildren();
+  // Größere Mengen in Achtelstücken zeigen
+  if (menge >= 1) menge = Math.round(menge * 8) / 8;
+  for (let i = 0; i < menge; i++) {
+    const bild = document.createElementNS(ns, 'svg');
+    bild.setAttribute('viewBox', '0 0 108 108');
+    const pizza = document.createElementNS(ns, 'use');
+    pizza.setAttribute('href', '#pizza');
+    bild.append(pizza);
+    if (menge - i < 1) bild.style.setProperty('--anteil', (menge - i) * 100 + '%');
+    feld.append(bild);
+  }
+}
+
+function zeigeKonsumvergleich(e, monatsrate) {
+  const { heute, morgen, faktor } = pizzamengen(e.sparrateMonat, monatsrate);
+  const groesste = Math.max(heute, morgen);
+  const spalten = Math.max(1, Math.ceil(Math.sqrt(1.6 * groesste)));
+  const raster = $('.phasen');
+  raster.style.setProperty('--spalten', spalten);
+  raster.style.setProperty('--reihen', Math.max(1, Math.ceil(groesste / spalten)));
+  zeichnePizzen($('#pizza-heute'), heute);
+  zeichnePizzen($('#pizza-morgen'), morgen);
+  setze('beitrag', euro(e.sparrateMonat));
+  setze('verzicht', pizzaVergleich(e.sparrateMonat));
+  setze('pizza', pizzaVergleich(monatsrate));
+  setze('spardauer', e.jahre + ' Jahre');
+  const massstab = $('#pizzamassstab');
+  massstab.textContent = faktor === 1 ? '1 Pizza = 10 € in heutiger Kaufkraft'
+    : `1 Symbol = ${faktor} Pizzen · 1 Pizza = 10 €`;
+}
+
 function zeigeAuszahlung(e, r) {
   const netto = r.ende.mit.p50;
   const monatsrate = renteEuroProMonat(netto);
@@ -178,7 +215,7 @@ function zeigeAuszahlung(e, r) {
   setze('unten', geld.format(band.unten));
   setze('oben', geld.format(band.oben));
   setze('rente', geld.format(monatsrate));
-  setze('pizza', pizzaVergleich(monatsrate));
+  zeigeKonsumvergleich(e, monatsrate);
   setze('kapital', euro(netto));
   setze('brutto', euro(r.band.mit.p50.at(-1)));
   setze('eingezahlt', euro(r.eingezahltReal));
@@ -419,14 +456,6 @@ for (const marke of $$('.ratenwahl button')) {
     form.elements.sparrate.dispatchEvent(new Event('input', { bubbles: true }));
   });
 }
-// Breite zeigt die jährliche Schwankung
-for (const option of form.elements.aktienquote) {
-  const quote = Number(option.value);
-  const { sigma } = portfolio(quote);
-  option.setAttribute('aria-label', `${prozent(quote, 0)} Aktien, ${prozent(1 - quote, 0)} Anleihen`);
-  option.nextElementSibling.style.setProperty('--breite', 76 * sigma / portfolio(1).sigma + '%');
-}
-
 $('#beispiel-reset').addEventListener('click', () => {
   clearTimeout(warte);
   gewaehlt = null;

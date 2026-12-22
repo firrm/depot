@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T12:26:01+00:00",
+  "generatedAt": "2026-12-22T12:35:24+00:00",
   "title": "Design System: Das Vorsorgedepot",
   "extensions": {
     "colorMeta": {
@@ -363,7 +363,7 @@
   ],
   "narrative": {
     "northStar": "Der Linienplan",
-    "overview": "Auf warmem Papier treffen drei Linien an einer Pizza zusammen. Jede führt direkt zu einem Ziel. Wer ein Kapitel öffnet, sieht dieselben Strecken als Reihe nummerierter Haltestellen. Der gefüllte Kreis zeigt den Standort.\n\nIm Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich zeigt die Pizza, wie viel Kaufkraft die Kosten aufzehren. Der Rechner zeigt Euro und übersetzt nur die monatliche Auszahlung in Pizzen.",
+    "overview": "Auf warmem Papier treffen drei Linien an einer Pizza zusammen. Jede führt direkt zu einem Ziel. Wer ein Kapitel öffnet, sieht dieselben Strecken als Reihe nummerierter Haltestellen. Der gefüllte Kreis zeigt den Standort.\n\nIm Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich zeigt die Pizza, wie viel Kaufkraft die Kosten aufzehren. Im Rechner zeigen Pizzen, wie viel Konsum du von der Ansparphase in die Auszahlungsphase verschiebst.",
     "keyCharacteristics": [
       "Drei gleichrangige Einstiege, acht direkt verlinkte Haltestellen.",
       "Kräftige Archivo, dunkle Tinte und offene Flächen.",
@@ -372,7 +372,7 @@
     "rules": [
       {
         "name": "Die Regel für Portfoliodaten",
-        "body": "Rot und Grün bleiben ausschließlich Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. „Weniger“ und „mehr“ machen den Unterschied auch ohne Farbe lesbar.",
+        "body": "Rot und Grün bleiben ausschließlich Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. Beim Aktienanteil verläuft die Risikoskala von Grün über Gelb zu Rot. „Weniger Risiko“ und „Mehr Risiko“ benennen die Richtung auch ohne Farbe.",
         "section": "colors"
       },
       {

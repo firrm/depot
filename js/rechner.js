@@ -25,3 +25,11 @@ export function pizzaVergleich(euro) {
   const wert = anzahl.format(euro / PIZZA);
   return wert + (wert === '1' ? ' Pizza' : ' Pizzen');
 }
+
+// Beide Phasen nutzen denselben Maßstab
+export function pizzamengen(sparrate, auszahlung) {
+  const max = Math.max(sparrate, auszahlung) / PIZZA;
+  const faktor = [1, 2, 5, 10, 20].find(n => max <= n * 40) ?? Math.ceil(max / 40);
+  const anzahl = euro => euro / (PIZZA * faktor);
+  return { faktor, heute: anzahl(sparrate), morgen: anzahl(auszahlung) };
+}

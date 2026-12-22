@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { VORGABEN, simuliere, renteEuroProMonat, rentePizzenProMonat } from '../js/modell.js';
-import { auszahlungsjahr, monatsband, foerderungImStartjahr, pizzaVergleich, kinderdauer } from '../js/rechner.js';
+import { auszahlungsjahr, monatsband, pizzamengen, foerderungImStartjahr, pizzaVergleich, kinderdauer } from '../js/rechner.js';
 
 test('Monatsraten treffen Mindestbeitrag, Stufenwechsel und Höchstbetrag', () => {
   for (const [sparrateMonat, grund] of [[5, 0], [10, 60], [25, 150], [30, 180],
@@ -68,5 +68,24 @@ test('Die Auszahlungsspanne folgt den Depotwerten nach Steuer', () => {
     assert.equal(oben, renteEuroProMonat(ende.mit.p90));
     assert.ok(unten < renteEuroProMonat(ende.mit.p50));
     assert.ok(oben > renteEuroProMonat(ende.mit.p50));
+  }
+});
+
+test('Pizza zeigt Eigenbeitrag und Nettoauszahlung pro Monat', () => {
+  const beispiel = simuliere(VORGABEN);
+  const rente = renteEuroProMonat(beispiel.ende.mit.p50);
+  const { heute, morgen, faktor } = pizzamengen(VORGABEN.sparrateMonat, rente);
+  assert.equal(heute, 15);
+  assert.equal(morgen.toFixed(2), '34.02');
+  assert.equal(faktor, 1);
+  assert.deepEqual(pizzamengen(5, 1.32), { heute: 0.5, morgen: 0.132, faktor: 1 });
+});
+
+test('Beide Phasen behalten bei großen Beträgen denselben Maßstab', () => {
+  for (const auszahlung of [400, 401, 801, 2001, 5256.16, 10000]) {
+    const { heute, morgen, faktor } = pizzamengen(300, auszahlung);
+    assert.ok(heute <= 40 && morgen <= 40);
+    assert.ok(Math.abs(heute * faktor - 30) < 1e-8);
+    assert.ok(Math.abs(morgen * faktor - auszahlung / 10) < 1e-8);
   }
 });

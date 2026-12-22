@@ -260,7 +260,7 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 .konsum-bild text, .laufzeit text { fill: var(--tinte); font-weight: 680; font-size: 17px; }
 .konsum-bild text, .laufzeit .jahre text { text-anchor: middle; }
 .skala path, .raster path, .achse line { stroke: var(--linie); stroke-dasharray: 4 4; }
-.skala text, .konsum-bild .null, .konsum-bild .konsum-label, .laufzeit text { font-size: 15px; fill: var(--sekundaer); }
+.skala text, .konsum-bild .null, .konsum-bild .konsum-label text, .laufzeit text { font-size: 15px; fill: var(--sekundaer); }
 .zeitachse, .laufzeit .basis { stroke: var(--tinte); stroke-width: 2; fill: none; }
 .einkommen rect { fill: var(--blau); }
 .einkommen text { fill: var(--papier); }
@@ -620,16 +620,18 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .foerderung strong { font: 700 1rem var(--zahl); background: #ffe4a2; padding-inline: .35rem; }
 #zusatzfoerderung { margin-top: .25rem; font-size: .9375rem; font-weight: 500; }
 .laufzeit-kopf { flex-wrap: wrap; row-gap: .1rem; }
-.risiko-skala { display: flex; justify-content: space-between; font-size: .875rem; font-weight: 480; color: var(--sekundaer); margin-bottom: .35rem; }
-.parameter .stufenwahl span { gap: .4rem; padding-block: .75rem; }
-.parameter .stufenwahl span::before {
-  content: "";
-  width: var(--breite);
-  height: .55rem;
-  border-inline: 2px solid;
-  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+#e-aktienquote {
+  --spur: linear-gradient(to right, var(--gewinn), var(--gelb) 50%, var(--verlust));
+  background-size: 100% .75rem;
 }
-.parameter .stufenwahl input:checked + span::before { color: var(--gelb); }
+.risiko-skala {
+  display: flex;
+  justify-content: space-between;
+  font-size: .875rem;
+  color: var(--sekundaer);
+  margin-top: -.25rem;
+}
+#risiko-info { margin-top: .65rem; font-weight: 650; color: var(--tinte); }
 #monatsband { margin-top: .55rem; text-wrap: balance; }
 #monatsband b { color: var(--tinte); font-size: 1.06rem; }
 #annahmen[open] #annahmen-kurz { display: none; }
@@ -663,6 +665,50 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .grafik figcaption { font-size: 1.0625rem; margin-bottom: .15rem; }
 .grafik figcaption span { display: inline-block; }
 .grafik .anm { margin-top: .45rem; }
+.konsumvergleich { margin-top: 1.5rem; border-top: 1px solid var(--linie); padding-top: 1.15rem; }
+.phasen {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15% minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto auto;
+  text-align: center;
+}
+.phase { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
+.phase:last-child { grid-column: 3; }
+.phase strong { font-size: 1.125rem; }
+.phase > span { color: var(--sekundaer); font-size: .9375rem; }
+.phase b { font-size: 1.25rem; line-height: 1.25; }
+.pizzafeld {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: center;
+  align-content: flex-start;
+  align-items: flex-start;
+  --hoehe: min(27cqi, 11rem);
+  --symbol: min(4.5rem, calc(var(--hoehe) / var(--reihen)));
+  width: min(94%, calc(var(--spalten) * var(--symbol)));
+  min-height: var(--hoehe);
+  margin: .5rem auto;
+}
+.pizzafeld svg { width: calc(99.9% / var(--spalten)); aspect-ratio: 1; }
+.pizzafeld svg:last-child { mask-image: conic-gradient(black var(--anteil, 100%), transparent 0); }
+.transferpfeil {
+  grid-area: 4 / 2;
+  width: 90%;
+  place-self: center;
+  fill: none;
+  stroke: var(--blau);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.phasen:not(:has(.pizzafeld > svg:nth-child(3))) .pizzafeld { align-content: center; }
+.konsumvergleich .anm { text-wrap: pretty; }
+@media (max-width: 26rem) {
+  .phasen { grid-template-columns: minmax(0, 1fr) 10% minmax(0, 1fr); }
+  .phase > span { font-size: .8125rem; }
+  .phase b { font-size: 1rem; }
+}
 @media (max-width: 35rem) {
   #rechner { gap: .8rem; padding-top: .9rem; }
   #rechner-t { font-size: 1.7rem; }
