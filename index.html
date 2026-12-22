@@ -6,60 +6,117 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027: was es ist, was die Zulage bringt, ein Rechner in Pizzen und ein Anbietervergleich nach Kosten. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=5">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f5c3f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f2b705'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d7301f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
+    "./js/grafik.js": "./js/grafik.js?v=2",
     "./js/konsum.js": "./js/konsum.js?v=5",
     "./js/modell.js": "./js/modell.js?v=2",
     "./js/anbieter.js": "./js/anbieter.js?v=2"
   }
 }
 </script>
-<script type="module" src="js/app.js?v=3"></script>
+<script type="module" src="js/app.js?v=4"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
   <defs>
-    <symbol id="pizza" viewBox="0 0 64 64">
-      <circle cx="32" cy="32" r="30" fill="#e9b45a"/>
-      <circle cx="32" cy="32" r="25" fill="#d7301f"/>
-      <circle cx="32" cy="32" r="25" fill="none" stroke="#f4d58a" stroke-width="2" stroke-dasharray="3 5"/>
-      <g fill="#fff6e0"><circle cx="22" cy="24" r="5"/><circle cx="41" cy="22" r="4"/><circle cx="37" cy="40" r="5.5"/><circle cx="21" cy="40" r="3.5"/></g>
-      <g fill="#1f5c3f"><path d="M30 30c3-4 7-3 6 1-3 1-5 1-6-1z"/><path d="M44 33c2-3 6-2 5 1-2 1-4 1-5-1z"/></g>
+    <symbol id="pfeil" viewBox="0 0 24 24">
+      <path d="M8 5L15 12L8 19" fill="none" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <symbol id="pizza" viewBox="-54 -54 108 108">
+      <circle r="51" fill="#ffbe40" stroke="var(--tinte)" stroke-width="4"/>
+      <circle r="42" fill="#ffde88" stroke="#de7517" stroke-width="3"/>
+      <g fill="#a24d0a">
+        <circle r="8" cx="-24" cy="-13"/><circle r="9" cx="4" cy="-24"/>
+        <circle r="8" cx="23" cy="-3"/><circle r="8" cx="-13" cy="18"/><circle r="7" cx="15" cy="22"/>
+      </g>
+      <path d="M-50 0H50M0 -50V50" stroke="var(--tinte)" stroke-width="2.5"/>
+      <path fill="var(--tinte)" d="M-23 -29Q-9 -34 -13 -14Q-23 -16 -23 -29M4 10Q-4 -1 9 -10Q15 -4 4 10"/>
     </symbol>
   </defs>
 </svg>
 
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-
-<header class="einband">
-  <div class="einband-innen">
-    <h1 class="titel">Das Vorsorge&shy;depot</h1>
-    <p class="ausgabe"><span>Ausgabe Dezember 2026</span> <span>gilt ab 1. Januar 2027</span> <span>Währung: Pizzen zu 10 €</span></p>
+<header class="kopf">
+  <div>
+    <a href="#start">Vorsorgedepot</a>
+    <span>Dezember 2026</span>
   </div>
-  <nav class="register" aria-label="Posten">
-    <ol>
-      <li><a href="#verschieben"><b>1</b> Warum investieren?</a></li>
-      <li><a href="#was"><b>2</b> Das Depot</a></li>
-      <li><a href="#inflation"><b>3</b> Inflation</a></li>
-      <li><a href="#risiko"><b>4</b> Risiko</a></li>
-      <li><a href="#zulage"><b>5</b> Zulage</a></li>
-      <li><a href="#rechner"><b>6</b> Rechner</a></li>
-      <li><a href="#anbieter"><b>7</b> Anbieter</a></li>
-      <li><a href="#achten"><b>8</b> Worauf achten</a></li>
-    </ol>
-  </nav>
 </header>
 
-<main id="inhalt">
+<main id="inhalt" tabindex="-1">
+  <section id="start" aria-labelledby="frage">
+    <div class="einstieg">
+      <h1 id="frage">Heute sparen.<br>Morgen Pizza?</h1>
+      <p>Wie viel kannst du dir im Alter leisten? Entdecke das Altersvorsorgedepot in Pizzen zu heutigen Preisen.</p>
+    </div>
+    <nav class="linienplan" aria-label="Einstiege">
+      <svg viewBox="0 0 390 156" aria-hidden="true">
+        <g fill="none" stroke-width="10" stroke-linejoin="round">
+          <path stroke="var(--blau)" d="M0 33H92L137 78H225L275 28H390"/>
+          <path stroke="var(--gelb)" d="M0 53H82L127 98H228Q245 98 245 112T228 126H83L56 153V156"/>
+          <path stroke="var(--papier)" stroke-width="18" d="M139 118L158 137"/>
+          <path stroke="var(--violett)" d="M0 73H72L117 118H139L158 137L152 143H87L76 154V156"/>
+        </g>
+        <g fill="var(--papier)" stroke="currentColor" stroke-width="4">
+          <circle cx="130" cy="98" r="8"/><circle cx="325" cy="28" r="8"/>
+        </g>
+        <use href="#pizza" x="242" y="31" width="108" height="108" transform="rotate(-17 296 85)"/>
+      </svg>
+      <a href="#verschieben">
+        <svg class="strecke" viewBox="0 0 93 90" preserveAspectRatio="none" aria-hidden="true">
+          <path stroke="var(--gelb)" d="M56 0V90"/>
+          <path stroke="var(--violett)" d="M76 0V90"/>
+          <path stroke="var(--blau)" d="M0 89L56 45"/>
+        </svg>
+        <span>Erklärung<small>Schritt für Schritt verstehen</small></span>
+        <svg aria-hidden="true"><use href="#pfeil"/></svg>
+      </a>
+      <a href="#rechner">
+        <svg class="strecke" viewBox="0 0 93 90" preserveAspectRatio="none" aria-hidden="true">
+          <path stroke="var(--gelb)" d="M56 0V45H0"/>
+          <path stroke="var(--violett)" d="M76 0V90"/>
+        </svg>
+        <span>Rechner<small>Deine Kaufkraft im Alter</small></span>
+        <svg aria-hidden="true"><use href="#pfeil"/></svg>
+      </a>
+      <a href="#anbieter">
+        <svg class="strecke" viewBox="0 0 93 90" preserveAspectRatio="none" aria-hidden="true">
+          <path stroke="var(--violett)" d="M76 0V11L42 45H0"/>
+        </svg>
+        <span>Vergleich<small>Was kosten die Anbieter?</small></span>
+        <svg aria-hidden="true"><use href="#pfeil"/></svg>
+      </a>
+    </nav>
+    <p class="kurs"><b>1 Pizza = 10 €</b> · Kaufkraft von heute</p>
+  </section>
+
+  <div class="weg">
+    <nav class="bereiche" aria-label="Bereiche">
+      <a href="#verschieben">Erklärung</a>
+      <a href="#rechner">Rechner</a>
+      <a href="#anbieter">Vergleich</a>
+    </nav>
+    <nav class="kapitel" aria-label="Kapitel">
+      <ol>
+        <li><a href="#verschieben"><b>1</b> <span>Warum investieren?</span></a></li>
+        <li><a href="#was"><b>2</b> <span>Das Depot</span></a></li>
+        <li><a href="#inflation"><b>3</b> <span>Inflation</span></a></li>
+        <li><a href="#risiko"><b>4</b> <span>Risiko</span></a></li>
+        <li><a href="#zulage"><b>5</b> <span>Zulage</span></a></li>
+        <li><a href="#rechner"><b>6</b> <span>Rechner</span></a></li>
+        <li><a href="#anbieter"><b>7</b> <span>Anbieter</span></a></li>
+        <li><a href="#achten"><b>8</b> <span>Worauf achten?</span></a></li>
+      </ol>
+    </nav>
+  </div>
 
 <section class="seite auftakt" id="verschieben" aria-labelledby="verschieben-t">
-  <p class="posten" aria-hidden="true">1</p>
   <div class="lesespalte">
-    <h2 id="verschieben-t" class="gross">Warum investieren?</h2>
+    <h2 id="verschieben-t">Warum investieren?</h2>
     <p class="vorspann">Dein Gehalt reicht für <b>zwei Pizzen</b>, deine spätere Rente für <b>eine halbe</b>. Wie kannst du dir heute und morgen gleich viel leisten?</p>
   </div>
   <figure class="konsum rechts" id="konsum">
@@ -204,7 +261,6 @@
 </section>
 
 <section class="seite" id="was" aria-labelledby="was-t">
-  <p class="posten" aria-hidden="true">2</p>
   <div class="lesespalte">
     <h2 id="was-t">Was ist das Alters&shy;vorsorge&shy;depot?</h2>
     <p>Ab dem 1. Januar 2027 gibt es eine neue, staatlich geförderte Form der privaten Altersvorsorge. Sie ersetzt die Riester-Rente für neue Verträge. Statt einer Versicherung bekommst du ein Depot mit Fonds, meist börsengehandelten Indexfonds (ETFs). Was du einzahlst, wird am Kapitalmarkt angelegt, und der Staat zahlt jedes Jahr eine Zulage dazu.</p>
@@ -223,7 +279,7 @@
       </tbody>
     </table>
     <p class="anm">* Alle Spalten zeigen heutige Kaufkraft vor Steuer.</p>
-    <p class="stempel">Gerechnet 21.12.2026<br><small>in Pizzen</small></p>
+    <p class="anm">Berechnet am 21.12.2026</p>
   </figure>
   <dl class="konditionen rechts">
     <div><dt>Grundzulage</dt><dd>50 % auf die ersten 360 € Eigenbeitrag, 25 % auf die nächsten 1.440 €, höchstens <b>540 € im Jahr</b></dd></div>
@@ -240,10 +296,9 @@
 </section>
 
 <section class="seite" id="inflation" aria-labelledby="inflation-t">
-  <p class="posten" aria-hidden="true">3</p>
   <div class="lesespalte">
     <h2 id="inflation-t">Die Inflation isst mit</h2>
-    <p>Preise steigen. Bei 2,5 % Inflation im Jahr kosten Pizzen in 30 Jahren etwa doppelt so viel. Wer seine 10 € unters Kopfkissen legt, bekommt dafür nur noch <b class="rot">knapp eine halbe Pizza</b>.</p>
+    <p>Preise steigen. Bei 2,5 % Inflation im Jahr kosten Pizzen in 30 Jahren etwa doppelt so viel. Wer seine 10 € unters Kopfkissen legt, bekommt dafür nur noch <b>knapp eine halbe Pizza</b>.</p>
     <p>Deshalb muss dein Geld mindestens so schnell wachsen wie die Preise, sonst verlierst du Kaufkraft. Alles darüber ist dein echter Gewinn – Fachleute sagen <em>reale Rendite</em>.</p>
   </div>
   <figure class="schwund rechts" aria-label="Kaufkraft von 10 Euro bei 2,5 Prozent Inflation: heute eine Pizza, nach 30 Jahren 0,48 Pizzen">
@@ -251,7 +306,7 @@
       <li><svg class="pz"><use href="#pizza"/></svg><span>heute<br><b>1,00</b></span></li>
       <li><svg class="pz a78"><use href="#pizza"/></svg><span>in 10 Jahren<br><b>0,78</b></span></li>
       <li><svg class="pz a61"><use href="#pizza"/></svg><span>in 20 Jahren<br><b>0,61</b></span></li>
-      <li><svg class="pz a48"><use href="#pizza"/></svg><span>in 30 Jahren<br><b class="rot">0,48</b></span></li>
+      <li><svg class="pz a48"><use href="#pizza"/></svg><span>in 30 Jahren<br><b>0,48</b></span></li>
     </ol>
   </figure>
   <details class="studi">
@@ -266,7 +321,6 @@
 </section>
 
 <section class="seite" id="risiko" aria-labelledby="risiko-t">
-  <p class="posten" aria-hidden="true">4</p>
   <div class="lesespalte">
     <h2 id="risiko-t">Mehr Rendite gibt es nur mit mehr Risiko</h2>
     <p>Sichere Anlagen wie Anleihen bringen wenig. Nach Kosten und Steuern reicht das oft nicht einmal, um die Inflation auszugleichen. Aktien bringen auf lange Sicht mehr, schwanken aber stark. Wie dein Ergebnis ausfällt, hängt dann davon ab, wie die Märkte in deinen 30 Jahren laufen.</p>
@@ -275,7 +329,7 @@
   <figure class="vergleichstabelle rechts">
     <figcaption>150 € im Monat über 30 Jahre, nach Steuer, ohne Zulage. Eingezahlt hast du 3.862 Pizzen (real).</figcaption>
     <table class="buchung">
-      <thead><tr><th scope="col">Anlage</th><th scope="col">schlechter Verlauf</th><th scope="col">mittlerer</th><th scope="col">guter</th></tr></thead>
+      <thead><tr><th scope="col">Anlage</th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
       <tbody>
         <tr><th scope="row">nur Anleihen</th><td class="rot">3.039</td><td class="rot">3.620</td><td>4.399</td></tr>
         <tr><th scope="row">halb, halb</th><td class="rot">3.388</td><td>4.806</td><td>7.123</td></tr>
@@ -296,8 +350,7 @@
   </details>
 </section>
 
-<section class="seite gelbseite" id="zulage" aria-labelledby="zulage-t">
-  <p class="posten" aria-hidden="true">5</p>
+<section class="seite" id="zulage" aria-labelledby="zulage-t">
   <div class="lesespalte">
     <h2 id="zulage-t">Der Staat legt drauf – und senkt die Hürde</h2>
     <p>Die Zulage kommt dazu, bevor dein Geld überhaupt Rendite gebracht hat. Bei 150 € im Monat sind das <b class="marker">540 € im Jahr, also 54 Pizzen</b>. Deshalb brauchst du weniger Rendite, um deine Kaufkraft zu halten – und damit weniger Risiko.</p>
@@ -323,8 +376,7 @@
   </details>
 </section>
 
-<section class="seite rechnerseite" id="rechner" aria-labelledby="rechner-t">
-  <p class="posten" aria-hidden="true">6</p>
+<section class="seite" id="rechner" aria-labelledby="rechner-t">
   <div class="lesespalte">
     <h2 id="rechner-t" tabindex="-1">Dein Rechner</h2>
     <p>Stell deine Werte ein. Der Rechner spielt 2.000 mögliche Marktverläufe durch und zeigt dir einen schlechten, einen mittleren und einen guten. Alles in Pizzen zu heutigen Preisen, nach Steuer.</p>
@@ -377,8 +429,8 @@
     </form>
 
     <div class="ergebnis" id="ergebnis" aria-live="polite">
-      <div class="bon">
-        <p class="bon-kopf">Mit Rentenbeginn hast du real, nach Steuer:</p>
+      <div class="prognose">
+        <p class="prognose-kopf">Deine Kaufkraft bei Rentenbeginn nach Steuer</p>
         <table class="buchung ergebnistabelle">
           <thead><tr><th scope="col"></th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
           <tbody>
@@ -387,7 +439,7 @@
           </tbody>
         </table>
         <p class="einheit">in Pizzen zu je 10 € heute · <span data-e="eingezahlt">–</span> Pizzen eingezahlt</p>
-        <p class="stempel klein" id="stempel" aria-hidden="true">Gerechnet</p>
+        <p id="kostenquelle" hidden></p>
       </div>
       <dl class="kennzahlen">
         <div><dt>Zulagen insgesamt</dt><dd data-e="zulage">–</dd></div>
@@ -397,10 +449,10 @@
       </dl>
       <p class="hinweis" id="hinweis-zulage" hidden></p>
       <figure class="grafik">
-        <figcaption>Dein Depot über die Jahre, real vor Steuer: Linie mittlerer Verlauf, Fläche zwischen schlechtem und gutem.</figcaption>
+        <figcaption>Dein Depot über die Jahre, real vor Steuer: Linie im mittleren Verlauf, Fläche zwischen schlechtem und gutem.</figcaption>
         <svg id="grafik" role="img" aria-labelledby="grafik-text" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet"></svg>
         <p id="grafik-text" class="unsichtbar"></p>
-        <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">ohne Zulage</span></p>
+        <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">ohne Zulage</span> <span class="l-ein">eingezahlt (real)</span></p>
       </figure>
     </div>
   </div>
@@ -421,7 +473,6 @@
 </section>
 
 <section class="seite" id="anbieter" aria-labelledby="anbieter-t">
-  <p class="posten" aria-hidden="true">7</p>
   <div class="lesespalte">
     <h2 id="anbieter-t">Anbieter nach Kosten</h2>
     <p>Die Zulage ist überall gleich. Was sich unterscheidet, sind die Kosten – und die nehmen dir Jahr für Jahr einen Teil deines Depots. Hier siehst du, wie viele Pizzen dich die Kosten eines Anbieters über deine Laufzeit kosten, mit deinen Einstellungen aus dem Rechner.</p>
@@ -434,7 +485,6 @@
 </section>
 
 <section class="seite" id="achten" aria-labelledby="achten-t">
-  <p class="posten" aria-hidden="true">8</p>
   <div class="lesespalte">
     <h2 id="achten-t">Worauf du achten solltest</h2>
     <ol class="merkposten">
@@ -446,14 +496,23 @@
   </div>
 </section>
 
+  <nav class="weiter" aria-label="Kapitel wechseln" hidden>
+    <a id="zurueck"><svg aria-hidden="true"><use href="#pfeil"/></svg><span></span></a>
+    <a id="vor"><span></span><svg aria-hidden="true"><use href="#pfeil"/></svg></a>
+  </nav>
 </main>
 
-<footer class="einband fuss">
+<footer class="fuss">
   <div class="fuss-innen">
-    <p><b>Verantwortlich:</b> Lehrstuhl FiRRM, Fakultät Wirtschaftswissenschaften, TU Dortmund. <a href="https://www.wiwi.tu-dortmund.de/">Kontakt über die Fakultät</a> · <a href="https://www.tu-dortmund.de/impressum/">Impressum</a> · <a href="https://www.tu-dortmund.de/datenschutz/">Datenschutz</a></p>
-    <p>Diese Seite erklärt und rechnet mit vereinfachten Annahmen. Sie ist keine Anlageberatung. Sie setzt keine Cookies und speichert keine Eingaben.</p>
-    <p><b>Quellen:</b> <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF, Fragen und Antworten zur Reform der privaten Altersvorsorge</a>; Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156; <a href="https://www.gesetze-im-internet.de/invstg_2018/__2.html">§ 2</a> und <a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html">§ 20 InvStG</a>; Anbieterseiten wie im Vergleich verlinkt.</p>
-    <p>Texte <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code und Anbieterdaten MIT-Lizenz.</p>
+    <div>
+      <p><b>Gilt ab 1. Januar 2027</b></p>
+      <p><b>Verantwortlich:</b> Lehrstuhl FiRRM, Fakultät Wirtschaftswissenschaften, TU Dortmund. <a href="https://www.wiwi.tu-dortmund.de/">Kontakt über die Fakultät</a> · <a href="https://www.tu-dortmund.de/impressum/">Impressum</a> · <a href="https://www.tu-dortmund.de/datenschutz/">Datenschutz</a></p>
+      <p>Diese Seite erklärt und rechnet mit vereinfachten Annahmen. Sie ist keine Anlageberatung. Sie setzt keine Cookies und speichert keine Eingaben.</p>
+    </div>
+    <div>
+      <p><b>Quellen:</b> <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF, Fragen und Antworten zur Reform der privaten Altersvorsorge</a>; Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156; <a href="https://www.gesetze-im-internet.de/invstg_2018/__2.html">§ 2</a> und <a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html">§ 20 InvStG</a>; Anbieterseiten wie im Vergleich verlinkt.</p>
+      <p>Texte <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code und Anbieterdaten MIT-Lizenz.</p>
+    </div>
   </div>
 </footer>
 </body>

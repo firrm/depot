@@ -89,14 +89,6 @@ function setze(schluessel, text) {
   for (const knoten of $$(`[data-e="${schluessel}"]`)) knoten.innerHTML = text;
 }
 
-function stempeln(knoten, text) {
-  if (!knoten) return;
-  if (text) knoten.textContent = text;
-  knoten.classList.remove('druck');
-  void knoten.offsetWidth;
-  knoten.classList.add('druck');
-}
-
 function eingezahltVerlauf(jahreswerte) {
   const reihe = [0];
   for (const jahr of jahreswerte) reihe.push(reihe.at(-1) + jahr.beitragReal);
@@ -115,8 +107,7 @@ function zeigeAuszug(e, r) {
       tbody.append(luecke);
     }
     const tr = document.createElement('tr');
-    tr.className = t === e.jahre ? 'summe nachlauf' : 'nachlauf';
-    tr.style.setProperty('--zeile', String(i));
+    if (t === e.jahre) tr.className = 'summe';
     const { beitragReal, zulageReal: z } = r.jahreswerte[t - 1];
     tr.innerHTML = `<td>${START_JAHR - 1 + t}</td><td>${pizzen(beitragReal)}</td>`
       + `<td class="gelb">${z ? `+${pizzen(z)}` : '0'}</td>`
@@ -140,7 +131,19 @@ function zeigeHinweis(e) {
 function rechne() {
   const e = leseEingaben();
   const r = simuliere(e);
-  for (const art of ['mit', 'ohne']) for (const q of ['p10', 'p50', 'p90']) setze(`${art}.${q}`, pizzen(r.ende[art][q]));
+  for (const art of ['mit', 'ohne']) {
+    for (const q of ['p10', 'p50', 'p90']) {
+      const wert = r.ende[art][q];
+      const zelle = $(`[data-e="${art}.${q}"]`);
+      zelle.textContent = pizzen(wert);
+      if (wert < r.eingezahltReal) {
+        const hinweis = document.createElement('small');
+        hinweis.textContent = 'Verlust';
+        zelle.append(hinweis);
+      }
+      zelle.classList.toggle('rot', wert < r.eingezahltReal);
+    }
+  }
   setze('eingezahlt', pizzen(r.eingezahltReal));
 
   const huerde = noetigeRendite(e);
@@ -163,12 +166,13 @@ function rechne() {
   zeichneBand($('#grafik'), ...letzteGrafik);
   $('#grafik-text').textContent = `Im mittleren Verlauf wächst das Vorsorgedepot bis ${START_JAHR - 1 + e.jahre} vor Steuer auf ${pizzen(r.band.mit.p50.at(-1))} Pizzen, `
     + `ohne Zulage auf ${pizzen(r.band.ohne.p50.at(-1))}. Eingezahlt sind real ${pizzen(r.eingezahltReal)} Pizzen.`;
-  stempeln($('#stempel'), gewaehlt ? `Gerechnet mit ${gewaehlt.name}` : 'Gerechnet');
+  $('#kostenquelle').hidden = !gewaehlt;
+  $('#kostenquelle').textContent = gewaehlt ? `Gerechnet mit ${gewaehlt.name}` : '';
 
   zeigeVergleich(e);
 }
 
-// Anbieter als Kontobuch zeigen
+// Kosten über die Laufzeit vergleichen
 function zeigeVergleich(e) {
   const ziel = $('#vergleich');
   if (!anbieterDaten) return;
@@ -186,17 +190,17 @@ function zeigeVergleich(e) {
   if (zeigeBest) {
     const legende = document.createElement('p');
     legende.className = 'zulage-legende';
-    legende.innerHTML = `<i aria-hidden="true"></i> <span>Gelbe Marke: Wert deiner Zulagen bei Rentenbeginn, <b>${zahl.format(zulagePizzen)} Pizzen</b>. Roter Balken: was dich die Kosten über ${e.jahre} Jahre kosten. Tippe einen Anbieter an, um mit ihm zu rechnen.</span>`;
+    legende.innerHTML = `<i aria-hidden="true"></i> <span>Gelbe Marke: Wert deiner Zulagen bei Rentenbeginn, <b>${zahl.format(zulagePizzen)} Pizzen</b>. Violetter Balken: was dich die Kosten über ${e.jahre} Jahre kosten. Tippe einen Anbieter an, um mit ihm zu rechnen.</span>`;
     ziel.append(legende);
   } else {
     const p = document.createElement('p');
     p.className = 'hinweis';
-    p.textContent = 'Der volle Vergleich folgt im Januar 2027, sobald genug Anbieter ihre Kosten selbst veröffentlicht haben. Bis dahin hilft dir die Liste unter „Worauf achten“.';
+    p.textContent = 'Der volle Vergleich folgt im Januar 2027, sobald genug Anbieter ihre Kosten selbst veröffentlicht haben. Bis dahin hilft dir die Liste unter „Worauf achten?“.';
     ziel.append(p);
   }
 
   const tabelle = document.createElement('table');
-  tabelle.className = 'buchung kontobuch';
+  tabelle.className = 'buchung anbieterpreise';
   tabelle.innerHTML = '<caption class="unsichtbar">Anbieter nach Kosten über deine Laufzeit</caption>'
     + '<thead><tr><th scope="col">Anbieter</th><th scope="col">Kosten pro Jahr</th>'
     + '<th scope="col">kostet dich</th><th scope="col">von der Zulage</th></tr></thead>';
@@ -260,9 +264,7 @@ function waehle(a) {
     $(`.anbieter-wahl[data-name="${CSS.escape(a.name)}"]`)?.focus();
     return;
   }
-  const titel = $('#rechner-t');
-  titel.focus({ preventScroll: true });
-  $('#rechner').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  location.hash = 'rechner';
 }
 
 async function ladeAnbieter() {
@@ -299,19 +301,52 @@ function fuelleHuerde() {
   $('[data-wert="anteil1"]').textContent = `${zahl.format(Math.round((kosten / wert) * 100))} %`;
 }
 
-function beobachteRegister() {
-  const links = new Map($$('.register a').map((a) => [a.getAttribute('href').slice(1), a]));
-  const beob = new IntersectionObserver((eintraege) => {
-    for (const e of eintraege) {
-      if (!e.isIntersecting) continue;
-      for (const a of links.values()) a.removeAttribute('aria-current');
-      links.get(e.target.id)?.setAttribute('aria-current', 'true');
-    }
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  for (const id of links.keys()) {
-    const ziel = document.getElementById(id);
-    if (ziel) beob.observe(ziel);
+function starteNavigation() {
+  const links = $$('.kapitel a');
+  const seiten = $$('.seite');
+  const bereiche = $$('.bereiche a');
+  const titel = document.title;
+
+  function setzeZiel(link, ziel) {
+    link.href = ziel?.hash ?? '#start';
+    $('span', link).textContent = ziel ? $('span', ziel).textContent : 'Zur Startseite';
   }
+
+  function zeigeSeite() {
+    const ziel = document.getElementById(location.hash.slice(1));
+    const seite = ziel?.closest('.seite');
+    const index = seiten.indexOf(seite);
+    $('#start').hidden = !!seite;
+    $('.weg').hidden = $('.weiter').hidden = !seite;
+    for (const kapitel of seiten) kapitel.hidden = kapitel !== seite;
+
+    for (const link of [...links, ...bereiche]) link.removeAttribute('aria-current');
+    if (seite) {
+      links[index].setAttribute('aria-current', 'step');
+      const bereich = bereiche.findLast(link =>
+        seiten.findIndex(kapitel => '#' + kapitel.id === link.hash) <= index);
+      bereich.setAttribute('aria-current', 'location');
+      setzeZiel($('#zurueck'), links[index - 1]);
+      setzeZiel($('#vor'), links[index + 1]);
+    }
+
+    const kopf = seite ? $('h2', seite) : $('#frage');
+    document.title = seite ? kopf.textContent + ' · Vorsorgedepot' : titel;
+    const fokus = ziel && ziel !== seite && seite ? ziel : kopf;
+    if (location.hash || document.activeElement !== document.body) {
+      fokus.tabIndex = -1;
+      fokus.focus({ preventScroll: true });
+    }
+    if (fokus !== kopf) fokus.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+
+  $('.sprung').addEventListener('click', (event) => {
+    event.preventDefault();
+    $('#inhalt').focus();
+  });
+  window.addEventListener('hashchange', zeigeSeite);
+  zeigeSeite();
 }
 
 let warte;
@@ -331,6 +366,6 @@ zeigeKinderjahre();
 zeigeRegler();
 fuelleHuerde();
 rechne();
-beobachteRegister();
+starteNavigation();
 ladeAnbieter();
 starteKonsum();

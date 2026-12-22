@@ -1,7 +1,7 @@
 import { PIZZA } from './modell.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-const RAND = { l: 56, r: 16, o: 30, u: 34 };
+const RAND = { l: 66, r: 16, o: 30, u: 34 };
 
 function el(name, attrs = {}, text) {
   const e = document.createElementNS(NS, name);
@@ -56,8 +56,6 @@ export function zeichneBand(svg, band, { startJahr = 2027, eingezahlt = [] } = {
   svg.append(el('path', { class: 'band-mit', d: flaeche(band.mit) }));
   if (eingezahlt.length) {
     svg.append(el('path', { class: 'eingezahlt', d: linie(eingezahlt) }));
-    const t = Math.round(T * 0.55);
-    svg.append(el('text', { class: 'eingezahlt-text', x: x(t), y: y(inPizzen(eingezahlt[t])) + 16 }, 'eingezahlt (real)'));
   }
   svg.append(el('path', { class: 'linie-ohne', d: linie(band.ohne.p50) }));
   svg.append(el('path', { class: 'linie-mit', d: linie(band.mit.p50) }));

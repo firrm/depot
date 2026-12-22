@@ -5,15 +5,6 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "ai-color-palette",
-        "value": "*",
-        "files": [
-          "vorsorgedepot/index.html"
-        ],
-        "createdAt": "2026-12-21T17:54:53.981Z",
-        "reason": "Stempelviolett ist Material der Sparbuch-Welt laut Richtungsvertrag"
-      },
-      {
         "rule": "cramped-padding",
         "value": "*",
         "files": [
