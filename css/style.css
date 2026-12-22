@@ -10,6 +10,7 @@
   --sekundaer: #4a506a;
   --hell: #edf0fc;
   --verlust: #a62232;
+  --gewinn: #006746;
   --rand: clamp(1rem, 5.65vw, 4rem);
   --breite: 72rem;
   --schrift: Archivo, Arial, sans-serif;
@@ -243,8 +244,15 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
   .seite:has(.rechts) > .lesespalte, #was > .lesespalte { grid-column: 1; }
   .seite > .rechts, .seite > .auszug { grid-column: 2; grid-row: 1 / 3; }
   #was > .konditionen { grid-column: 1 / -1; grid-row: auto; }
-  #inflation .lesespalte, #risiko .lesespalte, #was .lesespalte { grid-row: 1 / 3; }
-  .konsum, .laufzeit, .auszug, .vergleichstabelle, .huerde { margin-top: .5rem; }
+  #inflation .lesespalte, #was .lesespalte { grid-row: 1 / 3; }
+  #risiko { grid-template-rows: auto 1fr auto; }
+  #risiko .studi > div:has(#mischung:not([hidden])) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5%;
+    max-width: none;
+  }
+  .konsum, .laufzeit, .auszug, .huerde { margin-top: .5rem; }
 }
 
 /* Kaufkraft */
@@ -299,6 +307,95 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
   .schwund ol { gap: .5rem; }
   .schwund li { font-size: .9rem; }
 }
+
+/* Rendite und Risiko */
+.risikovergleich { max-width: 46rem; }
+.risiko-plan, .risiko-achse { margin-inline: .65rem; }
+.risiko-plan { position: relative; padding-top: 2rem; margin-top: 1.2rem; }
+.risiko-plan::before {
+  content: "";
+  position: absolute;
+  left: var(--einsatz);
+  top: 1.45rem;
+  bottom: 0;
+  border-left: 2px dashed var(--sekundaer);
+}
+.einsatz {
+  position: absolute;
+  left: var(--einsatz);
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: .9375rem;
+  font-weight: 680;
+  background: #ffe4a2;
+  padding-inline: .4rem;
+}
+.risiko-zeile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2.45rem .4rem;
+  padding-block: .7rem 1rem;
+  line-height: 1.2;
+}
+.risiko-zeile .anlage { position: relative; justify-self: start; padding-right: .25rem; background: var(--papier); font-weight: 680; }
+.risiko-wert { text-align: right; }
+.risiko-wert small { display: block; font-size: .9375rem; font-weight: 650; margin-top: .2rem; }
+.risiko-wert .plus { color: var(--gewinn); }
+.spanne { position: relative; grid-column: 1 / -1; height: 2px; background: var(--linie); }
+.spanne .bereich { position: absolute; background: var(--blau); height: 8px; top: -3px; }
+.spanne .bereich::before, .spanne .bereich::after, .spanne .median, .risiko-pizza {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.spanne .bereich::before, .spanne .bereich::after {
+  content: "";
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--blau);
+  border-radius: 50%;
+  background: var(--papier);
+}
+.spanne .bereich::after { left: 100%; }
+.spanne .median {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--blau);
+  border: 2px solid var(--papier);
+  outline: 2px solid var(--blau);
+}
+.risiko-pizza { width: 1.65rem; height: 1.65rem; top: -1.35rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .risiko-pizza { transition: left .44s cubic-bezier(.16,1,.3,1); }
+}
+.risiko-achse { display: grid; grid-template-columns: repeat(4, 1fr) 0; color: var(--sekundaer); font-size: .9rem; }
+.risiko-achse span { width: max-content; transform: translateX(-50%); }
+.risiko-achse span:last-child { transform: translateX(-85%); }
+@media (max-width: 23rem) {
+  .risiko-achse span:nth-child(even) { visibility: hidden; }
+}
+#risiko-fazit { font-weight: 650; line-height: 1.35; margin-block: 1rem .5rem; }
+.vergleichstabelle { margin-top: 1rem; border-top: 1px solid var(--linie); }
+.vergleichstabelle summary { padding-block: .8rem; cursor: pointer; font-size: 1rem; font-weight: 680; }
+.vergleichstabelle summary:hover { color: var(--blau); }
+@media (max-width: 28rem) {
+  .risiko-zeile { font-size: 1rem; row-gap: 2.1rem; }
+  .risiko-achse, .einsatz, .risiko-wert small { font-size: .85rem; }
+  .spanne .bereich::before, .spanne .bereich::after { width: 7px; height: 7px; }
+  .spanne .median { width: 12px; height: 12px; }
+  .risiko-pizza { width: 1.4rem; height: 1.4rem; top: -1.15rem; }
+}
+#mischung { margin-bottom: 1.5rem; }
+#mischung svg { max-width: 36rem; margin: 0 auto 1rem; }
+#mischung text { fill: var(--tinte); font-size: 15px; font-weight: 550; }
+#mix-kurve, #mix-marken circle { stroke: var(--blau); stroke-width: 3; }
+#mix-marken circle { fill: var(--papier); }
+#mix-punkt { fill: var(--gelb); stroke: var(--tinte); stroke-width: 2.5; }
+#mix-werte { display: block; text-align: center; margin-block: .7rem 1rem; }
 
 /* Tabellen und Kennzahlen */
 .buchung {

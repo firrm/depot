@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T11:19:13+00:00",
+  "generatedAt": "2026-12-22T11:32:25+00:00",
   "title": "Design System: Das Vorsorgedepot",
   "extensions": {
     "colorMeta": {
@@ -153,6 +153,21 @@
           "#efbcba",
           "#fbeae9"
         ]
+      },
+      "gewinn": {
+        "role": "tertiary",
+        "displayName": "Gewinngrün",
+        "canonical": "#006746",
+        "tonalRamp": [
+          "#00180f",
+          "#003323",
+          "#004f36",
+          "#006746",
+          "#338968",
+          "#65aa8c",
+          "#9ad1b9",
+          "#e2f6ec"
+        ]
       }
     },
     "typographyMeta": {
@@ -214,9 +229,18 @@
         "name": "ertrag",
         "value": "0.35s ease 0.2s both",
         "purpose": "Blendet den Ertrag bei erlaubter Bewegung ein."
+      },
+      {
+        "name": "risiko-pizza",
+        "value": "0.44s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Markiert bei erlaubter Bewegung den gewählten Verlauf."
       }
     ],
     "breakpoints": [
+      {
+        "name": "Vereinfachte Risikoskala bis",
+        "value": "23rem"
+      },
       {
         "name": "Stufenwahl bis",
         "value": "28rem"
@@ -348,7 +372,7 @@
     "rules": [
       {
         "name": "Die Regel für Portfoliodaten",
-        "body": "Rot und Grün bleiben ausschließlich Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Grün bleibt ungenutzt.",
+        "body": "Rot und Grün bleiben ausschließlich Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. „Weniger“ und „mehr“ machen den Unterschied auch ohne Farbe lesbar.",
         "section": "colors"
       },
       {

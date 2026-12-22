@@ -6,6 +6,7 @@ import { FOERDERUNG } from './foerderung.js';
 import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegeben, bestaetigte, maskiere } from './anbieter.js';
 import { zeichneBand } from './grafik.js';
 import { starteKonsum } from './konsum.js';
+import { starteRisiko } from './risiko.js';
 
 const START_JAHR = 2027;
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
@@ -316,6 +317,7 @@ function starteNavigation() {
     const ziel = document.getElementById(location.hash.slice(1));
     const seite = ziel?.closest('.seite');
     const index = seiten.indexOf(seite);
+    if (seite?.id === 'risiko' && $('#spannweiten').hidden) starteRisiko();
     $('#start').hidden = !!seite;
     $('.weg').hidden = $('.weiter').hidden = !seite;
     for (const kapitel of seiten) kapitel.hidden = kapitel !== seite;

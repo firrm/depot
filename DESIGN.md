@@ -12,6 +12,7 @@ colors:
   hell: "#edf0fc"
   marker: "#ffe4a2"
   verlust: "#a62232"
+  gewinn: "#006746"
 typography:
   display:
     fontFamily: "Archivo, Arial, sans-serif"
@@ -162,7 +163,7 @@ Die Palette **Tinte** verbindet dunkle Schrift auf warmem Weiß mit drei gut unt
 
 ### Named Rules
 
-**Die Regel für Portfoliodaten.** Rot und Grün bleiben ausschließlich Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Grün bleibt ungenutzt.
+**Die Regel für Portfoliodaten.** Rot und Grün bleiben ausschließlich Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. „Weniger“ und „mehr“ machen den Unterschied auch ohne Farbe lesbar.
 
 ## Typography
 
@@ -221,6 +222,12 @@ Der nächste Schritt ist ein dunkler Link mit heller Schrift, bei Hover blau. De
 Blau zeigt heutigen Konsum und Rente. Eine gestrichelte Kontur zeigt den Verzicht, Gelb die spätere Anlage. Bei „Mit Sparen“ zeichnet sich der Pfeil in 550 ms. Nach 200 ms blendet die Grafik den Ertrag über 350 ms ein. Bei reduzierter Bewegung steht das Ergebnis sofort da.
 
 „Selbst testen“ öffnet Sparbetrag und Rendite. Der Zeitregler verschiebt den gelben Punkt auf der blauen Kurve und aktualisiert den Ergebnissatz. Im Inflationsbeispiel bleibt der Durchmesser gleich. Die sichtbaren Pizzastücke zeigen die verbleibende Kaufkraft. Eine gestrichelte Kontur markiert die fehlenden Stücke.
+
+### Rendite und Risiko
+
+Alle drei Anlagen teilen eine Skala in Pizzen. Die gestrichelte Linie markiert die reale Einzahlung. Offene Kreise zeigen das 10. und 90. Perzentil, ein gefüllter Punkt den Median. Beim Wechsel des Verlaufs wandert die Pizza in 440 ms zum gewählten Wert. Bei reduzierter Bewegung springt sie direkt dorthin. Bis 23rem bleiben drei Skalenwerte sichtbar. Die Tabelle lässt sich aufklappen.
+
+Das μ-σ-Diagramm im Studierendenbereich zeigt nominale Jahreswerte. Der gelbe Punkt folgt dem Regler für den Aktienanteil. Die horizontale Achse misst die Standardabweichung, die vertikale die erwartete Rendite.
 
 ### Eingaben
 

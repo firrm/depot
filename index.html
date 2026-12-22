@@ -6,7 +6,7 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027: was es ist, was die Zulage bringt, ein Rechner in Pizzen und ein Anbietervergleich nach Kosten. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
@@ -18,7 +18,7 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=4"></script>
+<script type="module" src="js/app.js?v=5"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -322,30 +322,89 @@
 
 <section class="seite" id="risiko" aria-labelledby="risiko-t">
   <div class="lesespalte">
-    <h2 id="risiko-t">Mehr Rendite gibt es nur mit mehr Risiko</h2>
-    <p>Sichere Anlagen wie Anleihen bringen wenig. Nach Kosten und Steuern reicht das oft nicht einmal, um die Inflation auszugleichen. Aktien bringen auf lange Sicht mehr, schwanken aber stark. Wie dein Ergebnis ausfällt, hängt dann davon ab, wie die Märkte in deinen 30 Jahren laufen.</p>
-    <p>Je höher die Inflation, desto mehr Rendite brauchst du – und desto mehr Schwankung musst du aushalten.</p>
+    <h2 id="risiko-t">Wie viele Pizzen bleiben dir?</h2>
+    <p class="vorspann">Du sparst 30 Jahre lang 150 € im Monat. Das entspricht heute <b>3.862 Pizzen</b>. Wie viel kannst du dir am Ende leisten?</p>
   </div>
-  <figure class="vergleichstabelle rechts">
-    <figcaption>150 € im Monat über 30 Jahre, nach Steuer, ohne Zulage. Eingezahlt hast du 3.862 Pizzen (real).</figcaption>
-    <table class="buchung">
-      <thead><tr><th scope="col">Anlage</th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">nur Anleihen</th><td class="rot">3.039</td><td class="rot">3.620</td><td>4.399</td></tr>
-        <tr><th scope="row">halb, halb</th><td class="rot">3.388</td><td>4.806</td><td>7.123</td></tr>
-        <tr><th scope="row">nur Aktien</th><td class="rot">3.082</td><td>6.007</td><td>13.085</td></tr>
-      </tbody>
-    </table>
-    <p class="anm"><span class="rot">Rot</span>: weniger Kaufkraft, als du eingezahlt hast. Schlechter und guter Verlauf: 10 % der simulierten Verläufe liegen darunter bzw. darüber.</p>
-  </figure>
+  <div class="rechts risikovergleich">
+    <figure id="spannweiten" hidden>
+      <figcaption>Wie laufen die Märkte?</figcaption>
+      <fieldset class="feld" aria-label="Marktverlauf wählen">
+        <div class="stufenwahl">
+          <label><input type="radio" name="verlauf" value="p10"><span>Schlecht</span></label>
+          <label><input type="radio" name="verlauf" value="p50" checked><span>Mittel</span></label>
+          <label><input type="radio" name="verlauf" value="p90"><span>Gut</span></label>
+        </div>
+      </fieldset>
+      <div class="risiko-plan">
+        <span class="einsatz"></span>
+        <template>
+          <div class="risiko-zeile">
+            <span class="anlage"></span>
+            <div class="risiko-wert"><b></b><small></small></div>
+            <div class="spanne" aria-hidden="true">
+              <span class="bereich"></span>
+              <span class="median"></span>
+              <svg class="risiko-pizza" viewBox="0 0 24 24"><use href="#pizza"/></svg>
+            </div>
+          </div>
+        </template>
+      </div>
+      <div class="risiko-achse" aria-hidden="true"></div>
+      <p class="anm">Die blaue Linie umfasst die mittleren 80 % der Ergebnisse. Je 10 % liegen darunter und darüber. Der volle Punkt zeigt den mittleren Wert. Die Pizza markiert deine Auswahl.</p>
+      <p id="risiko-fazit" aria-live="polite" aria-atomic="true"></p>
+    </figure>
+    <p class="anm">2.000 Simulationen je Anlage · 2,5 % Inflation pro Jahr · nach Steuer · ohne Zulage · in heutigen Pizzen</p>
+    <details class="vergleichstabelle" open>
+      <summary>Alle Ergebnisse als Tabelle</summary>
+      <table class="buchung">
+        <thead><tr><th scope="col">Anlage</th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">nur Anleihen</th><td class="rot">3.039</td><td class="rot">3.620</td><td>4.399</td></tr>
+          <tr><th scope="row">halb, halb</th><td class="rot">3.388</td><td>4.806</td><td>7.123</td></tr>
+          <tr><th scope="row">nur Aktien</th><td class="rot">3.082</td><td>6.007</td><td>13.085</td></tr>
+        </tbody>
+      </table>
+      <p class="anm"><span class="rot">Rot</span> bedeutet weniger Kaufkraft als eingezahlt. 10 % der Ergebnisse liegen unter dem schlechten Verlauf. Weitere 10 % liegen über dem guten.</p>
+    </details>
+  </div>
+  <div class="lesespalte">
+    <p><b>Was bedeutet Risiko hier?</b> Bei Aktien liegen der schlechte und der gute Verlauf besonders weit auseinander. Du hast Aussicht auf mehr Kaufkraft. Bei einem schlechten Verlauf kannst du aber auch Kaufkraft verlieren.</p>
+    <p><b>Und die Inflation?</b> Anleihen schwanken in diesem Beispiel weniger. Doch selbst im mittleren Verlauf reicht ihre Rendite nach Kosten und Steuern nicht aus, um die Inflation auszugleichen.</p>
+    <p><b>Was bringt die Mischung?</b> Im schlechten Verlauf bleiben dir mit je 50 % Aktien und Anleihen mehr Pizzen als mit einer der beiden Anlagen allein. Aktien und Anleihen entwickeln sich im Modell unterschiedlich. So kannst du Risiken streuen. Fachleute nennen das <b>Diversifikation</b>.</p>
+  </div>
   <details class="studi">
-    <summary>Für Studierende: Erwartung und Schwankung einer Mischung</summary>
+    <summary>Für Studierende · Rendite und Risiko im μ-σ-Diagramm</summary>
     <div>
-      <p>Mit Aktienquote <var>w</var>, Erwartungswerten <var>μ</var><sub>A</sub> = 7 %, <var>μ</var><sub>B</sub> = 3 %, Volatilitäten <var>σ</var><sub>A</sub> = 17 %, <var>σ</var><sub>B</sub> = 5 % und Korrelation <var>ρ</var> = 0,1:</p>
-      <p class="formel"><var>μ</var><sub>P</sub> = <var>w</var><var>μ</var><sub>A</sub> + (1 − <var>w</var>)<var>μ</var><sub>B</sub></p>
-      <p class="formel"><var>σ</var><sub>P</sub><sup>2</sup> = <var>w</var><sup>2</sup><var>σ</var><sub>A</sub><sup>2</sup> + (1 − <var>w</var>)<sup>2</sup><var>σ</var><sub>B</sub><sup>2</sup> + 2<var>w</var>(1 − <var>w</var>)<var>ρ</var><var>σ</var><sub>A</sub><var>σ</var><sub>B</sub></p>
-      <p>Die Annahmen sind runde Langfristwerte, keine Prognose. Die Mischung wird jährlich als ein lognormal verteiltes Portfolio simuliert, ohne Umschichtungseffekte.</p>
-      <p class="vorlesung">Vorlesung: Digital Finance (BSc), Portfolio und CAPM.</p>
+      <figure id="mischung" hidden>
+        <figcaption>Was verändert die Aktienquote?
+          <span>Erwartete Rendite μ und Standardabweichung σ pro Jahr, nominal vor Kosten und Steuern</span>
+        </figcaption>
+        <svg viewBox="0 0 420 252" role="img" aria-labelledby="mix-text">
+          <desc id="mix-text">Die Kurve verläuft von reinen Anleihen zu reinen Aktien. Die erwartete Rendite steigt. Das Risiko sinkt zunächst leicht und steigt dann an.</desc>
+          <text x="12" y="21">μ · Erwartete Rendite</text>
+          <text x="396" y="246" text-anchor="end">σ · Schwankung</text>
+          <g class="raster"></g>
+          <path id="mix-kurve" fill="none"/>
+          <g id="mix-marken"></g>
+          <circle id="mix-punkt" r="7"/>
+        </svg>
+        <div class="feld">
+          <div class="feld-kopf">
+            <label for="mix-quote">Aktienanteil</label>
+            <output id="mix-anteil" for="mix-quote">50 %</output>
+          </div>
+          <input id="mix-quote" type="range" min="0" max="100" step="1" value="50" aria-describedby="mix-werte">
+          <output id="mix-werte" for="mix-quote"></output>
+        </div>
+        <p>Vergleiche 0 % und 5 % Aktien. Bei 5 % steigt die erwartete Rendite, während die jährliche Schwankung leicht sinkt. Das zeigt den Diversifikationseffekt.</p>
+      </figure>
+      <div>
+        <p>Mit Aktienquote <var>w</var>, Erwartungswerten <var>μ</var><sub>A</sub> = 7 %, <var>μ</var><sub>B</sub> = 3 %, Volatilitäten <var>σ</var><sub>A</sub> = 17 %, <var>σ</var><sub>B</sub> = 5 % und Korrelation <var>ρ</var> = 0,1:</p>
+        <p class="formel"><var>μ</var><sub>P</sub> = <var>w</var><var>μ</var><sub>A</sub> + (1 − <var>w</var>)<var>μ</var><sub>B</sub></p>
+        <p class="formel"><var>σ</var><sub>P</sub><sup>2</sup> = <var>w</var><sup>2</sup><var>σ</var><sub>A</sub><sup>2</sup> + (1 − <var>w</var>)<sup>2</sup><var>σ</var><sub>B</sub><sup>2</sup> + 2<var>w</var>(1 − <var>w</var>)<var>ρ</var><var>σ</var><sub>A</sub><var>σ</var><sub>B</sub></p>
+        <p>Die Annahmen sind runde Langfristwerte, keine Prognose. Die Mischung wird jährlich als ein lognormal verteiltes Portfolio simuliert, ohne Umschichtungseffekte.</p>
+        <p class="vorlesung">Vorlesung: Digital Finance (BSc), Portfolio und CAPM.</p>
+      </div>
     </div>
   </details>
 </section>
