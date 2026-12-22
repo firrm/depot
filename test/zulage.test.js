@@ -27,3 +27,12 @@ test('Höhere Depotkosten mindern den Vorteil auf jeder Reglerstufe', () => {
   assert.equal(Math.round(davor.kostenPizzen), 1612);
   assert.equal(Math.round(davor.kostenanteil * 100), 79);
 });
+
+test('Das Gebührenbeispiel berücksichtigt befristete Aktionen', () => {
+  const mit = foerdervergleich(0.002, { kosten: 0, bis: '2031-12-31' });
+  const ohne = foerdervergleich(0.002);
+  assert.ok(mit.kostenPizzen < ohne.kostenPizzen);
+  assert.ok(mit.mit < ohne.mit);
+  assert.equal(mit.ohne, ohne.ohne);
+  assert.equal(mit.zulagePizzen, ohne.zulagePizzen);
+});

@@ -5,6 +5,10 @@ import { zulage } from './foerderung.js';
 const anzahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
 export const START_JAHR = 2027;
 
+export function bonusMoeglich(jahre) {
+  return 67 - jahre < 25;
+}
+
 export function auszahlungsjahr(jahre) {
   return START_JAHR + jahre;
 }

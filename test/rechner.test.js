@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { VORGABEN, simuliere, renteEuroProMonat, rentePizzenProMonat } from '../js/modell.js';
-import { auszahlungsjahr, monatsband, szenario, konsumphasen, foerderungImStartjahr, pizzaAnzahl, kinderdauer } from '../js/rechner.js';
+import { bonusMoeglich, auszahlungsjahr, monatsband, szenario, konsumphasen, foerderungImStartjahr, pizzaAnzahl, kinderdauer } from '../js/rechner.js';
 
 test('Monatsraten treffen Mindestbeitrag, Stufenwechsel und Höchstbetrag', () => {
   for (const [sparrateMonat, grund] of [[5, 0], [10, 60], [25, 150], [30, 180],
@@ -127,4 +127,9 @@ test('Szenariowechsel vergleicht dieselben Quantile beider Sparpläne', () => {
       assert.equal(s.differenz, r.ende.mit[q] - r.ende.ohne[q]);
     }
   }
+});
+
+test('Startalter unter 25 und Auszahlung mit 67', () => {
+  for (const jahre of [5, 30, 42]) assert.equal(bonusMoeglich(jahre), false);
+  for (const jahre of [43, 45]) assert.equal(bonusMoeglich(jahre), true);
 });

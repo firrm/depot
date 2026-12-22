@@ -6,12 +6,13 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
-    "./js/rechner.js": "./js/rechner.js?v=5",
+    "./js/rechner.js": "./js/rechner.js?v=6",
+    "./js/zulage.js": "./js/zulage.js?v=2",
     "./js/grafik.js": "./js/grafik.js?v=5",
     "./js/risiko.js": "./js/risiko.js?v=2",
     "./js/konsum.js": "./js/konsum.js?v=6",
@@ -20,7 +21,7 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=13"></script>
+<script type="module" src="js/app.js?v=14"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -397,7 +398,7 @@
     <h2 id="zulage-t">Wie hilft dir die Zulage?</h2>
     <p class="vorspann">Im Alters&shy;vorsorge&shy;depot spart der Staat mit. Für dasselbe Ziel brauchst du deshalb <b>weniger Rendite</b>. So kannst du <b>weniger Risiko</b> eingehen.</p>
     <p>Ab 2027 kannst du Beiträge und Zulagen in Fonds anlegen. Im Standarddepot kannst du Geld verlieren.</p>
-    <p>Du sparst 30 Jahre lang 150 € im Monat. Dein Ziel sind <b>3.862 Pizzen</b>, die Kaufkraft deiner Beiträge.</p>
+    <p><b>Beispiel</b> · Du sparst 30 Jahre lang 150 € im Monat. Dein Ziel sind <b>3.862 Pizzen</b>, die Kaufkraft deiner Beiträge.</p>
   </div>
   <div class="rechts foerdervergleich">
     <figure class="huerde">
@@ -422,8 +423,8 @@
           <label for="gebuehren">Depotkosten pro Jahr</label>
           <output id="gebuehren-satz" for="gebuehren">0,20 %</output>
         </div>
-        <input id="gebuehren" type="range" min="0" max="1" step="0.05" value="0.2" aria-describedby="gebuehren-tipp">
-        <p id="gebuehren-tipp" class="feldhilfe">Vergleiche 0,20 % und 1 % Jahreskosten.</p>
+        <input id="gebuehren" type="range" min="0" max="1" step="0.01" value="0.2" aria-describedby="gebuehren-tipp">
+        <p id="gebuehren-tipp" class="feldhilfe">Dieser Regler ändert auch die Kosten im <a href="#rechner">Rechner</a>. <span id="plan-info"></span></p>
       </div>
       <noscript><p class="anm">Das Depot kostet hier 0,20 % im Jahr.</p></noscript>
       <p class="zinsvorteil" aria-live="polite" aria-atomic="true">Du brauchst <b id="zins-differenz">1,00 Prozentpunkt</b> weniger Rendite pro Jahr.</p>
@@ -464,6 +465,7 @@
     </details>
     <details class="einstellung">
       <summary>Dein Depotauszug in Pizzen</summary>
+      <p class="anm">Hier gelten deine Einstellungen aus dem <a href="#rechner">Rechner</a>.</p>
       <figure class="auszug" aria-labelledby="auszug-titel">
         <figcaption id="auszug-titel">150 € monatlich · 75 % Aktien · mittlerer Verlauf in Pizzen</figcaption>
         <table class="buchung" id="auszug">
@@ -477,14 +479,13 @@
           </tbody>
         </table>
         <p class="anm">* Alle Spalten zeigen heutige Kaufkraft vor Steuer.</p>
-        <p class="anm">Deine Einstellungen im <a href="#rechner">Rechner</a> bestimmen diesen Auszug.</p>
       </figure>
     </details>
   </div>
   <details class="studi">
     <summary>Weitere Details · Zulage, Kosten und Rendite</summary>
     <div>
-      <p><b>Kaufkraft halten.</b> Wir suchen für beide Sparpläne die jährliche Bruttorendite, bei der der reale Endwert nach Steuer den realen Eigenbeiträgen entspricht. Der Regler verändert nur die Kosten des geförderten Depots. Beim freien Sparplan besteuern wir die Gewinne wie im <a href="#rechner">Rechner</a>. Die Differenz enthält also auch den Effekt der unterschiedlichen Besteuerung.</p>
+      <p><b>Kaufkraft halten.</b> Wir suchen für beide Sparpläne die jährliche Bruttorendite, bei der der reale Endwert nach Steuer den realen Eigenbeiträgen entspricht. Beispiel und Rechner teilen sich den Kostenplan. Die übrigen Annahmen des Beispiels bleiben fest. Beim freien Sparplan besteuern wir die Gewinne wie im <a href="#rechner">Rechner</a>. Die Differenz enthält also auch den Effekt der unterschiedlichen Besteuerung.</p>
       <p><b>Kosten vergleichen.</b> Für die Pizza rechnen wir mit 75 % Aktien und 25 % Anleihen. Bei 6 % jährlicher Bruttorendite vergleichen wir den Depotwert vor Steuer mit und ohne Gebühren. Als Bezugsgröße dient der Endwert der Zulagen ohne Gebühren. Die Kosten fallen auf das gesamte Guthaben an.</p>
       <p><b>Die Zulage als Rendite.</b> Wie viel mehr Rendite braucht ein Sparplan ohne Zulage für denselben Endwert wie ein geförderter Sparplan mit <var>r</var> = 5 %? Hier lassen wir Kosten und Steuern weg. Für den Beitrag <var>b</var> zu Jahresbeginn und die Zulage <var>z</var> am Jahresende gilt</p>
       <p class="formel"><var>V</var><sub>t</sub> = (<var>V</var><sub>t−1</sub> + <var>b</var>)(1 + <var>r</var>) + <var>z</var></p>
@@ -524,7 +525,8 @@
         </div>
         <div class="feld">
           <div class="feld-kopf laufzeit-kopf"><label for="e-jahre">Auszahlung</label><span data-zeige="jahre">in 30 Jahren · 2057</span></div>
-          <input type="range" id="e-jahre" name="jahre" min="5" max="45" step="1" value="30">
+          <input type="range" aria-describedby="laufzeit-bonus" id="e-jahre" name="jahre" min="5" max="45" step="1" value="30">
+          <p id="laufzeit-bonus" class="feldhilfe" hidden>Bei dieser Laufzeit entfällt der Berufseinsteigerbonus.</p>
         </div>
       </div>
       <div class="parameter">
@@ -543,7 +545,7 @@
           <div class="feld">
             <div class="feld-kopf"><label for="e-kosten">Depotkosten pro Jahr</label><span data-zeige="kosten">0,20 %</span></div>
             <input type="range" id="e-kosten" name="kosten" min="0" max="1" step="0.01" value="0.2" aria-describedby="kostenhilfe">
-            <p class="feldhilfe" id="kostenhilfe">Wähle im <a href="#anbieter">Vergleich</a> einen Anbieter. Der Regler ersetzt dessen Kostenplan durch einen festen Satz.</p>
+            <p class="feldhilfe" id="kostenhilfe">Wähle im <a href="#anbieter">Vergleich</a> einen Anbieter. Der Regler ersetzt dessen Kostenplan durch einen festen Satz. Der Satz gilt auch im <a href="#zulage">Zulagenbeispiel</a>.</p>
           </div>
           <div class="feld">
             <div class="feld-kopf"><label for="e-steuer">Steuersatz im Alter</label><span data-zeige="steuer">15 %</span></div>
@@ -562,10 +564,14 @@
               <label for="e-kinder">Kinder mit Kindergeld</label>
               <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
             </div>
-            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Kindergeldjahre bleiben dir ab 2027? Wir zählen höchstens die Jahre deiner Sparzeit.</p>
+            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Kindergeldjahre bleiben ab 2027? Zähle höchstens die Jahre deiner Sparzeit. Über 25 Jahre kommen nur in Sonderfällen infrage. <a href="https://www.arbeitsagentur.de/familie-und-kinder/kindergeld-fuer-kinder-mit-behinderung">Hinweise der Familienkasse</a></p>
           </div>
           <div class="feld">
-            <label class="haken"><input type="checkbox" id="e-unter25" name="unter25"> Anfang 2027 bin ich unter 25.</label>
+            <label class="haken"><input type="checkbox" id="e-unter25" name="unter25" aria-describedby="bonus-hilfe"> Anfang 2027 bin ich unter 25.</label>
+            <div class="bonus-korrektur" hidden>
+              <p class="feldhilfe" id="bonus-hilfe" role="status"></p>
+              <button type="button" class="knopf" id="bonus-laufzeit">Mit 43 Jahren Sparzeit rechnen</button>
+            </div>
           </div>
         </details>
       </div>
@@ -691,7 +697,8 @@
     <h2 id="anbieter-t">Anbieter nach Kosten</h2>
     <p>Die Zulage ist überall gleich, die Gebühren unterscheiden sich. Wie viele Pizzen kosten dich die Gebühren über deine Laufzeit?</p>
     <p><b>Keine Anlageberatung oder Empfehlung.</b> Der Vergleich zeigt nur eine Auswahl von Anbietern. Prüfe vor dem Abschluss die aktuellen Konditionen beim Anbieter.</p>
-    <p class="anm">Wir übernehmen deine Einstellungen aus dem <a href="#rechner">Rechner</a>. Bekannte Fondskosten gewichten wir nach deiner Aktienquote. Die Aufteilung bleibt im Modell über die Laufzeit konstant.</p>
+    <p class="vergleichsbasis" hidden><b id="vergleichswerte"></b> <a href="#rechner">Ändern</a></p>
+    <p class="anm" id="ohne-zulage" hidden>Unter 10 € im Monat entfällt die Zulage. <button type="button" id="zum-minimum">Mit 10 € rechnen</button></p>
     <p class="stand" id="stand">Stand der Anbieterdaten: wird geladen …</p>
   </div>
   <div id="vergleich" class="vergleich" aria-live="polite">

@@ -799,6 +799,15 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 }
 
 /* Vergleich */
+.bonus-korrektur .knopf { margin-top: .6rem; border: 0; min-height: 2.75rem; }
+.vergleichsbasis { border-block: 1px solid var(--linie); padding: .8rem 0; font-size: 1rem; }
+.vergleichsbasis a { margin-left: .5rem; }
+#zum-minimum { border: 0; background: transparent; padding: 0; color: var(--blau); text-decoration: underline; min-height: 2.75rem; }
+.vergleich .quelle { max-width: 72ch; }
+.vergleich h3 { font-size: 1.125rem; }
+.vergleich .quellenliste { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: .25rem 0 0; padding: 0; font-size: 1rem; }
+.quellenliste a { display: inline-block; padding-block: .62rem; }
+
 .hinweis, .veraltet { background: #ffe4a2; padding: 1rem; color: var(--tinte); font-size: 1rem; }
 .vergleich > * + * { margin-top: 1.5rem; }
 .zulage-legende { max-width: 68ch; }
@@ -807,7 +816,7 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .anbieterpreise th:first-child { width: 35%; }
 .anbieterpreise .zwischenkopf th { text-align: left; font-weight: 750; }
 .angekuendigt :is(th, td) { color: var(--sekundaer); text-align: left; }
-.anbieter-wahl { border: 0; padding: .55rem 0; text-align: left; text-decoration: underline; text-underline-offset: .22em; background: transparent; color: var(--blau); font-weight: 730; }
+.anbieter-wahl { min-height: 2.75rem; min-width: 2.75rem; border: 0; padding: .55rem 0; text-align: left; text-decoration: underline; text-underline-offset: .22em; background: transparent; color: var(--blau); font-weight: 730; }
 .gewaehlt { background: var(--hell); }
 .anbieter-wahl:hover, .anbieter-wahl[aria-pressed=true] { color: var(--tinte); text-decoration-thickness: .16em; }
 .a-wert { font-weight: 750; }
@@ -818,6 +827,7 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   .anbieterpreise, .anbieterpreise tbody { display: block; }
   .anbieterpreise thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
   .anbieterpreise tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--linie); padding: 1rem 0; gap: .75rem .4rem; }
+  .anbieterpreise.ohne-zulage tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .anbieterpreise th:first-child, .angekuendigt td { grid-column: 1 / -1; width: auto; }
   .anbieterpreise :is(td, th) { border: 0; padding: 0; font-size: 1rem; }
   .anbieterpreise td::before { font-size: .875rem; font-weight: 500; display: block; margin-bottom: .4rem; }
