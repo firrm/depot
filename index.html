@@ -7,12 +7,12 @@
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027: was es ist, was die Zulage bringt, ein Rechner in Pizzen und ein Anbietervergleich nach Kosten. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f5c3f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f2b705'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d7301f'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
-    "./js/konsum.js": "./js/konsum.js?v=3",
+    "./js/konsum.js": "./js/konsum.js?v=5",
     "./js/modell.js": "./js/modell.js?v=2",
     "./js/anbieter.js": "./js/anbieter.js?v=2"
   }
@@ -60,51 +60,66 @@
   <p class="posten" aria-hidden="true">1</p>
   <div class="lesespalte">
     <h2 id="verschieben-t" class="gross">Warum investieren?</h2>
-    <p class="vorspann">Stell dir vor, dein Gehalt reicht für <b>zwei Pizzen</b>. Im Ruhestand reicht die Rente nur für <b>eine halbe</b>. Wie kannst du dir heute und morgen gleich viel leisten?</p>
+    <p class="vorspann">Dein Gehalt reicht für <b>zwei Pizzen</b>, deine spätere Rente für <b>eine halbe</b>. Wie kannst du dir heute und morgen gleich viel leisten?</p>
   </div>
   <figure class="konsum rechts" id="konsum">
     <figcaption>Was kannst du dir leisten? <span>In Pizzen zu heutigen Preisen</span></figcaption>
+    <div id="konsum-modus" hidden>
+      <fieldset class="feld" aria-label="Sparbeispiel auswählen">
+        <div class="stufenwahl">
+          <label><input type="radio" name="beispiel" value="ohne" checked><span>Ohne Sparen</span></label>
+          <label><input type="radio" name="beispiel" value="mit"><span>Mit Sparen</span></label>
+          <label><input type="radio" name="beispiel" value="frei"><span>Selbst testen</span></label>
+        </div>
+      </fieldset>
+    </div>
     <svg viewBox="0 0 420 288" role="img" aria-labelledby="konsum-text" class="konsum-bild">
-      <desc id="konsum-text">Heute kannst du zwei Pizzen kaufen. Du isst eine und investierst den Preis der zweiten. Morgen kannst du dir mit der Rente und der Anlage zusammen anderthalb Pizzen leisten.</desc>
+      <desc id="konsum-text">Ohne Sparen isst du heute zwei Pizzen. Morgen reicht die Rente für eine halbe Pizza.</desc>
       <g class="skala">
         <path d="M28 18H414M28 118H414"/>
         <text x="17" y="24">2</text><text x="17" y="124">1</text>
       </g>
-      <g id="verzicht" transform="translate(40 18)">
-        <rect width="120" height="100" class="gespart"/>
-        <g class="portion" transform="translate(37 7)"><use href="#pizza" width="46" height="46"/></g>
-        <text x="60" y="70">Sparen</text>
-        <text x="60" y="91" class="menge">1</text>
+      <g id="verzicht" style="display:none">
+        <rect width="120" class="gespart"/>
+        <g class="portion"></g>
+        <text x="60">Sparen</text>
+        <text x="60" class="menge"></text>
       </g>
-      <g id="verzehr" transform="translate(40 118)" class="einkommen">
-        <rect width="120" height="100"/>
-        <g class="portion" transform="translate(37 7)"><use href="#pizza" width="46" height="46"/></g>
-        <text x="60" y="70">Konsum</text>
-        <text x="60" y="91" class="menge">1</text>
+      <g id="verzehr" transform="translate(40 18)" class="einkommen">
+        <rect width="120" height="200"/>
+        <g class="portion" transform="translate(8 53)">
+          <use href="#pizza" width="52" height="52"/>
+          <use href="#pizza" width="52" height="52" x="52"/>
+        </g>
+        <text x="60" y="132">Konsum</text>
+        <text x="60" y="152" class="menge">2</text>
       </g>
-      <g id="ertrag" transform="translate(282 68)">
-        <rect width="120" height="100" class="angelegt"/>
-        <g class="portion" transform="translate(37 7)"><use href="#pizza" width="46" height="46"/></g>
-        <text x="60" y="70">Aus Anlage</text>
-        <text x="60" y="91" class="menge">1</text>
+      <g id="ertrag" style="display:none">
+        <rect width="120" class="angelegt"/>
+        <g class="portion"></g>
+        <text x="60">Aus Anlage</text>
+        <text x="60" class="menge"></text>
       </g>
       <g id="rente" transform="translate(282 168)" class="einkommen">
         <rect width="120" height="50"/>
-        <text x="60" y="21">Rente</text>
-        <text x="60" y="42" class="menge">0,5</text>
+        <g class="portion" transform="translate(-10 2)">
+          <use href="#pizza" width="46" height="46" style="clip-path:fill-box inset(0 0 0 50%)"/>
+        </g>
+        <text x="76" y="20">Rente</text>
+        <text x="76" y="40" class="menge">0,5</text>
       </g>
-      <g id="transfer">
-        <path d="M165 68C221 68 221 118 274 118"/>
-        <path d="M-10 -7L0 0L-10 7" transform="translate(274 118)"/>
-        <text x="221" y="64">Investieren</text>
+      <g id="transfer" style="display:none">
+        <path/>
+        <path d="M-10 -7L0 0L-10 7"/>
+        <text x="221">Investieren</text>
       </g>
       <path class="zeitachse" d="M28 218H414M406 212L414 218L406 224"/>
       <text x="17" y="224" class="null">0</text>
       <text x="100" y="245">Heute</text>
       <text x="342" y="245">Morgen</text>
       <text x="221" y="271" class="konsum-label">Konsum</text>
-      <text x="100" y="273" class="summe" id="konsum-heute">1</text>
-      <text x="342" y="273" class="summe" id="konsum-morgen">1,5</text>
+      <text x="100" y="273" class="summe" id="konsum-heute">2</text>
+      <text x="342" y="273" class="summe" id="konsum-morgen">0,5</text>
     </svg>
     <div id="konsum-wahl" hidden>
       <div class="feld">
@@ -124,23 +139,68 @@
       </fieldset>
     </div>
     <p class="anm">30 Jahre · 2,5 % Inflation pro Jahr · ohne Zulage</p>
-    <p id="konsum-fazit" aria-live="polite" aria-atomic="true">Du verzichtest heute auf eine Pizza. Morgen bekommst du dafür wieder eine ganze Pizza.</p>
+    <p id="konsum-fazit" aria-live="polite" aria-atomic="true">Du gibst heute alles aus. Morgen bleibt die halbe Pizza aus der Rente.</p>
   </figure>
   <div class="lesespalte">
-    <p>Du hast heute 20 €. Eine Pizza kostet 10 €. Wenn du eine isst, kannst du die übrigen 10 € <b>sparen</b>. Du <b>investierst</b> das Geld, damit du dir später davon eine Pizza kaufen kannst.</p>
-    <p>Ohne Ersparnisse sinkt dein Konsum von zwei Pizzen auf eine halbe. Mit dem Geld aus deiner Anlage kannst du den Unterschied ausgleichen. Das nennt man <b>Konsumglättung</b>.</p>
-    <p><b>Was wird aus der zweiten Pizza?</b> Hält die Rendite nach Kosten und Steuern mit der Inflation Schritt, bekommst du sie ganz zurück. Liegt sie darunter, hast du auf mehr verzichtet, als du später kaufen kannst. Erst <b>oberhalb der Inflation</b> gewinnst du Kaufkraft.</p>
-    <p class="aktionen"><a class="knopf" href="#rechner">Selbst rechnen</a> <a class="leise" href="#was">Zum Vorsorgedepot</a></p>
+    <p>Eine Pizza kostet heute 10 €. Von deinen 20 € kannst du zwei kaufen. Oder du legst einen Teil des Geldes für später an.</p>
+    <p><b>Was passiert, wenn du 5 € sparst?</b> Du verzichtest heute auf eine halbe Pizza. Damit du morgen eine ganze davon kaufen kannst, muss sich die Kaufkraft deiner Anlage <b>verdoppeln</b>.</p>
+    <p>Gelingt das, kommt zur halben Pizza aus der Rente eine ganze dazu. So kannst du dir heute und morgen je <b>1½ Pizzen</b> leisten. Das nennt man <b>Konsumglättung</b>.</p>
+    <p class="aktionen"><a class="knopf" href="#rechner">Selbst rechnen</a> <a class="leise" href="#sparbeginn">Welche Rendite brauche ich?</a></p>
   </div>
-  <details class="studi">
-    <summary>Für Studierende: Konsum über zwei Zeitpunkte</summary>
-    <div>
-      <p>Deine Anfangsausstattung (englisch <em>endowment</em>) beträgt in heutigen Pizzen <var>Y₀</var> = 2 und <var>Y₁</var> = 0,5. Du sparst <var>S</var> und konsumierst den Rest. Im Ruhestand verbrauchst du die Rente und die gesamte Anlage.</p>
-      <p class="formel"><var>C₀</var> = <var>Y₀</var> − <var>S</var><br><var>C₁</var> = <var>Y₁</var> + <var>S</var> · ((1 + <var>r</var>) / (1 + <var>π</var>))<sup>30</sup></p>
-      <p><var>r</var> bezeichnet die jährliche nominale Nettorendite, <var>π</var> die jährliche Inflation. Für <var>r</var> = <var>π</var> verteilst du 2,5 Pizzen auf beide Zeitpunkte. Sparst du 7,50 €, konsumierst du jeweils 1,25 Pizzen. Welche Aufteilung du bevorzugst, entscheidest du selbst.</p>
-      <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc).</p>
+  <div class="zeitvergleich" id="sparbeginn">
+    <div class="lesespalte">
+      <h3>Was bringt ein früher Start?</h3>
+      <p class="vorspann">Je früher du die 5 € anlegst, desto weniger Rendite brauchst du für eine ganze Pizza im Ruhestand.</p>
+      <p>Du legst die 5 € nur einmal an. Bei <b>10 Jahren</b> muss ihre Kaufkraft jährlich um <b>7,18 %</b> wachsen. Bei <b>40 Jahren</b> genügen <b>1,75 %</b>. Denn jedes Jahr bringen auch die bisherigen Erträge neue Erträge. Das ist der Zinseszinseffekt.</p>
+      <p>Die Kurve zeigt den nötigen Zuwachs an Kaufkraft, also die <b>reale Rendite</b>. Du gewinnst nur Kaufkraft, wenn dein Geld schneller wächst als die Preise. Liegt die Rendite nach Kosten und Steuern unter der Inflation, verzichtest du heute auf mehr, als du später dafür bekommst.</p>
+      <p class="anm">Die Rechnung zeigt, welche Rendite du brauchst. Ob du sie erreichst, ist offen.</p>
     </div>
-  </details>
+    <figure class="laufzeit">
+      <figcaption>Von einer halben zur ganzen Pizza <span>Nötige reale Rendite pro Jahr</span></figcaption>
+      <svg viewBox="0 0 420 224" role="img" aria-labelledby="zeit-text">
+        <desc id="zeit-text">Für die Verdopplung der Kaufkraft sinkt die nötige jährliche Realrendite von 7,18 Prozent bei zehn Jahren auf 1,75 Prozent bei vierzig Jahren.</desc>
+        <g class="raster">
+          <path d="M50 20H398 M50 60H398 M50 100H398 M50 140H398 M50 180H398"/>
+          <text x="40" y="25">8 %</text><text x="40" y="65">6 %</text>
+          <text x="40" y="105">4 %</text><text x="40" y="145">2 %</text>
+          <text x="40" y="185">0 %</text>
+        </g>
+        <path class="basis" d="M50 20V180H398"/>
+        <g class="jahre">
+          <text x="50" y="201">10</text><text x="166" y="201">20</text>
+          <text x="282" y="201">30</text><text x="398" y="201">40</text>
+          <text x="224" y="221">Jahre bis zur Rente</text>
+        </g>
+        <path id="zinskurve" d="M50 36.45L61.6 49.92L73.2 61.07L84.8 70.47L96.4 78.49L108 85.41L119.6 91.45L131.2 96.77L142.8 101.48L154.4 105.69L166 109.47L177.6 112.88L189.2 115.98L200.8 118.81L212.4 121.40L224 123.77L235.6 125.96L247.2 127.99L258.8 129.87L270.4 131.62L282 133.25L293.6 134.78L305.2 136.21L316.8 137.55L328.4 138.81L340 140.00L351.6 141.12L363.2 142.18L374.8 143.18L386.4 144.14L398 145.04"/>
+        <g id="zeit-marke" transform="translate(282 133.25)">
+          <path d="M0 0V46.75"/>
+          <circle r="6"/>
+          <text x="0" y="-16" text-anchor="middle">2,34 %</text>
+        </g>
+      </svg>
+      <div id="zeit-wahl" hidden>
+        <div class="feld">
+          <div class="feld-kopf">
+            <label for="zeitraum">Zeit bis zur Rente</label>
+            <output id="zeit-jahre" for="zeitraum">30 Jahre</output>
+          </div>
+          <input type="range" id="zeitraum" min="10" max="40" step="1" value="30">
+        </div>
+      </div>
+      <p id="zeit-ergebnis" aria-live="polite" aria-atomic="true">Bei <span id="zeit-dauer">30</span> Jahren brauchst du jährlich <b id="zeit-real">2,34 %</b> reale Rendite. Bei 2,5 % Inflation entspricht das <b id="zeit-nominal">4,90 %</b> nominal nach Kosten und Steuern.</p>
+    </figure>
+    <details class="studi">
+      <summary>Für Studierende: Konsum und Rendite</summary>
+      <div>
+        <p>Deine Anfangsausstattung (englisch <em>endowment</em>) beträgt in heutigen Pizzen <var>Y₀</var> = 2 und <var>Y₁</var> = 0,5. Du sparst <var>S</var> und konsumierst den Rest. Im Ruhestand verbrauchst du die Rente und die gesamte Anlage.</p>
+        <p class="formel"><var>C₀</var> = <var>Y₀</var> − <var>S</var><br><var>C₁</var> = <var>Y₁</var> + <var>S</var> · ((1 + <var>r</var>) / (1 + <var>π</var>))<sup><var>T</var></sup></p>
+        <p>Für <var>S</var> = 0,5 und <var>C₀</var> = <var>C₁</var> = 1,5 muss die Anlage nach <var>T</var> Jahren eine ganze Pizza finanzieren. Damit gilt für die jährliche Realrendite und die nominale Nettorendite bei Inflation <var>π</var>:</p>
+        <p class="formel"><var>r</var><sub>real</sub> = 2<sup>1/<var>T</var></sup> − 1<br><var>r</var> = (1 + <var>π</var>) · 2<sup>1/<var>T</var></sup> − 1</p>
+        <p>Entspricht die Nettorendite der Inflation, behält die Anlage ihre Kaufkraft. Dann brauchst du für gleichmäßigen Konsum 7,50 € Ersparnis. Du konsumierst jeweils 1,25 Pizzen.</p>
+        <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc).</p>
+      </div>
+    </details>
+  </div>
 </section>
 
 <section class="seite" id="was" aria-labelledby="was-t">

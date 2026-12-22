@@ -168,8 +168,8 @@ b { font-weight: 600; }
 
 /* Konsum über zwei Zeitpunkte */
 .konsum { margin: .75rem 0 1.5rem; max-width: 34rem; font-family: var(--display); }
-.konsum figcaption { font-weight: 800; font-size: 1.05rem; }
-.konsum figcaption span { display: block; font-size: .88rem; font-weight: 500; color: var(--tinte-weich); }
+.konsum figcaption, .laufzeit figcaption { font-weight: 800; font-size: 1.05rem; }
+.konsum figcaption span, .laufzeit figcaption span { display: block; font-size: .88rem; font-weight: 500; color: var(--tinte-weich); }
 .konsum-bild { display: block; width: 100%; margin: .5rem 0 1rem; }
 .konsum-bild text { fill: var(--tinte); text-anchor: middle; font-weight: 700; font-size: 17px; }
 .konsum-bild .menge, .konsum-bild .summe, .konsum-bild .skala text, .konsum-bild .null { font-family: var(--zahl); }
@@ -192,6 +192,46 @@ b { font-weight: 600; }
 #konsum-fazit { font: 1rem/1.45 var(--text); margin: 0; }
 @media (min-width: 68.75rem) {
   .auftakt > .konsum.rechts { margin: 0; max-width: 33rem; }
+}
+
+#konsum-modus { margin-top: 1rem; }
+#konsum-modus .stufenwahl span { font: 700 clamp(.76rem, 2.4vw, .93rem) var(--display); padding: .8rem 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mit-sparen #transfer path:first-child { animation: anlegen .48s ease-out; }
+  .mit-sparen #ertrag { animation: ertrag .3s .3s both; }
+}
+@keyframes anlegen { from { stroke-dasharray: 0 200; } to { stroke-dasharray: 200 200; } }
+@keyframes ertrag { from { opacity: 0; } to { opacity: 1; } }
+
+/* Zeit für die Verdopplung */
+.zeitvergleich {
+  border-top: 1px solid var(--linie);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+.zeitvergleich h3 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); margin-bottom: 1rem; }
+.zeitvergleich .lesespalte .anm { font-size: .9rem; }
+.laufzeit { margin: 1.5rem 0 0; max-width: 33rem; font-family: var(--display); }
+.laufzeit svg { display: block; width: 100%; margin: .75rem 0 1.25rem; overflow: visible; }
+.laufzeit svg text { fill: var(--tinte-weich); font: 500 15px var(--zahl); }
+.laufzeit .raster { text-anchor: end; }
+.laufzeit .jahre { text-anchor: middle; }
+.laufzeit .jahre text:last-child { font-family: var(--display); }
+.laufzeit path { fill: none; stroke: var(--einband); stroke-width: 1.5; }
+.laufzeit .raster path { stroke: var(--linie); stroke-dasharray: 4 4; }
+#zinskurve { stroke-width: 3.5; stroke-linecap: round; }
+#zeit-marke path { stroke: var(--stempel); stroke-dasharray: 4 3; }
+#zeit-marke circle { fill: var(--stempel); stroke: var(--papier); stroke-width: 2; }
+#zeit-marke text { font-weight: 700; font-size: 17px; fill: var(--stempel); }
+#zeit-ergebnis { margin: .6rem 0 0; font: 1.05rem/1.5 var(--text); }
+#zeit-ergebnis b { color: var(--stempel); font: 700 1rem var(--zahl); }
+@media (min-width: 68.75rem) {
+  #verschieben > .zeitvergleich {
+    grid-column: 2 / -1; grid-row: 6;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    gap: 0 3rem; align-items: start;
+  }
+  .laufzeit { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 }
 
 /* Buchungstabellen */

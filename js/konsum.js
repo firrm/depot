@@ -6,6 +6,13 @@ const NS = 'http://www.w3.org/2000/svg';
 const anzahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
 const euro = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
 
+const prozent = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+export function verdopplung(jahre) {
+  const faktor = 2 ** (1 / jahre);
+  return { real: 100 * (faktor - 1), nominal: (100 + INFLATION) * faktor - 100 };
+}
+
 export function konsum(sparbetrag, rendite) {
   const sparen = sparbetrag / PIZZA;
   const anlage = sparen * ((100 + rendite) / (100 + INFLATION)) ** JAHRE;
@@ -18,7 +25,18 @@ function pizzen(wert) {
 
 function portionen(gruppe, wert, hoehe) {
   gruppe.replaceChildren();
+  if (wert === 0.5 && hoehe >= 46) {
+    const halb = document.createElementNS(NS, 'use');
+    halb.setAttribute('href', '#pizza');
+    halb.setAttribute('width', 46);
+    halb.setAttribute('height', 46);
+    halb.style.clipPath = 'fill-box inset(0 0 0 50%)';
+    gruppe.setAttribute('transform', `translate(-10 ${(hoehe - 46) / 2})`);
+    gruppe.append(halb);
+    return;
+  }
   if (hoehe < 72) return;
+  wert = Number(wert.toFixed(10));
   const n = Math.ceil(wert);
   const groesse = Math.min(hoehe - 49, 104 / n, 58);
   gruppe.setAttribute('transform', `translate(${(120 - n * groesse) / 2} ${(hoehe - 42 - groesse) / 2})`);
@@ -48,18 +66,19 @@ function balken(gruppe, x, oben, hoehe, wert) {
   if (wert === 0) return;
   gruppe.querySelector('rect').setAttribute('height', hoehe);
   const [titel, zahl] = gruppe.querySelectorAll('text');
-  const mitte = hoehe >= 72 ? hoehe - 24 : hoehe / 2;
+  const halb = wert === 0.5 && hoehe >= 46;
+  const mitte = hoehe >= 72 ? Math.min(hoehe - 24, hoehe / 2 + 23) : hoehe / 2;
+  titel.setAttribute('x', halb ? 76 : 60);
   const kompakt = hoehe < 43;
   titel.setAttribute('y', mitte - 5);
   titel.style.display = kompakt ? 'none' : '';
   zahl.textContent = (kompakt ? titel.textContent + ' ' : '') + anzahl.format(wert);
   zahl.classList.toggle('kompakt', kompakt);
   const daneben = hoehe < 19 && gruppe.id === 'verzehr';
-  zahl.setAttribute('x', daneben ? 182 : 60);
+  zahl.setAttribute('x', daneben ? 182 : halb ? 76 : 60);
   zahl.setAttribute('y', hoehe < 19 && !daneben ? -7 : mitte + (kompakt ? 5 : 15));
   zahl.classList.toggle('aussen', daneben);
-  const bilder = gruppe.querySelector('.portion');
-  if (bilder) portionen(bilder, wert, hoehe);
+  portionen(gruppe.querySelector('.portion'), wert, hoehe);
 }
 
 function zeichne(bild, r) {
@@ -98,27 +117,76 @@ function zeichne(bild, r) {
 
 function fazit(r) {
   if (!r.sparen) return 'Du gibst heute alles aus. Morgen bleibt die halbe Pizza aus der Rente.';
-  if (r.heute === r.morgen) return 'Du hast deinen Konsum geglättet. Heute und morgen kannst du jeweils 1,25 Pizzen essen.';
+  if (Math.abs(r.heute - r.morgen) < 1e-10)
+    return `Du hast deinen Konsum geglättet. Heute und morgen kannst du jeweils ${pizzen(r.heute)} essen.`;
   const differenz = r.anlage - r.sparen;
   const bilanz = differenz === 0 ? 'Deine Kaufkraft bleibt gleich.'
     : `Das sind ${pizzen(Math.abs(differenz))} ${differenz < 0 ? 'weniger' : 'mehr'}.`;
   return `Heute verzichtest du auf ${pizzen(r.sparen)}. Morgen bekommst du dafür ${pizzen(r.anlage)}. ${bilanz}`;
 }
 
+function starteZeitvergleich() {
+  const regler = document.querySelector('#zeitraum');
+  const marke = document.querySelector('#zeit-marke');
+  const x = (jahr) => 50 + (jahr - 10) * 11.6;
+  const y = (jahr) => 180 - verdopplung(jahr).real * 20;
+  const punkte = Array.from({ length: 31 }, (_, i) => `${x(i + 10)} ${y(i + 10)}`);
+  document.querySelector('#zinskurve').setAttribute('d', 'M' + punkte.join('L'));
+
+  function aktualisiere() {
+    const jahre = regler.valueAsNumber;
+    const zins = verdopplung(jahre);
+    const real = prozent.format(zins.real) + ' %';
+    marke.setAttribute('transform', `translate(${x(jahre)} ${y(jahre)})`);
+    marke.querySelector('path').setAttribute('d', `M0 0V${180 - y(jahre)}`);
+    const text = marke.querySelector('text');
+    text.setAttribute('text-anchor', jahre < 14 ? 'start' : jahre > 37 ? 'end' : 'middle');
+    text.textContent = real;
+    regler.setAttribute('aria-valuetext', jahre + ' Jahre');
+    regler.style.setProperty('--fuell', `${(jahre - 10) / 30 * 100}%`);
+    document.querySelector('#zeit-jahre').textContent = jahre + ' Jahre';
+    document.querySelector('#zeit-dauer').textContent = jahre;
+    document.querySelector('#zeit-real').textContent = real;
+    document.querySelector('#zeit-nominal').textContent = prozent.format(zins.nominal) + ' %';
+  }
+  document.querySelector('#zeit-wahl').hidden = false;
+  regler.addEventListener('input', aktualisiere);
+  aktualisiere();
+}
+
 export function starteKonsum() {
+  const modus = document.querySelector('#konsum-modus');
   const wahl = document.querySelector('#konsum-wahl');
   const regler = wahl.querySelector('#sparbetrag');
+  const bild = document.querySelector('.konsum-bild');
+  const ergebnis = document.querySelector('#konsum-fazit');
+  const ziel = verdopplung(JAHRE);
+
   function aktualisiere() {
-    const betrag = regler.valueAsNumber;
-    const zins = Number(wahl.querySelector('input:checked').value);
-    const r = konsum(betrag, zins);
-    wahl.querySelector('#sparwert').textContent = euro.format(betrag);
-    regler.setAttribute('aria-valuetext', euro.format(betrag));
-    regler.style.setProperty('--fuell', `${100 * betrag / regler.max}%`);
-    zeichne(document.querySelector('.konsum-bild'), r);
-    document.querySelector('#konsum-fazit').textContent = fazit(r);
+    const variante = modus.querySelector('input:checked').value;
+    wahl.hidden = variante !== 'frei';
+    bild.classList.toggle('mit-sparen', variante === 'mit');
+    if (variante === 'mit') {
+      zeichne(bild, konsum(PIZZA / 2, ziel.nominal));
+      ergebnis.textContent = `Heute und morgen je 1,5 Pizzen. Dafür müssen deine 5 € jährlich ${prozent.format(ziel.real)} % an Kaufkraft gewinnen.`;
+    } else if (variante === 'ohne') {
+      const r = konsum(0, 0);
+      zeichne(bild, r);
+      ergebnis.textContent = fazit(r);
+    } else {
+      const betrag = regler.valueAsNumber;
+      const zins = Number(wahl.querySelector('input:checked').value);
+      const r = konsum(betrag, zins);
+      wahl.querySelector('#sparwert').textContent = euro.format(betrag);
+      regler.setAttribute('aria-valuetext', euro.format(betrag));
+      regler.style.setProperty('--fuell', `${100 * betrag / regler.max}%`);
+      zeichne(bild, r);
+      ergebnis.textContent = fazit(r);
+    }
   }
-  wahl.hidden = false;
+  modus.hidden = false;
+  modus.addEventListener('input', aktualisiere);
   wahl.addEventListener('input', aktualisiere);
   aktualisiere();
+  starteZeitvergleich();
 }
