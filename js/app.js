@@ -4,7 +4,7 @@ import {
 } from './modell.js';
 import { FOERDERUNG } from './foerderung.js';
 import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegeben, bestaetigte, maskiere } from './anbieter.js';
-import { zeichneBand, zeichneVerteilung } from './grafik.js';
+import { zeichneBand, zeichneVerteilung, markiereSzenario } from './grafik.js';
 import { starteKonsum } from './konsum.js';
 import { starteRisiko } from './risiko.js';
 import { START_JAHR, auszahlungsjahr, monatsband, szenario, foerderungImStartjahr, kinderdauer, konsumphasen } from './rechner.js';
@@ -226,10 +226,7 @@ function zeigeSzenario(r, ansagen = false) {
   $('#rangtext').innerHTML = erklaerung + ' ' + satz;
   if (ansagen) $('#rechner-status').textContent = `${euro(netto)} nach Steuer. ${$('#rangtext').textContent}`;
 
-  const spalte = ['p10', 'p50', 'p90'].indexOf(q) + 1;
-  for (const zeile of $$('.ergebnistabelle tr')) {
-    [...zeile.cells].forEach((zelle, i) => zelle.classList.toggle('auswahl', i === spalte));
-  }
+  markiereSzenario($('#szenarien .ergebnistabelle'), q);
   setze('differenz', Math.abs(differenz) < 0.5
     ? `Im ${beschreibung} Verlauf ergeben beide Sparpläne gleich viel.`
     : `Im ${beschreibung} Verlauf bringt das Depot <b>${euro(Math.abs(differenz))} ${differenz > 0 ? 'mehr' : 'weniger'}</b> als der Sparplan ohne Zulage.`);

@@ -12,14 +12,15 @@
 {
   "imports": {
     "./js/rechner.js": "./js/rechner.js?v=5",
-    "./js/grafik.js": "./js/grafik.js?v=4",
+    "./js/grafik.js": "./js/grafik.js?v=5",
+    "./js/risiko.js": "./js/risiko.js?v=2",
     "./js/konsum.js": "./js/konsum.js?v=6",
     "./js/modell.js": "./js/modell.js?v=4",
     "./js/anbieter.js": "./js/anbieter.js?v=2"
   }
 }
 </script>
-<script type="module" src="js/app.js?v=12"></script>
+<script type="module" src="js/app.js?v=13"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -264,7 +265,7 @@
       <p id="zeit-ergebnis" aria-live="polite" aria-atomic="true">Bei <span id="zeit-dauer">30</span> Jahren brauchst du jährlich <b id="zeit-real">2,34 %</b> reale Rendite. Bei 2,5 % Inflation entspricht das <b id="zeit-nominal">4,90 %</b> nominal nach Kosten und Steuern.</p>
     </figure>
     <details class="studi">
-      <summary>Für Studierende: Konsum und Rendite</summary>
+      <summary>Weitere Details · Konsum und Rendite</summary>
       <div>
         <p>Deine Anfangsausstattung (englisch <em>endowment</em>) beträgt in heutigen Pizzen <var>Y₀</var> = 2 und <var>Y₁</var> = 0,5. Du sparst <var>S</var> und konsumierst den Rest. Im Ruhestand verbrauchst du die Rente und die gesamte Anlage.</p>
         <p class="formel"><var>C₀</var> = <var>Y₀</var> − <var>S</var><br><var>C₁</var> = <var>Y₁</var> + <var>S</var> · ((1 + <var>r</var>) / (1 + <var>π</var>))<sup><var>T</var></sup></p>
@@ -292,7 +293,7 @@
     </ol>
   </figure>
   <details class="studi">
-    <summary>Für Studierende: nominal und real</summary>
+    <summary>Weitere Details · Nominale und reale Werte</summary>
     <div>
       <p>Die Fisher-Gleichung verbindet nominale Rendite <var>r</var>, Inflation <var>π</var> und reale Rendite <var>r</var><sub>real</sub>:</p>
       <p class="formel">(1 + <var>r</var>) = (1 + <var>r</var><sub>real</sub>) · (1 + <var>π</var>) &nbsp;⇒&nbsp; <var>r</var><sub>real</sub> ≈ <var>r</var> − <var>π</var></p>
@@ -310,11 +311,11 @@
   <div class="rechts risikovergleich">
     <figure id="spannweiten" hidden>
       <figcaption>Wie laufen die Märkte?</figcaption>
-      <fieldset class="feld" aria-label="Marktverlauf wählen">
+      <fieldset class="feld szenariowahl" aria-label="Szenario für den Marktverlauf wählen">
         <div class="stufenwahl">
-          <label><input type="radio" name="verlauf" value="p10"><span>Schlecht</span></label>
-          <label><input type="radio" name="verlauf" value="p50" checked><span>Mittel</span></label>
-          <label><input type="radio" name="verlauf" value="p90"><span>Gut</span></label>
+          <label><input type="radio" name="verlauf" value="p10"><span><svg class="stimmung" aria-hidden="true"><use href="#schlecht"/></svg>Schlecht</span></label>
+          <label><input type="radio" name="verlauf" value="p50" checked><span><svg class="stimmung" aria-hidden="true"><use href="#mittel"/></svg>Mittel</span></label>
+          <label><input type="radio" name="verlauf" value="p90"><span><svg class="stimmung" aria-hidden="true"><use href="#gut"/></svg>Gut</span></label>
         </div>
       </fieldset>
       <div class="risiko-plan">
@@ -338,8 +339,8 @@
     <p class="anm">2.000 Simulationen je Anlage · 2,5 % Inflation pro Jahr · nach Steuer · ohne Zulage · in heutigen Pizzen</p>
     <details class="vergleichstabelle" open>
       <summary>Alle Ergebnisse als Tabelle</summary>
-      <table class="buchung">
-        <thead><tr><th scope="col">Anlage</th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
+      <table class="buchung ergebnistabelle">
+        <thead><tr><th scope="col">Anlage</th><th scope="col"><svg class="stimmung" aria-hidden="true"><use href="#schlecht"/></svg>Schlecht</th><th scope="col"><svg class="stimmung" aria-hidden="true"><use href="#mittel"/></svg>Mittel</th><th scope="col"><svg class="stimmung" aria-hidden="true"><use href="#gut"/></svg>Gut</th></tr></thead>
         <tbody>
           <tr><th scope="row">nur Anleihen</th><td class="rot">3.039</td><td class="rot">3.620</td><td>4.399</td></tr>
           <tr><th scope="row">halb, halb</th><td class="rot">3.388</td><td>4.806</td><td>7.123</td></tr>
@@ -355,7 +356,7 @@
     <p><b>Was bringt die Mischung?</b> Im schlechten Verlauf bleiben dir mit je 50 % Aktien und Anleihen mehr Pizzen als mit einer der beiden Anlagen allein. Aktien und Anleihen entwickeln sich im Modell unterschiedlich. So kannst du Risiken streuen. Fachleute nennen das <b>Diversifikation</b>.</p>
   </div>
   <details class="studi">
-    <summary>Für Studierende · Rendite und Risiko im μ-σ-Diagramm</summary>
+    <summary>Weitere Details · Rendite und Risiko im μ-σ-Diagramm</summary>
     <div>
       <figure id="mischung" hidden>
         <figcaption>Was verändert die Aktienquote?
@@ -481,7 +482,7 @@
     </details>
   </div>
   <details class="studi">
-    <summary>Für Studierende · Zulage, Kosten und Rendite</summary>
+    <summary>Weitere Details · Zulage, Kosten und Rendite</summary>
     <div>
       <p><b>Kaufkraft halten.</b> Wir suchen für beide Sparpläne die jährliche Bruttorendite, bei der der reale Endwert nach Steuer den realen Eigenbeiträgen entspricht. Der Regler verändert nur die Kosten des geförderten Depots. Beim freien Sparplan besteuern wir die Gewinne wie im <a href="#rechner">Rechner</a>. Die Differenz enthält also auch den Effekt der unterschiedlichen Besteuerung.</p>
       <p><b>Kosten vergleichen.</b> Für die Pizza rechnen wir mit 75 % Aktien und 25 % Anleihen. Bei 6 % jährlicher Bruttorendite vergleichen wir den Depotwert vor Steuer mit und ohne Gebühren. Als Bezugsgröße dient der Endwert der Zulagen ohne Gebühren. Die Kosten fallen auf das gesamte Guthaben an.</p>
@@ -661,14 +662,14 @@
             <div><dt>Rendite zum Kaufkrafterhalt</dt><dd data-e="huerde">–</dd></div>
             <div><dt>Zulage wirkt wie</dt><dd data-e="zulagerendite">–</dd></div>
           </dl>
-          <p class="feldhilfe">Beim Depot zählt dein Steuersatz im Alter. Beim Sparplan ohne Zulage besteuern wir die Gewinne. Details findest du unter „Für Studierende“.</p>
+          <p class="feldhilfe">Beim Depot zählt dein Steuersatz im Alter. Beim Sparplan ohne Zulage besteuern wir die Gewinne. <a href="#rechner-details">Weitere Details zur Berechnung</a></p>
         </details>
       </section>
     </div>
     <p id="rechner-status" role="status" class="unsichtbar" aria-atomic="true"></p>
   </form>
-  <details class="studi">
-    <summary>Für Studierende: so rechnet der Rechner</summary>
+  <details class="studi" id="rechner-details">
+    <summary>Weitere Details · So rechnen wir</summary>
     <div>
       <p><b>Sparplan.</b> Jahresbeitrag <var>b</var> = 12 · Sparrate, eingezahlt am Jahresanfang; Zulage <var>z</var> fließt zum Jahresende ein (in der Praxis kommt sie später über die Zulagenstelle). Ohne Schwankung ergibt sich der Endwert eines vorschüssigen Sparplans:</p>
       <p class="formel"><var>EW</var> = <var>b</var> · (1 + <var>r</var>) · ((1 + <var>r</var>)<sup><var>T</var></sup> − 1) / <var>r</var></p>
@@ -688,8 +689,9 @@
 <section class="seite" id="anbieter" aria-labelledby="anbieter-t">
   <div class="lesespalte">
     <h2 id="anbieter-t">Anbieter nach Kosten</h2>
-    <p>Die Zulage ist überall gleich. Was sich unterscheidet, sind die Kosten – und die nehmen dir Jahr für Jahr einen Teil deines Depots. Hier siehst du, wie viele Pizzen dich die Kosten eines Anbieters über deine Laufzeit kosten, mit deinen Einstellungen aus dem Rechner.</p>
-    <p>Wir gewichten bekannte Fondskosten nach deiner Aktienquote. Die Aufteilung bleibt im Modell über die Laufzeit konstant.</p>
+    <p>Die Zulage ist überall gleich, die Gebühren unterscheiden sich. Wie viele Pizzen kosten dich die Gebühren über deine Laufzeit?</p>
+    <p><b>Keine Anlageberatung oder Empfehlung.</b> Der Vergleich zeigt nur eine Auswahl von Anbietern. Prüfe vor dem Abschluss die aktuellen Konditionen beim Anbieter.</p>
+    <p class="anm">Wir übernehmen deine Einstellungen aus dem <a href="#rechner">Rechner</a>. Bekannte Fondskosten gewichten wir nach deiner Aktienquote. Die Aufteilung bleibt im Modell über die Laufzeit konstant.</p>
     <p class="stand" id="stand">Stand der Anbieterdaten: wird geladen …</p>
   </div>
   <div id="vergleich" class="vergleich" aria-live="polite">
@@ -719,7 +721,7 @@
   <div class="fuss-innen">
     <div>
       <p><b>Gilt ab 1. Januar 2027</b></p>
-      <p><b>Verantwortlich:</b> Lehrstuhl FiRRM, Fakultät Wirtschaftswissenschaften, TU Dortmund. <a href="https://www.wiwi.tu-dortmund.de/">Kontakt über die Fakultät</a> · <a href="https://www.tu-dortmund.de/impressum/">Impressum</a> · <a href="https://www.tu-dortmund.de/datenschutz/">Datenschutz</a></p>
+      <p><b>Verantwortlich:</b> Lehrstuhl FiRRM, Fakultät Wirtschaftswissenschaften, TU Dortmund. <a href="https://www.wiwi.tu-dortmund.de/">Kontakt über die Fakultät</a> · <a href="https://finance.wiwi.tu-dortmund.de/impressum/">Impressum</a> · <a href="https://www.tu-dortmund.de/datenschutz/">Datenschutz</a></p>
       <p>Diese Seite erklärt und rechnet mit vereinfachten Annahmen. Sie ist keine Anlageberatung. Sie setzt keine Cookies und speichert keine Eingaben.</p>
     </div>
     <div>

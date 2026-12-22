@@ -78,3 +78,10 @@ export function zeichneVerteilung(svg, werte) {
     svg.append(el('line', { x1: x, x2: x, y1: 0, y2: 100, 'vector-effect': 'non-scaling-stroke' }));
   }
 }
+
+export function markiereSzenario(tabelle, q) {
+  const spalte = ['p10', 'p50', 'p90'].indexOf(q) + 1;
+  for (const zeile of tabelle.rows) {
+    [...zeile.cells].forEach((zelle, i) => zelle.classList.toggle('auswahl', i === spalte));
+  }
+}

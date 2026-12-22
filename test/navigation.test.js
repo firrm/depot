@@ -23,3 +23,13 @@ test('Direktlinks haben eindeutige Ziele', () => {
   const depot = html.match(/<section [^>]*id="zulage"[^>]*>([\s\S]*?)<\/section>/)[1];
   for (const id of ['was', 'gebuehren', 'auszug']) assert.ok(depot.includes(`id="${id}"`), id);
 });
+
+test('Risiko und Rechner zeigen dieselben Szenarien und Gesichter', () => {
+  const erwartet = ['Schlecht', 'Mittel', 'Gut'];
+  for (const id of ['risiko', 'szenarien']) {
+    const teil = html.split(`id="${id}"`)[1].split('</table>')[0];
+    const symbole = [...teil.matchAll(/<use href="#(schlecht|mittel|gut)"\s*\/><\/svg>(\w+)/g)];
+    assert.deepEqual(symbole.map(m => m[2]), [...erwartet, ...erwartet]);
+    for (const [, symbol, text] of symbole) assert.equal(symbol, text.toLowerCase());
+  }
+});

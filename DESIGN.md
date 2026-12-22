@@ -225,7 +225,7 @@ Blau zeigt heutigen Konsum und Rente. Eine gestrichelte Kontur zeigt den Verzich
 
 ### Rendite und Risiko
 
-Alle drei Anlagen teilen eine Skala in Pizzen. Die gestrichelte Linie markiert die reale Einzahlung. Offene Kreise zeigen das 10. und 90. Perzentil, ein gefüllter Punkt den Median. Beim Wechsel des Verlaufs wandert die Pizza in 440 ms zum gewählten Wert. Bei reduzierter Bewegung springt sie direkt dorthin. Bis 23rem bleiben drei Skalenwerte sichtbar. Die Tabelle lässt sich aufklappen.
+Alle drei Anlagen teilen eine Skala in Pizzen. Die gestrichelte Linie markiert die reale Einzahlung. Offene Kreise zeigen das 10. und 90. Perzentil, ein gefüllter Punkt den Median. Beim Wechsel des Verlaufs wandert die Pizza in 440 ms zum gewählten Wert. Bei reduzierter Bewegung springt sie direkt dorthin. Bis 23rem bleiben drei Skalenwerte sichtbar. Die Tabelle lässt sich aufklappen. Schalter und Tabelle verwenden dieselben Gesichter und Szenarionamen wie der Rechner. Die hellgelbe Spalte folgt der Auswahl im jeweiligen Kapitel.
 
 Das μ-σ-Diagramm im Studierendenbereich zeigt nominale Jahreswerte. Der gelbe Punkt folgt dem Regler für den Aktienanteil. Die horizontale Achse misst die Standardabweichung, die vertikale die erwartete Rendite.
 
@@ -261,9 +261,9 @@ Der Verlauf zeigt reale Werte vor Steuer. Die blaue Linie zeigt den Median des V
 
 Der violette Balken zeigt die Kosten über die Laufzeit, die gelbe Marke den Wert der Zulagen. Bei Hover und Auswahl wird der unterstrichene Anbietername dunkler. Die Auswahl (`aria-pressed`) hinterlegt die Zeile hellblau und übernimmt den Kostenplan in den Rechner. Wer den Kostenregler bewegt, löst die Auswahl.
 
-Der volle Vergleich setzt acht bestätigte Anbieter aus mindestens drei Typen voraus. Angekündigte Angebote stehen in Schiefer ohne berechnete Werte. Ein hellgelber Hinweis kennzeichnet den Ladevorgang, Fehler und Daten, die älter als sieben Monate sind. Quellen und Stand bleiben beim Vergleich.
+Der volle Vergleich setzt acht bestätigte Anbieter aus mindestens drei Typen voraus. Angekündigte Angebote stehen in Schiefer ohne berechnete Werte. Ein hellgelber Hinweis kennzeichnet den Ladevorgang, Fehler und Daten, die älter als sieben Monate sind. Quellen und Stand bleiben beim Vergleich. Über der Liste steht dauerhaft, dass die Auswahl unvollständig sein kann und keine Empfehlung darstellt.
 
-### Für Studierende
+### Weitere Details
 
 Ein natives Aufklappelement zwischen zwei feinen Linien hält Formeln und Vorlesungshinweise beim Beispiel. Die Zusammenfassung hat oben und unten je 1rem Platz und wird bei Hover blau. Im offenen Abschnitt gilt die Breite der Lesespalte.
 

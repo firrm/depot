@@ -1,3 +1,4 @@
+import { markiereSzenario } from './grafik.js';
 import { PIZZA, portfolio, simuliere } from './modell.js';
 
 const zahl = new Intl.NumberFormat('de-DE');
@@ -22,6 +23,7 @@ export function risikovergleich() {
 
 function starteSpannweiten() {
   const bild = document.querySelector('#spannweiten');
+  const tabelle = document.querySelector('#risiko .ergebnistabelle');
   const plan = bild.querySelector('.risiko-plan');
   const vorlage = bild.querySelector('template');
   const { einsatz, reihen } = risikovergleich();
@@ -49,6 +51,7 @@ function starteSpannweiten() {
 
   function zeigeVerlauf() {
     const q = bild.querySelector('input:checked').value;
+    markiereSzenario(tabelle, q);
     zeilen.forEach((zeile, i) => {
       const wert = reihen[i][q];
       const delta = wert - einsatz;

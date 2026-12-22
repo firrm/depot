@@ -25,7 +25,7 @@ Neutrale Lehr-Seite eines Lehrstuhls statt Vergleichsportal: kein Vertrieb, kein
 
 ## Operating Context
 
-Aufruf auf dem Handy (Link aus Vorlesung/Moodle, aus Gesprächen) und am Laptop. Studierende nutzen die aufklappbaren Kästen „Für Studierende“ mit Formeln und Vorlesungsverweis (nur Text, keine Folienlinks).
+Aufruf auf dem Handy (Link aus Vorlesung/Moodle, aus Gesprächen) und am Laptop. Studierende nutzen die aufklappbaren Kästen „Weitere Details“ mit Formeln und Vorlesungsverweis (nur Text, keine Folienlinks).
 
 ## Capabilities and Constraints
 
