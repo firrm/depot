@@ -144,12 +144,11 @@ b { font-weight: 600; }
   .seite > .rechts { grid-column: 3; grid-row: 1 / 6; align-self: start; margin-top: 4.2rem; max-width: none; }
   .seite > .konditionen > div { grid-template-columns: 1fr; gap: .15rem; }
   .seite > .konditionen dt::after { content: none; }
-  .tausch { justify-content: center; }
   .schwund ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Auftakt */
-.auftakt { padding-top: clamp(2.5rem, 6vw, 5rem); gap: 2.5rem; }
+.auftakt { padding-top: clamp(2.5rem, 6vw, 5rem); }
 .gross { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 1.2rem; }
 .aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.75rem; }
 .knopf {
@@ -162,14 +161,37 @@ b { font-weight: 600; }
 .knopf:hover { background: var(--einband-tief); transform: translateY(-2px); }
 .leise { font-family: var(--display); font-weight: 500; }
 
-.auszug { margin: 0; position: relative; align-self: start; }
+.auszug { margin: 1.5rem 0 0; max-width: 39rem; position: relative; align-self: start; }
 .auszug figcaption, .grafik figcaption, .vergleichstabelle figcaption {
   font-family: var(--display); font-weight: 500; font-size: .85rem; color: var(--tinte-weich); margin-bottom: .6rem;
 }
 
-@media (min-width: 64rem) {
-  .auftakt { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
-  .auftakt > .lesespalte, .auftakt > .auszug { grid-column: auto; }
+/* Konsum über zwei Zeitpunkte */
+.konsum { margin: .75rem 0 1.5rem; max-width: 34rem; font-family: var(--display); }
+.konsum figcaption { font-weight: 800; font-size: 1.05rem; }
+.konsum figcaption span { display: block; font-size: .88rem; font-weight: 500; color: var(--tinte-weich); }
+.konsum-bild { display: block; width: 100%; margin: .5rem 0 1rem; }
+.konsum-bild text { fill: var(--tinte); text-anchor: middle; font-weight: 700; font-size: 17px; }
+.konsum-bild .menge, .konsum-bild .summe, .konsum-bild .skala text, .konsum-bild .null { font-family: var(--zahl); }
+.konsum-bild .skala path { stroke: var(--linie); stroke-dasharray: 4 4; }
+.konsum-bild .skala text, .konsum-bild .null, .konsum-bild .konsum-label { font-size: 15px; fill: var(--tinte-weich); }
+.konsum-bild .zeitachse { stroke: var(--einband-tief); stroke-width: 2; fill: none; }
+.konsum-bild .einkommen rect { fill: var(--einband); }
+.konsum-bild .einkommen text { fill: var(--papier); }
+.konsum-bild .kompakt { font: 700 14px var(--display); }
+.konsum-bild .einkommen .aussen { fill: var(--tinte); }
+.konsum-bild .gespart { fill: var(--papier); stroke: var(--stempel); stroke-dasharray: 5 3; stroke-width: 2; }
+.konsum-bild .angelegt { fill: #e7dff4; stroke: var(--stempel); stroke-width: 2; }
+.konsum-bild #transfer path { fill: none; stroke: var(--stempel); stroke-width: 3; stroke-linecap: round; }
+.konsum-bild #transfer text { fill: var(--stempel); font-size: 16px; }
+.konsum-bild .summe { font-size: 23px; fill: var(--einband-tief); }
+.konsum #konsum-wahl { border-top: 1px solid var(--linie); padding-top: 1rem; }
+.konsum .stufen { margin-top: .6rem; }
+.konsum .stufenwahl { grid-template-columns: repeat(3, 1fr); }
+.konsum .anm { margin-bottom: .6rem; }
+#konsum-fazit { font: 1rem/1.45 var(--text); margin: 0; }
+@media (min-width: 68.75rem) {
+  .auftakt > .konsum.rechts { margin: 0; max-width: 33rem; }
 }
 
 /* Buchungstabellen */
@@ -248,14 +270,9 @@ b { font-weight: 600; }
 }
 .quelle { font-family: var(--display); font-size: .82rem; color: var(--tinte-weich); }
 
-/* Tausch und Schwund */
+/* Kaufkraftverlust */
 .pz { width: 5.5rem; height: 5.5rem; display: block; }
-.pz.klein { width: 2.8rem; height: 2.8rem; margin-left: -.6rem; align-self: end; }
-.tausch { display: flex; align-items: center; gap: 1.2rem; margin: 2rem 0 0; flex-wrap: wrap; }
-.tausch > div { display: flex; align-items: end; gap: .4rem; }
-.tausch span, .schwund span { font-family: var(--display); font-weight: 500; font-size: .85rem; color: var(--tinte-weich); align-self: center; margin-left: .5rem; }
-.tausch-pfeil { width: clamp(4rem, 14vw, 11rem); height: 2px; background: repeating-linear-gradient(90deg, var(--einband) 0 8px, transparent 8px 14px); position: relative; }
-.tausch-pfeil::after { content: ""; position: absolute; right: -2px; top: -6px; border: 7px solid transparent; border-left: 11px solid var(--einband); }
+.schwund span { font-family: var(--display); font-weight: 500; font-size: .85rem; color: var(--tinte-weich); }
 
 .schwund ol { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 46rem; }
 @media (min-width: 40rem) { .schwund ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

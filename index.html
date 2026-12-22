@@ -7,17 +7,18 @@
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027: was es ist, was die Zulage bringt, ein Rechner in Pizzen und ein Anbietervergleich nach Kosten. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f5c3f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f2b705'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d7301f'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
+    "./js/konsum.js": "./js/konsum.js?v=3",
     "./js/modell.js": "./js/modell.js?v=2",
     "./js/anbieter.js": "./js/anbieter.js?v=2"
   }
 }
 </script>
-<script type="module" src="js/app.js?v=2"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -28,11 +29,6 @@
       <circle cx="32" cy="32" r="25" fill="none" stroke="#f4d58a" stroke-width="2" stroke-dasharray="3 5"/>
       <g fill="#fff6e0"><circle cx="22" cy="24" r="5"/><circle cx="41" cy="22" r="4"/><circle cx="37" cy="40" r="5.5"/><circle cx="21" cy="40" r="3.5"/></g>
       <g fill="#1f5c3f"><path d="M30 30c3-4 7-3 6 1-3 1-5 1-6-1z"/><path d="M44 33c2-3 6-2 5 1-2 1-4 1-5-1z"/></g>
-    </symbol>
-    <symbol id="pizza-angebissen" viewBox="0 0 64 64">
-      <path d="M32 2a30 30 0 1 0 30 30H32z" fill="#e9b45a"/>
-      <path d="M32 7a25 25 0 1 0 25 25H32z" fill="#d7301f"/>
-      <g fill="#fff6e0"><circle cx="22" cy="24" r="5"/><circle cx="37" cy="40" r="5.5"/><circle cx="21" cy="40" r="3.5"/></g>
     </symbol>
   </defs>
 </svg>
@@ -46,8 +42,8 @@
   </div>
   <nav class="register" aria-label="Posten">
     <ol>
-      <li><a href="#was"><b>1</b> Was ist das?</a></li>
-      <li><a href="#verschieben"><b>2</b> Verschieben</a></li>
+      <li><a href="#verschieben"><b>1</b> Warum investieren?</a></li>
+      <li><a href="#was"><b>2</b> Das Depot</a></li>
       <li><a href="#inflation"><b>3</b> Inflation</a></li>
       <li><a href="#risiko"><b>4</b> Risiko</a></li>
       <li><a href="#zulage"><b>5</b> Zulage</a></li>
@@ -60,12 +56,99 @@
 
 <main id="inhalt">
 
-<section class="seite auftakt" aria-labelledby="frage">
+<section class="seite auftakt" id="verschieben" aria-labelledby="verschieben-t">
+  <p class="posten" aria-hidden="true">1</p>
   <div class="lesespalte">
-    <h2 id="frage" class="gross">Eine Pizza heute – oder mehr als eine morgen?</h2>
-    <p class="vorspann">Sparen heißt: heute auf etwas verzichten, um es später zu bekommen. Das lohnt sich nur, wenn dein Geld schneller wächst als die Preise. Ab 2027 legt dir der Staat dafür etwas drauf – im neuen Altersvorsorgedepot.</p>
-    <p class="aktionen"><a class="knopf" href="#rechner">Selbst rechnen</a> <a class="leise" href="#was">Erst lesen</a></p>
-    <p>Diese Seite erklärt in fünf Posten, wie das zusammenhängt, rechnet deine eigene Zeile durch und zeigt, welche Anbieter dir die Zulage nicht über Gebühren wieder abnehmen. Alle Beträge stehen in Pizzen zu heutigen Preisen, damit du sofort siehst, was dein Geld später noch wert ist.</p>
+    <h2 id="verschieben-t" class="gross">Warum investieren?</h2>
+    <p class="vorspann">Stell dir vor, dein Gehalt reicht für <b>zwei Pizzen</b>. Im Ruhestand reicht die Rente nur für <b>eine halbe</b>. Wie kannst du dir heute und morgen gleich viel leisten?</p>
+  </div>
+  <figure class="konsum rechts" id="konsum">
+    <figcaption>Was kannst du dir leisten? <span>In Pizzen zu heutigen Preisen</span></figcaption>
+    <svg viewBox="0 0 420 288" role="img" aria-labelledby="konsum-text" class="konsum-bild">
+      <desc id="konsum-text">Heute kannst du zwei Pizzen kaufen. Du isst eine und investierst den Preis der zweiten. Morgen kannst du dir mit der Rente und der Anlage zusammen anderthalb Pizzen leisten.</desc>
+      <g class="skala">
+        <path d="M28 18H414M28 118H414"/>
+        <text x="17" y="24">2</text><text x="17" y="124">1</text>
+      </g>
+      <g id="verzicht" transform="translate(40 18)">
+        <rect width="120" height="100" class="gespart"/>
+        <g class="portion" transform="translate(37 7)"><use href="#pizza" width="46" height="46"/></g>
+        <text x="60" y="70">Sparen</text>
+        <text x="60" y="91" class="menge">1</text>
+      </g>
+      <g id="verzehr" transform="translate(40 118)" class="einkommen">
+        <rect width="120" height="100"/>
+        <g class="portion" transform="translate(37 7)"><use href="#pizza" width="46" height="46"/></g>
+        <text x="60" y="70">Konsum</text>
+        <text x="60" y="91" class="menge">1</text>
+      </g>
+      <g id="ertrag" transform="translate(282 68)">
+        <rect width="120" height="100" class="angelegt"/>
+        <g class="portion" transform="translate(37 7)"><use href="#pizza" width="46" height="46"/></g>
+        <text x="60" y="70">Aus Anlage</text>
+        <text x="60" y="91" class="menge">1</text>
+      </g>
+      <g id="rente" transform="translate(282 168)" class="einkommen">
+        <rect width="120" height="50"/>
+        <text x="60" y="21">Rente</text>
+        <text x="60" y="42" class="menge">0,5</text>
+      </g>
+      <g id="transfer">
+        <path d="M165 68C221 68 221 118 274 118"/>
+        <path d="M-10 -7L0 0L-10 7" transform="translate(274 118)"/>
+        <text x="221" y="64">Investieren</text>
+      </g>
+      <path class="zeitachse" d="M28 218H414M406 212L414 218L406 224"/>
+      <text x="17" y="224" class="null">0</text>
+      <text x="100" y="245">Heute</text>
+      <text x="342" y="245">Morgen</text>
+      <text x="221" y="271" class="konsum-label">Konsum</text>
+      <text x="100" y="273" class="summe" id="konsum-heute">1</text>
+      <text x="342" y="273" class="summe" id="konsum-morgen">1,5</text>
+    </svg>
+    <div id="konsum-wahl" hidden>
+      <div class="feld">
+        <div class="feld-kopf">
+          <label for="sparbetrag">Wie viel sparst du heute?</label>
+          <output for="sparbetrag" id="sparwert">10,00 €</output>
+        </div>
+        <input id="sparbetrag" type="range" min="0" max="20" step="2.5" value="10">
+      </div>
+      <fieldset class="feld stufen">
+        <legend>Jährliche Rendite nach Kosten und Steuern</legend>
+        <div class="stufenwahl">
+          <label><input type="radio" name="beispielzins" value="0"><span>0 %</span></label>
+          <label><input type="radio" name="beispielzins" value="2.5" checked><span>2,5 %</span></label>
+          <label><input type="radio" name="beispielzins" value="4"><span>4 %</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="anm">30 Jahre · 2,5 % Inflation pro Jahr · ohne Zulage</p>
+    <p id="konsum-fazit" aria-live="polite" aria-atomic="true">Du verzichtest heute auf eine Pizza. Morgen bekommst du dafür wieder eine ganze Pizza.</p>
+  </figure>
+  <div class="lesespalte">
+    <p>Du hast heute 20 €. Eine Pizza kostet 10 €. Wenn du eine isst, kannst du die übrigen 10 € <b>sparen</b>. Du <b>investierst</b> das Geld, damit du dir später davon eine Pizza kaufen kannst.</p>
+    <p>Ohne Ersparnisse sinkt dein Konsum von zwei Pizzen auf eine halbe. Mit dem Geld aus deiner Anlage kannst du den Unterschied ausgleichen. Das nennt man <b>Konsumglättung</b>.</p>
+    <p><b>Was wird aus der zweiten Pizza?</b> Hält die Rendite nach Kosten und Steuern mit der Inflation Schritt, bekommst du sie ganz zurück. Liegt sie darunter, hast du auf mehr verzichtet, als du später kaufen kannst. Erst <b>oberhalb der Inflation</b> gewinnst du Kaufkraft.</p>
+    <p class="aktionen"><a class="knopf" href="#rechner">Selbst rechnen</a> <a class="leise" href="#was">Zum Vorsorgedepot</a></p>
+  </div>
+  <details class="studi">
+    <summary>Für Studierende: Konsum über zwei Zeitpunkte</summary>
+    <div>
+      <p>Deine Anfangsausstattung (englisch <em>endowment</em>) beträgt in heutigen Pizzen <var>Y₀</var> = 2 und <var>Y₁</var> = 0,5. Du sparst <var>S</var> und konsumierst den Rest. Im Ruhestand verbrauchst du die Rente und die gesamte Anlage.</p>
+      <p class="formel"><var>C₀</var> = <var>Y₀</var> − <var>S</var><br><var>C₁</var> = <var>Y₁</var> + <var>S</var> · ((1 + <var>r</var>) / (1 + <var>π</var>))<sup>30</sup></p>
+      <p><var>r</var> bezeichnet die jährliche nominale Nettorendite, <var>π</var> die jährliche Inflation. Für <var>r</var> = <var>π</var> verteilst du 2,5 Pizzen auf beide Zeitpunkte. Sparst du 7,50 €, konsumierst du jeweils 1,25 Pizzen. Welche Aufteilung du bevorzugst, entscheidest du selbst.</p>
+      <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc).</p>
+    </div>
+  </details>
+</section>
+
+<section class="seite" id="was" aria-labelledby="was-t">
+  <p class="posten" aria-hidden="true">2</p>
+  <div class="lesespalte">
+    <h2 id="was-t">Was ist das Alters&shy;vorsorge&shy;depot?</h2>
+    <p>Ab dem 1. Januar 2027 gibt es eine neue, staatlich geförderte Form der privaten Altersvorsorge. Sie ersetzt die Riester-Rente für neue Verträge. Statt einer Versicherung bekommst du ein Depot mit Fonds, meist börsengehandelten Indexfonds (ETFs). Was du einzahlst, wird am Kapitalmarkt angelegt, und der Staat zahlt jedes Jahr eine Zulage dazu.</p>
+    <p>Eine Garantie, dass am Ende mindestens deine Einzahlungen da sind, hat das Standardprodukt nicht. Dafür darf es mehr in Aktien anlegen und hat einen Kostendeckel. Garantieprodukte gibt es daneben weiterhin.</p>
   </div>
   <figure class="auszug" aria-labelledby="auszug-titel">
     <figcaption id="auszug-titel">Auszug: 150 € im Monat, 75 % Aktien, mittlerer Verlauf, in Pizzen</figcaption>
@@ -82,15 +165,6 @@
     <p class="anm">* Alle Spalten zeigen heutige Kaufkraft vor Steuer.</p>
     <p class="stempel">Gerechnet 21.12.2026<br><small>in Pizzen</small></p>
   </figure>
-</section>
-
-<section class="seite" id="was" aria-labelledby="was-t">
-  <p class="posten" aria-hidden="true">1</p>
-  <div class="lesespalte">
-    <h2 id="was-t">Was ist das Alters&shy;vorsorge&shy;depot?</h2>
-    <p>Ab dem 1. Januar 2027 gibt es eine neue, staatlich geförderte Form der privaten Altersvorsorge. Sie ersetzt die Riester-Rente für neue Verträge. Statt einer Versicherung bekommst du ein Depot mit Fonds, meist börsengehandelten Indexfonds (ETFs). Was du einzahlst, wird am Kapitalmarkt angelegt, und der Staat zahlt jedes Jahr eine Zulage dazu.</p>
-    <p>Eine Garantie, dass am Ende mindestens deine Einzahlungen da sind, hat das Standardprodukt nicht. Dafür darf es mehr in Aktien anlegen und hat einen Kostendeckel. Garantieprodukte gibt es daneben weiterhin.</p>
-  </div>
   <dl class="konditionen rechts">
     <div><dt>Grundzulage</dt><dd>50 % auf die ersten 360 € Eigenbeitrag, 25 % auf die nächsten 1.440 €, höchstens <b>540 € im Jahr</b></dd></div>
     <div><dt>Mindestbeitrag</dt><dd>120 € im Jahr, sonst gibt es keine Zulage</dd></div>
@@ -103,20 +177,6 @@
     <div><dt>Wer bekommt sie?</dt><dd>wer bisher Riester-berechtigt war, vor allem rentenversicherte Beschäftigte und Beamte; neu auch viele Selbstständige und Mitglieder berufsständischer Versorgungswerke</dd></div>
   </dl>
   <p class="quelle">Quelle: Bundesfinanzministerium, Fragen und Antworten zur Reform der privaten Altersvorsorge, abgerufen am 21.12.2026.</p>
-</section>
-
-<section class="seite" id="verschieben" aria-labelledby="verschieben-t">
-  <p class="posten" aria-hidden="true">2</p>
-  <div class="lesespalte">
-    <h2 id="verschieben-t">Sparen heißt: Konsum verschieben</h2>
-    <p>Stell dir vor, du lässt heute eine Pizza aus und legst die 10 € zur Seite. Du verzichtest nicht für immer, du verschiebst: Die Pizza willst du später essen. In der Volkswirtschaftslehre heißt das <em>Sparen</em>, in der Finanzwirtschaft <em>Investieren</em>. Gemeint ist dasselbe.</p>
-    <p>Ein guter Tausch ist das nur, wenn du später mindestens so viel Pizza bekommst, wie du heute aufgegeben hast. Am besten mehr: als Belohnung fürs Warten.</p>
-  </div>
-  <figure class="tausch rechts" aria-label="Eine Pizza heute wird zu mehr als einer Pizza später">
-    <div class="tausch-heute"><svg class="pz"><use href="#pizza"/></svg><span>heute</span></div>
-    <div class="tausch-pfeil" aria-hidden="true"></div>
-    <div class="tausch-morgen"><svg class="pz"><use href="#pizza"/></svg><svg class="pz klein"><use href="#pizza-angebissen"/></svg><span>später</span></div>
-  </figure>
 </section>
 
 <section class="seite" id="inflation" aria-labelledby="inflation-t">

@@ -1,0 +1,124 @@
+import { PIZZA } from './modell.js';
+
+const GEHALT = 2, RENTE = 0.5;
+const INFLATION = 2.5, JAHRE = 30;
+const NS = 'http://www.w3.org/2000/svg';
+const anzahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
+const euro = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+
+export function konsum(sparbetrag, rendite) {
+  const sparen = sparbetrag / PIZZA;
+  const anlage = sparen * ((100 + rendite) / (100 + INFLATION)) ** JAHRE;
+  return { heute: GEHALT - sparen, sparen, anlage, morgen: RENTE + anlage };
+}
+
+function pizzen(wert) {
+  return anzahl.format(wert) + (wert === 1 ? ' Pizza' : ' Pizzen');
+}
+
+function portionen(gruppe, wert, hoehe) {
+  gruppe.replaceChildren();
+  if (hoehe < 72) return;
+  const n = Math.ceil(wert);
+  const groesse = Math.min(hoehe - 49, 104 / n, 58);
+  gruppe.setAttribute('transform', `translate(${(120 - n * groesse) / 2} ${(hoehe - 42 - groesse) / 2})`);
+  for (let i = 0; i < n; i++) {
+    const pizza = document.createElementNS(NS, 'use');
+    pizza.setAttribute('href', '#pizza');
+    pizza.setAttribute('width', groesse);
+    pizza.setAttribute('height', groesse);
+    pizza.setAttribute('x', i * groesse);
+    const anteil = wert - i;
+    if (anteil < 1) {
+      const winkel = 2 * Math.PI * anteil;
+      const radius = 50 / Math.max(Math.abs(Math.sin(winkel)), Math.abs(Math.cos(winkel)));
+      const x = 50 + radius * Math.sin(winkel);
+      const y = 50 - radius * Math.cos(winkel);
+      const ecken = ['100% 0%', '100% 100%', '0% 100%', '0% 0%']
+        .filter((_, j) => anteil > (j + 0.5) / 4);
+      pizza.style.clipPath = `fill-box polygon(${['50% 50%', '50% 0%', ...ecken, x + '% ' + y + '%'].join(',')})`;
+    }
+    gruppe.append(pizza);
+  }
+}
+
+function balken(gruppe, x, oben, hoehe, wert) {
+  gruppe.setAttribute('transform', `translate(${x} ${oben})`);
+  gruppe.style.display = wert === 0 ? 'none' : '';
+  if (wert === 0) return;
+  gruppe.querySelector('rect').setAttribute('height', hoehe);
+  const [titel, zahl] = gruppe.querySelectorAll('text');
+  const mitte = hoehe >= 72 ? hoehe - 24 : hoehe / 2;
+  const kompakt = hoehe < 43;
+  titel.setAttribute('y', mitte - 5);
+  titel.style.display = kompakt ? 'none' : '';
+  zahl.textContent = (kompakt ? titel.textContent + ' ' : '') + anzahl.format(wert);
+  zahl.classList.toggle('kompakt', kompakt);
+  const daneben = hoehe < 19 && gruppe.id === 'verzehr';
+  zahl.setAttribute('x', daneben ? 182 : 60);
+  zahl.setAttribute('y', hoehe < 19 && !daneben ? -7 : mitte + (kompakt ? 5 : 15));
+  zahl.classList.toggle('aussen', daneben);
+  const bilder = gruppe.querySelector('.portion');
+  if (bilder) portionen(bilder, wert, hoehe);
+}
+
+function zeichne(bild, r) {
+  const skala = Math.max(GEHALT, r.morgen);
+  const einheit = 200 / skala;
+  const y = (v) => 218 - v * einheit;
+  const raster = bild.querySelector('.skala');
+  raster.replaceChildren();
+  for (let i = 1; i <= skala; i++) {
+    const linie = document.createElementNS(NS, 'path');
+    linie.setAttribute('d', `M28 ${y(i)}H414`);
+    const zahl = document.createElementNS(NS, 'text');
+    zahl.setAttribute('x', 17);
+    zahl.setAttribute('y', y(i) + 6);
+    zahl.textContent = i;
+    raster.append(linie, zahl);
+  }
+  balken(bild.querySelector('#verzicht'), 40, y(GEHALT), r.sparen * einheit, r.sparen);
+  balken(bild.querySelector('#verzehr'), 40, y(r.heute), r.heute * einheit, r.heute);
+  balken(bild.querySelector('#ertrag'), 282, y(r.morgen), r.anlage * einheit, r.anlage);
+  balken(bild.querySelector('#rente'), 282, y(RENTE), RENTE * einheit, RENTE);
+
+  const pfeil = bild.querySelector('#transfer');
+  pfeil.style.display = r.sparen ? '' : 'none';
+  const start = y(GEHALT - r.sparen / 2), ende = y(RENTE + r.anlage / 2);
+  const [linie, spitze] = pfeil.querySelectorAll('path');
+  linie.setAttribute('d', `M165 ${start}C221 ${start} 221 ${ende} 274 ${ende}`);
+  spitze.setAttribute('transform', `translate(274 ${ende})`);
+  pfeil.querySelector('text').setAttribute('y', Math.min(start, ende) - 11);
+  bild.querySelector('#konsum-heute').textContent = anzahl.format(r.heute);
+  bild.querySelector('#konsum-morgen').textContent = anzahl.format(r.morgen);
+  bild.querySelector('#konsum-text').textContent =
+    `Heute konsumierst du ${pizzen(r.heute)} und sparst für später ${pizzen(r.sparen)}. `
+    + `Morgen konsumierst du ${pizzen(r.morgen)}, davon eine halbe Pizza aus der Rente.`;
+}
+
+function fazit(r) {
+  if (!r.sparen) return 'Du gibst heute alles aus. Morgen bleibt die halbe Pizza aus der Rente.';
+  if (r.heute === r.morgen) return 'Du hast deinen Konsum geglättet. Heute und morgen kannst du jeweils 1,25 Pizzen essen.';
+  const differenz = r.anlage - r.sparen;
+  const bilanz = differenz === 0 ? 'Deine Kaufkraft bleibt gleich.'
+    : `Das sind ${pizzen(Math.abs(differenz))} ${differenz < 0 ? 'weniger' : 'mehr'}.`;
+  return `Heute verzichtest du auf ${pizzen(r.sparen)}. Morgen bekommst du dafür ${pizzen(r.anlage)}. ${bilanz}`;
+}
+
+export function starteKonsum() {
+  const wahl = document.querySelector('#konsum-wahl');
+  const regler = wahl.querySelector('#sparbetrag');
+  function aktualisiere() {
+    const betrag = regler.valueAsNumber;
+    const zins = Number(wahl.querySelector('input:checked').value);
+    const r = konsum(betrag, zins);
+    wahl.querySelector('#sparwert').textContent = euro.format(betrag);
+    regler.setAttribute('aria-valuetext', euro.format(betrag));
+    regler.style.setProperty('--fuell', `${100 * betrag / regler.max}%`);
+    zeichne(document.querySelector('.konsum-bild'), r);
+    document.querySelector('#konsum-fazit').textContent = fazit(r);
+  }
+  wahl.hidden = false;
+  wahl.addEventListener('input', aktualisiere);
+  aktualisiere();
+}

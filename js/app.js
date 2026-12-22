@@ -5,6 +5,7 @@ import {
 import { FOERDERUNG } from './foerderung.js';
 import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegeben, bestaetigte, maskiere } from './anbieter.js';
 import { zeichneBand } from './grafik.js';
+import { starteKonsum } from './konsum.js';
 
 const START_JAHR = 2027;
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
@@ -332,3 +333,4 @@ fuelleHuerde();
 rechne();
 beobachteRegister();
 ladeAnbieter();
+starteKonsum();
