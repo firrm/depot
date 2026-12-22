@@ -6,7 +6,7 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027: was es ist, was die Zulage bringt, ein Rechner in Pizzen und ein Anbietervergleich nach Kosten. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
@@ -18,7 +18,7 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=5"></script>
+<script type="module" src="js/app.js?v=6"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -411,25 +411,66 @@
 
 <section class="seite" id="zulage" aria-labelledby="zulage-t">
   <div class="lesespalte">
-    <h2 id="zulage-t">Der Staat legt drauf – und senkt die Hürde</h2>
-    <p>Die Zulage kommt dazu, bevor dein Geld überhaupt Rendite gebracht hat. Bei 150 € im Monat sind das <b class="marker">540 € im Jahr, also 54 Pizzen</b>. Deshalb brauchst du weniger Rendite, um deine Kaufkraft zu halten – und damit weniger Risiko.</p>
+    <h2 id="zulage-t">Wie hilft dir die Zulage?</h2>
+    <p class="vorspann">Der Staat spart mit. Für dasselbe Ziel brauchst du deshalb <b>weniger Rendite</b>. So kannst du <b>weniger Risiko</b> eingehen.</p>
+    <p>Du sparst 30 Jahre lang 150 € im Monat. Im Alter möchtest du die Kaufkraft deiner Einzahlungen behalten. Das sind <b>3.862 Pizzen</b> zu heutigen Preisen.</p>
   </div>
-  <dl class="huerde rechts">
-    <div><dt>ohne Zulage</dt><dd data-wert="ohne">3,1 %</dd></div>
-    <div class="mit"><dt>mit Zulage</dt><dd data-wert="mit">2,1 %</dd></div>
-    <div class="teuer"><dt>mit Zulage, aber 1 % Kosten</dt><dd data-wert="teuer">3,0 %</dd></div>
-  </dl>
+  <div class="rechts foerdervergleich">
+    <figure class="huerde">
+      <figcaption>Wie viel Rendite brauchst du?
+        <span>Pro Jahr vor Kosten und Steuern, um deine Kaufkraft zu halten</span>
+      </figcaption>
+      <dl>
+        <div>
+          <dt>Sparplan ohne Zulage</dt>
+          <dd id="zins-ohne">3,13 %</dd>
+          <dd class="zinslinie" aria-hidden="true"><span></span></dd>
+        </div>
+        <div>
+          <dt>Depot mit Zulage</dt>
+          <dd id="zins-mit">2,13 %</dd>
+          <dd class="zinslinie" aria-hidden="true"><span></span></dd>
+        </div>
+      </dl>
+      <div class="zinsskala" aria-hidden="true"><span>0 %</span><span>1 %</span><span>2 %</span><span>3 %</span><span>4 %</span></div>
+      <div class="feld" id="gebuehren-wahl" hidden>
+        <div class="feld-kopf">
+          <label for="gebuehren">Depotkosten pro Jahr</label>
+          <output id="gebuehren-satz" for="gebuehren">0,20 %</output>
+        </div>
+        <input id="gebuehren" type="range" min="0" max="1" step="0.05" value="0.2" aria-describedby="gebuehren-tipp">
+        <p id="gebuehren-tipp" class="feldhilfe">Vergleiche 0,20 % und 1 % Jahreskosten.</p>
+      </div>
+      <noscript><p class="anm">Das Depot kostet hier 0,20 % im Jahr.</p></noscript>
+      <p class="zinsvorteil" aria-live="polite" aria-atomic="true">Du brauchst <b id="zins-differenz">1,00 Prozentpunkt</b> weniger Rendite pro Jahr.</p>
+      <p class="anm">Der Sparplan kostet immer 0,20 % im Jahr. Wir rechnen mit 2,5 % Inflation und 15 % Steuer auf die spätere Depotauszahlung.</p>
+    </figure>
+    <figure class="gebuehrenbild">
+      <figcaption>Wie viel fressen die Kosten auf?
+        <span>Beispiel mit 6 % Rendite pro Jahr vor Kosten und Steuern</span>
+      </figcaption>
+      <div class="gebuehrenanteil">
+        <div class="zulage-pizza" aria-hidden="true">
+          <svg class="pz" viewBox="0 0 112 112"><use href="#pizza" width="112" height="112"/></svg>
+        </div>
+        <p>Von 10 € Zulagenwert bleiben rechnerisch <b id="zulage-rest">8,28 €</b></p>
+      </div>
+      <p class="anm">Bis zur Rente sind die Zulagen samt Erträgen <b id="zulage-pizzen">2.035</b> Pizzen wert. Gebühren auf das gesamte Depot und entgangene Erträge kosten dich <b id="kosten-pizzen">351 Pizzen</b>, also <b id="kosten-anteil">17 %</b> davon. Alle Werte in heutiger Kaufkraft vor Steuer.</p>
+    </figure>
+  </div>
   <div class="lesespalte">
-    <p>Die Tabelle zeigt, welche Rendite du pro Jahr mindestens brauchst, damit nach Steuer so viel Kaufkraft übrig bleibt, wie du eingezahlt hast (150 € im Monat, 30 Jahre, 2,5 % Inflation). Mit Zulage liegt die Hürde sogar <b>unter der Inflation</b>.</p>
-    <p>Umgerechnet wirkt die Zulage über 30 Jahre wie <b>knapp 1,4 Prozentpunkte</b> zusätzliche Rendite pro Jahr. Bis zur Rente sind deine Zulagen samt Erträgen rund <b data-wert="zulagewert">2.000</b> Pizzen wert. Die Zulage ist bei allen Anbietern gleich hoch, die Kosten sind es nicht: 1 % Kosten im Jahr kosten dich über 30 Jahre rund <b data-wert="kosten1">1.600</b> Pizzen, also <b data-wert="anteil1">79 %</b> davon. Deshalb lohnt der <a href="#anbieter">Vergleich</a>.</p>
-    <p>Ganz geschenkt ist die Zulage nicht: Was du im Alter auszahlst, musst du versteuern. Der Rechner berücksichtigt das mit deinem geschätzten Steuersatz im Alter.</p>
+    <p><b>Warum reicht weniger Rendite?</b> Zu deinen 1.800 € im Jahr kommen im Beispiel <b class="marker">540 € vom Staat</b>. Diesen Teil müssen deine Anlagen nicht erwirtschaften. Du kannst deshalb eine Mischung wählen, die weniger schwankt. Bei gleicher Mischung schwanken die Kurse wie zuvor.</p>
+    <p><b>Warum zählen die Kosten?</b> Jedes Jahr zieht der Anbieter Gebühren vom gesamten Depot ab. Auf dieses Geld bekommst du künftig auch keine Erträge mehr. Je höher die Gebühren, desto mehr Rendite brauchst du wieder für dein Ziel.</p>
+    <p>Die Zulage hängt von deinen Beiträgen und deiner Situation ab. Die Kosten hängen vom Anbieter ab. Im <a href="#anbieter">Vergleich</a> siehst du, wie viele Pizzen dich die Gebühren kosten.</p>
   </div>
   <details class="studi">
-    <summary>Für Studierende: die Zulage als Rendite</summary>
+    <summary>Für Studierende · Zulage, Kosten und Rendite</summary>
     <div>
-      <p>Gesucht ist die Rendite <var>r</var>′, mit der ein Sparplan ohne Zulage denselben Endwert erreicht wie der Sparplan mit Zulage bei Rendite <var>r</var> = 5 %. Mit vorschüssigem Beitrag <var>b</var> und Zulage <var>z</var> zum Jahresende:</p>
+      <p><b>Kaufkraft halten.</b> Wir suchen für beide Sparpläne die jährliche Bruttorendite, bei der der reale Endwert nach Steuer den realen Eigenbeiträgen entspricht. Der Regler verändert nur die Kosten des geförderten Depots. Beim freien Sparplan besteuern wir die Gewinne wie im <a href="#rechner">Rechner</a>. Die Differenz enthält also auch den Effekt der unterschiedlichen Besteuerung.</p>
+      <p><b>Kosten vergleichen.</b> Für die Pizza rechnen wir mit 75 % Aktien und 25 % Anleihen. Bei 6 % jährlicher Bruttorendite vergleichen wir den Depotwert vor Steuer mit und ohne Gebühren. Als Bezugsgröße dient der Endwert der Zulagen ohne Gebühren. Die Kosten fallen auf das gesamte Guthaben an.</p>
+      <p><b>Die Zulage als Rendite.</b> Wie viel mehr Rendite braucht ein Sparplan ohne Zulage für denselben Endwert wie ein geförderter Sparplan mit <var>r</var> = 5 %? Hier lassen wir Kosten und Steuern weg. Für den Beitrag <var>b</var> zu Jahresbeginn und die Zulage <var>z</var> am Jahresende gilt</p>
       <p class="formel"><var>V</var><sub>t</sub> = (<var>V</var><sub>t−1</sub> + <var>b</var>)(1 + <var>r</var>) + <var>z</var></p>
-      <p><var>r</var>′ − <var>r</var> ist der Renditeaufschlag. Er wird per Intervallhalbierung gelöst, wie ein interner Zinsfuß. Über 30 Jahre ergibt das etwa 1,4 Prozentpunkte, über 10 Jahre etwa 4,4, weil die Zulage bei kurzer Laufzeit einen größeren Teil des Endwerts ausmacht.</p>
+      <p>Die gesuchte Rendite ohne Zulage nennen wir <var>r</var>′. Die Differenz <var>r</var>′ − <var>r</var> ist der Renditeaufschlag. Er wird per Intervallhalbierung gelöst, wie ein interner Zinsfuß. Über 30 Jahre ergibt das etwa 1,4 Prozentpunkte, über 10 Jahre etwa 4,4, weil die Zulage bei kurzer Laufzeit einen größeren Teil des Endwerts ausmacht.</p>
       <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc), Investitionsrechnung (interner Zinsfuß).</p>
     </div>
   </details>

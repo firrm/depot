@@ -7,6 +7,7 @@ import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegebe
 import { zeichneBand } from './grafik.js';
 import { starteKonsum } from './konsum.js';
 import { starteRisiko } from './risiko.js';
+import { starteZulage } from './zulage.js';
 
 const START_JAHR = 2027;
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
@@ -290,18 +291,6 @@ async function ladeAnbieter() {
   }
 }
 
-function fuelleHuerde() {
-  const h = noetigeRendite(VORGABEN);
-  const teuer = noetigeRendite({ ...VORGABEN, kosten: 0.01 });
-  const werte = { ohne: h.ohne, mit: h.mit, teuer: teuer.mit };
-  for (const [k, v] of Object.entries(werte)) $(`[data-wert="${k}"]`).textContent = prozent(v);
-  const wert = zulageWertReal(VORGABEN) / PIZZA;
-  const kosten = kostenUeberLaufzeit({ kosten_dauerhaft: 0.01, aktion: null }, VORGABEN).pizzen;
-  $('[data-wert="zulagewert"]').textContent = zahl.format(Math.round(wert / 100) * 100);
-  $('[data-wert="kosten1"]').textContent = zahl.format(Math.round(kosten / 100) * 100);
-  $('[data-wert="anteil1"]').textContent = `${zahl.format(Math.round((kosten / wert) * 100))} %`;
-}
-
 function starteNavigation() {
   const links = $$('.kapitel a');
   const seiten = $$('.seite');
@@ -366,7 +355,7 @@ new ResizeObserver(() => { if (letzteGrafik) zeichneBand($('#grafik'), ...letzte
 
 zeigeKinderjahre();
 zeigeRegler();
-fuelleHuerde();
+starteZulage();
 rechne();
 starteNavigation();
 ladeAnbieter();
