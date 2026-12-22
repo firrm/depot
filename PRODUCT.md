@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-delegated: statisches HTML/CSS/Vanilla-JS (ES-Module) unter `vorsorgedepot/`, ausgeliefert über GitHub Pages (firrm.github.io, Jekyll-Legacy-Build reicht den Ordner ohne Front Matter durch). Kein Build-Schritt, keine Laufzeit-CDNs.
+delegated: statisches HTML/CSS/Vanilla-JS (ES-Module) im Stammverzeichnis von `firrm/depot`. GitHub Pages veröffentlicht die Seite unter https://firrm.github.io/depot/. Kein lokaler Build-Schritt, keine Laufzeit-CDNs.
 
 ## Users
 
