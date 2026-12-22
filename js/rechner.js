@@ -1,4 +1,4 @@
-import { PIZZA, renteEuroProMonat } from './modell.js';
+import { PIZZA, renteEuroProMonat, zulageImJahr } from './modell.js';
 import { GEHALT, RENTE } from './konsum.js';
 import { zulage } from './foerderung.js';
 
@@ -16,6 +16,17 @@ export function auszahlungsjahr(jahre) {
 export function foerderungImStartjahr(e) {
   const jahr = zulage({ eigenbeitrag: e.sparrateMonat * 12, kinder: e.kinder, bonus: e.unter25 });
   return { ...jahr, monatlich: (jahr.grund + jahr.kind) / 12 };
+}
+
+export function zulagenwechsel(e) {
+  if (!foerderungImStartjahr(e).kind) return [];
+  return [...new Set(e.kinderJahre)]
+    .filter(jahre => jahre < e.jahre)
+    .sort((a, b) => a - b)
+    .map(jahre => ({
+      jahr: START_JAHR + jahre,
+      monatlich: zulageImJahr(e, jahre + 1) / 12,
+    }));
 }
 
 export function monatsband({ p10, p90 }) {

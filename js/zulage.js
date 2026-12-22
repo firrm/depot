@@ -1,27 +1,30 @@
 import { satz } from './kostenanzeige.js';
-import { VORGABEN, PIZZA, noetigeRendite, zulageWertReal } from './modell.js';
+import { VORGABEN, PIZZA, noetigeRendite, portfolio, zulageWertReal } from './modell.js';
 import { kostenUeberLaufzeit, kostenplan } from './anbieter.js';
 
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
 const dezimal = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const prozent = wert => dezimal.format(wert * 100) + ' %';
 
-export function foerdervergleich(kosten, aktion = null) {
+export function foerdervergleich(kosten, aktion = null, aktienquote = VORGABEN.aktienquote) {
   const anbieter = { kosten_dauerhaft: kosten, aktion };
-  const { ohne, mit } = noetigeRendite({ ...VORGABEN, kostenJahr: kostenplan(anbieter) });
-  const zulagePizzen = zulageWertReal(VORGABEN) / PIZZA;
-  const kostenPizzen = kostenUeberLaufzeit(anbieter, VORGABEN).pizzen;
+  const beispiel = { ...VORGABEN, aktienquote };
+  const { ohne, mit } = noetigeRendite({ ...beispiel, kostenJahr: kostenplan(anbieter) });
+  const zulagePizzen = zulageWertReal(beispiel) / PIZZA;
+  const kostenPizzen = kostenUeberLaufzeit(anbieter, beispiel).pizzen;
   return { ohne, mit, zulagePizzen, kostenPizzen, kostenanteil: kostenPizzen / zulagePizzen };
 }
 
-export function zeigeZulage(kosten, anbieter) {
+export function zeigeZulage({ kosten, aktienquote }, anbieter) {
   const bild = document.querySelector('.foerdervergleich');
   const regler = bild.querySelector('#gebuehren');
   const text = (id, wert) => { bild.querySelector('#' + id).textContent = wert; };
 
   regler.value = String(kosten * 100);
   const anzeige = satz(kosten);
-  const { ohne, mit, zulagePizzen, kostenPizzen, kostenanteil } = foerdervergleich(kosten, anbieter?.aktion);
+  const { ohne, mit, zulagePizzen, kostenPizzen, kostenanteil } = foerdervergleich(kosten, anbieter?.aktion, aktienquote);
+  text('beispiel-quote', zahl.format(aktienquote * 100) + ' % Aktien');
+  text('beispiel-rendite', prozent(portfolio(aktienquote).mu) + ' erwartete Jahresrendite vor Kosten und Steuern');
   const vorteil = dezimal.format((ohne - mit) * 100);
   regler.style.setProperty('--fuell', regler.valueAsNumber / regler.max * 100 + '%');
   regler.setAttribute('aria-valuetext', anzeige);

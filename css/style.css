@@ -625,7 +625,6 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   .monatsblick p:first-child b { font-size: 1.25rem; color: var(--gelb); }
   .monatsblick p:last-child { font-size: .875rem; }
   .monatsblick span { margin-left: auto; }
-  #monatsband { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .parameter :is(input, select, button, summary, a) { scroll-margin-block: 7rem 2rem; }
 }
 .ratenskala { position: relative; padding-block: 2.75rem; margin-block: .35rem; container-type: inline-size; }
@@ -669,6 +668,8 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   .ratenwahl [data-rate="150"] b { width: 2.45rem; }
 }
 .foerderung { margin-top: .2rem; }
+#grund-info { flex-wrap: wrap; gap: .15rem .5rem; }
+#grundbetrag { margin-left: auto; font-size: .9375rem; }
 .foerderung strong { font: 700 1rem var(--zahl); background: #ffe4a2; padding-inline: .35rem; }
 #zusatzfoerderung { margin-top: .25rem; font-size: .9375rem; font-weight: 500; }
 .laufzeit-kopf { flex-wrap: wrap; row-gap: .1rem; }
@@ -684,8 +685,20 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   margin-top: -.25rem;
 }
 #risiko-info { margin-top: .65rem; font-weight: 650; color: var(--tinte); }
-#monatsband { margin-top: .55rem; text-wrap: balance; }
-#monatsband b { color: var(--tinte); font-size: 1.06rem; }
+#monatsband, .kapital {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .5rem;
+  margin-top: .5rem;
+}
+#monatsband span { font-size: 1.125rem; }
+#monatsband b, .kapital b { white-space: nowrap; }
+.kapital { border-top: 1px solid var(--linie); padding-top: .5rem; }
+#nettovergleich { text-wrap: pretty; }
+#nettovergleich b { white-space: nowrap; }
+#jahreswechsel { margin-top: .15rem; }
 #annahmen[open] #annahmen-kurz { display: none; }
 .restjahre { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; }
 .restjahre select { grid-area: 1 / 2 / 3; }
@@ -700,8 +713,6 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .auszahlung strong { font-size: 2.75rem; letter-spacing: -.035em; font-weight: 800; }
 .auszahlplan { font-weight: 560; line-height: 1.35; margin-top: .4rem; text-wrap: balance; }
 .bilanz .einheit { text-wrap: balance; }
-.kapital { margin-top: .65rem; }
-.kapital b { white-space: nowrap; }
 #kostenquelle { margin-top: .5rem; font-weight: 700; color: var(--violett); }
 .szenarien { border-top: 2px solid; padding-top: 1.25rem; }
 .szenarien h3 { font-size: 1.375rem; letter-spacing: -.02em; margin-bottom: .35rem; }
@@ -815,7 +826,8 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   .tagesbild .stufenwahl { flex: 1 0 100%; margin-top: .45rem; }
   .tagesbild .titel { font-size: 1.1rem; }
   .tagesbild .fazit { font-size: 1rem; }
-  .tagesbild .phase { font-size: 17px; }
+  .tagesbild .phase, .tagesbild .pfeil, .tagesbild .heute { font-size: 21px; }
+  .tagesbild #phasenbalken text:not(.wert, .pfeil) { font-size: 19px; }
 }
 @media (max-width: 35rem) {
   #rechner { gap: .8rem; padding-top: .9rem; }
@@ -823,6 +835,8 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   .rechner { gap: .85rem; }
   .auszahlung strong { font-size: 2.15rem; }
   .auszahlplan { font-size: .9375rem; }
+  #monatsband { font-size: .9375rem; line-height: 1.35; }
+  #monatsband span { flex-basis: 100%; }
   .ergebnistabelle td { font-size: .94rem; }
 }
 @media (max-width: 23rem) {
@@ -891,6 +905,8 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .vergleichsbasis a { margin-left: .5rem; }
 #zum-minimum { border: 0; background: transparent; padding: 0; color: var(--blau); text-decoration: underline; min-height: 2.75rem; }
 .vergleich .quelle { max-width: 72ch; }
+.a-hinweis a { display: inline-block; padding-block: .2rem; }
+#quellen { scroll-margin-top: 1rem; }
 .vergleich h3 { font-size: 1.125rem; }
 .vergleich .quellenliste { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: .25rem 0 0; padding: 0; font-size: 1rem; }
 .quellenliste a { display: inline-block; padding-block: .62rem; }
