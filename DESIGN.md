@@ -220,7 +220,7 @@ Der nächste Schritt ist ein dunkler Link mit heller Schrift, bei Hover blau. De
 
 Blau zeigt heutigen Konsum und Rente. Eine gestrichelte Kontur zeigt den Verzicht, Gelb die spätere Anlage. Bei „Mit Sparen“ zeichnet sich der Pfeil in 550 ms. Nach 200 ms blendet die Grafik den Ertrag über 350 ms ein. Bei reduzierter Bewegung steht das Ergebnis sofort da.
 
-„Selbst testen“ öffnet Sparbetrag und Rendite. Der Zeitregler verschiebt den gelben Punkt auf der blauen Kurve und aktualisiert den Ergebnissatz. Im Inflationsbeispiel entspricht die Fläche jeder Pizza der verbleibenden Kaufkraft.
+„Selbst testen“ öffnet Sparbetrag und Rendite. Der Zeitregler verschiebt den gelben Punkt auf der blauen Kurve und aktualisiert den Ergebnissatz. Im Inflationsbeispiel bleibt der Durchmesser gleich. Die sichtbaren Pizzastücke zeigen die verbleibende Kaufkraft. Eine gestrichelte Kontur markiert die fehlenden Stücke.
 
 ### Eingaben
 
