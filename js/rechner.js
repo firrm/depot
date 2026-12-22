@@ -33,3 +33,15 @@ export function pizzamengen(sparrate, auszahlung) {
   const anzahl = euro => euro / (PIZZA * faktor);
   return { faktor, heute: anzahl(sparrate), morgen: anzahl(auszahlung) };
 }
+
+export function szenario(r, q) {
+  const rang = { p10: 10, p50: 50, p90: 90 }[q];
+  const netto = r.ende.mit[q];
+  return {
+    rang, netto,
+    brutto: r.band.mit[q].at(-1),
+    differenz: netto - r.ende.ohne[q],
+    monat: renteEuroProMonat(netto),
+    hoehe: netto / (r.sortiertMit.at(-1) || 1),
+  };
+}

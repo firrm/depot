@@ -245,6 +245,10 @@ Der Risikoregler rastet bei fünf Aktienanteilen ein. Über der Farbspur steht d
 
 Unter der Kurve vergleicht die Pizzagrafik den monatlichen Eigenbeitrag mit der mittleren Nettoauszahlung. „Heute“ bezeichnet wie in Kapitel 1 die Ansparphase, „Morgen“ die Auszahlungsphase. Beide Seiten nutzen denselben Maßstab. Ab mehr als 40 Pizzen gibt die Legende an, wie viele Pizzen ein Symbol darstellt. Die Mengen stehen zusätzlich als Zahlen unter der Grafik.
 
+Die Szenarien ordnen 2.000 simulierte Depotwerte nach Steuer von klein nach groß. Jedes der zehn Felder umfasst 200 Ergebnisse. Die Höhe zeigt das Kapital, die horizontale Position den Rang. Der gelbe Punkt markiert die Auswahl. Die Anteile unterhalb und oberhalb der Auswahl stehen in Prozent unter der Grafik.
+
+„Schlecht“, „Mittel“ und „Gut“ wechseln zwischen dem 10., 50. und 90. Perzentil. Die Auswahl aktualisiert die Monatszahlung im Szenario, den Übergang von brutto zu netto und den Vergleich mit dem Sparplan ohne Zulage. Die gewählte Spalte erscheint hellgelb. Die Hauptauszahlung über der Depotkurve zeigt weiterhin den mittleren Verlauf.
+
 Die Tabelle zeigt die Kaufkraft bei Rentenbeginn nach Steuer. Unter „schlecht“, „mittel“ und „gut“ stehen das 10., 50. und 90. Perzentil. Die Depotzeile liegt auf Hellblau. Liegt der Wert unter den realen Einzahlungen, ergänzt der Rechner die Zahl um „Verlust“.
 
 Der Verlauf zeigt reale Werte vor Steuer. Die blaue Linie zeigt den Median des Vorsorgedepots. Die gestrichelte violette Linie zeigt den Median des Sparplans ohne Zulage. Ihre Bänder reichen vom 10. bis zum 90. Perzentil (16 % und 13 % Deckkraft). Die gepunktete Linie in Tinte zeigt die eigenen Einzahlungen. Legende und Textalternative ergänzen die Grafik.

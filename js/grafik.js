@@ -58,3 +58,23 @@ export function zeichneBand(svg, band, { startJahr = 2027, eingezahlt = [] } = {
   svg.append(el('path', { class: 'linie-ohne', d: linie(band.ohne.p50) }));
   svg.append(el('path', { class: 'linie-mit', d: linie(band.mit.p50) }));
 }
+
+// Jeder Abschnitt umfasst ein Zehntel
+export function zeichneVerteilung(svg, werte) {
+  const max = werte.at(-1) || 1;
+  svg.setAttribute('viewBox', `0 0 ${werte.length} 100`);
+  svg.replaceChildren();
+  for (let i = 0; i < 10; i++) {
+    const start = Math.floor(i * werte.length / 10);
+    const ende = Math.floor((i + 1) * werte.length / 10);
+    let d = `M${start} 100`;
+    for (let j = start; j < ende; j++) {
+      d += `V${(100 - 100 * werte[j] / max).toFixed(3)}h1`;
+    }
+    svg.append(el('path', { d: d + 'V100Z' }));
+  }
+  for (let i = 1; i < 10; i++) {
+    const x = i * werte.length / 10;
+    svg.append(el('line', { x1: x, x2: x, y1: 0, y2: 100, 'vector-effect': 'non-scaling-stroke' }));
+  }
+}

@@ -4,10 +4,10 @@ import {
 } from './modell.js';
 import { FOERDERUNG } from './foerderung.js';
 import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegeben, bestaetigte, maskiere } from './anbieter.js';
-import { zeichneBand } from './grafik.js';
+import { zeichneBand, zeichneVerteilung } from './grafik.js';
 import { starteKonsum } from './konsum.js';
 import { starteRisiko } from './risiko.js';
-import { START_JAHR, auszahlungsjahr, monatsband, foerderungImStartjahr, kinderdauer, pizzaVergleich, pizzamengen } from './rechner.js';
+import { START_JAHR, auszahlungsjahr, monatsband, szenario, foerderungImStartjahr, kinderdauer, pizzaVergleich, pizzamengen } from './rechner.js';
 import { starteZulage } from './zulage.js';
 
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
@@ -25,7 +25,7 @@ const form = $('#eingaben');
 
 let anbieterDaten = null;
 let gewaehlt = null;
-let letzteGrafik = null;
+let letzteSimulation = null;
 
 function zeigeKinderjahre() {
   const anzahl = Number(form.elements.kinder.value);
@@ -109,6 +109,11 @@ function eingezahltVerlauf(jahreswerte) {
   const reihe = [0];
   for (const jahr of jahreswerte) reihe.push(reihe.at(-1) + jahr.beitragReal);
   return reihe;
+}
+
+function zeigeBand(r) {
+  const eingezahlt = eingezahltVerlauf(r.jahreswerte);
+  zeichneBand($('#grafik'), r.band, { startJahr: START_JAHR, eingezahlt });
 }
 
 function zeigeAuszug(e, r) {
@@ -210,21 +215,47 @@ function zeigeKonsumvergleich(e, monatsrate) {
 function zeigeAuszahlung(e, r) {
   const netto = r.ende.mit.p50;
   const monatsrate = renteEuroProMonat(netto);
-  const unterschied = netto - r.ende.ohne.p50;
   const band = monatsband(r.ende.mit);
   setze('unten', geld.format(band.unten));
   setze('oben', geld.format(band.oben));
   setze('rente', geld.format(monatsrate));
   zeigeKonsumvergleich(e, monatsrate);
   setze('kapital', euro(netto));
-  setze('brutto', euro(r.band.mit.p50.at(-1)));
   setze('eingezahlt', euro(r.eingezahltReal));
-  setze('differenz', Math.abs(unterschied) < 0.5
-    ? 'Beide Sparpläne ergeben im mittleren Verlauf gleich viel.'
-    : `Mit dem Depot bleiben dir im mittleren Verlauf <b>${euro(Math.abs(unterschied))} ${unterschied > 0 ? 'mehr' : 'weniger'}</b> als mit dem Sparplan ohne Zulage.`);
   const status = $('#rechner-status');
   const meldung = `${euro(e.sparrateMonat)} Sparrate, ${monatsbetrag(foerderungImStartjahr(e).monatlich)} monatliche Zulage, ${geld.format(monatsrate)} monatlich nach Steuer im mittleren Verlauf.`;
   if (status.textContent !== meldung) status.textContent = meldung;
+}
+
+function zeigeSzenario(r, ansagen = false) {
+  const q = form.elements.szenario.value;
+  const { rang, netto, brutto, differenz, monat, hoehe } = szenario(r, q);
+  const bild = $('.rangbild');
+  bild.style.setProperty('--rang', rang + '%');
+  bild.style.setProperty('--hoehe', hoehe * 100 + '%');
+  $$('#verteilung path').forEach((teil, i) => teil.classList.toggle('darunter', i < rang / 10));
+  $('#darunter').textContent = rang + ' % darunter';
+  $('#darueber').textContent = (100 - rang) + ' % darüber';
+  setze('szenariowert', euro(netto));
+  setze('brutto', euro(brutto));
+
+  const erklaerung = {
+    p10: 'Etwa 1 von 10 Ergebnissen liegt noch niedriger.',
+    p50: 'Die Hälfte der Ergebnisse liegt darunter, die andere Hälfte darüber.',
+    p90: 'Etwa 1 von 10 Ergebnissen liegt noch höher.',
+  }[q];
+  const beschreibung = { p10: 'schlechten', p50: 'mittleren', p90: 'guten' }[q];
+  const satz = `Im ${beschreibung} Verlauf bekommst du <b>${geld.format(monat)} pro Monat</b>.`;
+  $('#rangtext').innerHTML = erklaerung + ' ' + satz;
+  if (ansagen) $('#rechner-status').textContent = `${euro(netto)} nach Steuer. ${$('#rangtext').textContent}`;
+
+  const spalte = ['p10', 'p50', 'p90'].indexOf(q) + 1;
+  for (const zeile of $$('.ergebnistabelle tr')) {
+    [...zeile.cells].forEach((zelle, i) => zelle.classList.toggle('auswahl', i === spalte));
+  }
+  setze('differenz', Math.abs(differenz) < 0.5
+    ? `Im ${beschreibung} Verlauf ergeben beide Sparpläne gleich viel.`
+    : `Im ${beschreibung} Verlauf bringt das Depot <b>${euro(Math.abs(differenz))} ${differenz > 0 ? 'mehr' : 'weniger'}</b> als der Sparplan ohne Zulage.`);
 }
 
 function rechne() {
@@ -243,7 +274,10 @@ function rechne() {
       zelle.classList.toggle('rot', wert < r.eingezahltReal);
     }
   }
+  letzteSimulation = r;
   zeigeAuszahlung(e, r);
+  zeichneVerteilung($('#verteilung'), r.sortiertMit);
+  zeigeSzenario(r);
 
   const huerde = noetigeRendite(e);
   setze('zulage', r.zulageSumme > 0
@@ -257,9 +291,7 @@ function rechne() {
   setze('zulagerendite', `+${(aufschlag * 100).toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} <span class="wort">Prozentpunkte</span><small>Rendite pro Jahr, vor Kosten und Steuer</small>`);
   zeigeAuszug(e, r);
 
-  const eingezahlt = eingezahltVerlauf(r.jahreswerte);
-  letzteGrafik = [r.band, { startJahr: START_JAHR, eingezahlt }];
-  zeichneBand($('#grafik'), ...letzteGrafik);
+  zeigeBand(r);
   $('#grafik-text').textContent = `Mittlerer Verlauf vor Steuer Ende ${START_JAHR - 1 + e.jahre}. Vorsorgedepot ${euro(r.band.mit.p50.at(-1))}, `
     + `Sparplan ohne Zulage ${euro(r.band.ohne.p50.at(-1))}. Eingezahlt in heutiger Kaufkraft ${euro(r.eingezahltReal)}.`;
   $('#kostenquelle').hidden = !gewaehlt;
@@ -437,6 +469,10 @@ function starteNavigation() {
 
 let warte;
 form.addEventListener('input', (ereignis) => {
+  if (ereignis.target.name === 'szenario') {
+    zeigeSzenario(letzteSimulation, true);
+    return;
+  }
   if (ereignis.target.name === 'kinder') zeigeKinderjahre();
   if (ereignis.target.name === 'kosten') gewaehlt = null;
   zeigeRegler();
@@ -469,7 +505,7 @@ $('#beispiel-reset').addEventListener('click', () => {
 $('#beispiel-reset').hidden = false;
 
 // Grafik bei Breitenwechsel neu zeichnen
-new ResizeObserver(() => { if (letzteGrafik) zeichneBand($('#grafik'), ...letzteGrafik); }).observe($('#grafik'));
+new ResizeObserver(() => { if (letzteSimulation) zeigeBand(letzteSimulation); }).observe($('#grafik'));
 
 zeigeKinderjahre();
 zeigeRegler();

@@ -66,9 +66,8 @@ function quantil(sortiert, q) {
   return sortiert[Math.floor(q * (sortiert.length - 1))];
 }
 
-function quantile(werte) {
-  const s = Float64Array.from(werte).sort();
-  return { p10: quantil(s, 0.1), p50: quantil(s, 0.5), p90: quantil(s, 0.9) };
+function quantile(sortiert) {
+  return { p10: quantil(sortiert, 0.1), p50: quantil(sortiert, 0.5), p90: quantil(sortiert, 0.9) };
 }
 
 // Monte-Carlo über alle Pfade
@@ -109,7 +108,7 @@ export function simuliere(eingabe) {
   const band = { mit: { p10: [], p50: [], p90: [] }, ohne: { p10: [], p50: [], p90: [] } };
   for (let t = 0; t <= T; t++) {
     for (const [ziel, werte] of [[band.mit, bandMit[t]], [band.ohne, bandOhne[t]]]) {
-      const q = quantile(werte);
+      const q = quantile(werte.sort());
       ziel.p10.push(q.p10); ziel.p50.push(q.p50); ziel.p90.push(q.p90);
     }
   }
@@ -120,7 +119,8 @@ export function simuliere(eingabe) {
     zulageReal += jahr.zulageReal;
     eingezahltReal += jahr.beitragReal;
   }
-  return { band, ende: { mit: quantile(endeMit), ohne: quantile(endeOhne) },
+  endeMit.sort();
+  return { band, sortiertMit: endeMit, ende: { mit: quantile(endeMit), ohne: quantile(endeOhne.sort()) },
     jahreswerte, eingezahltReal, zulageSumme, zulageReal };
 }
 

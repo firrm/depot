@@ -495,7 +495,7 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
   .ergebnistabelle th:first-child { grid-column: 1 / -1; }
   .ergebnistabelle thead th:first-child { display: none; }
   .ergebnistabelle tbody th { border: 0; padding-bottom: 0; font-weight: 700; }
-  .ergebnistabelle td { font-size: 1.125rem; }
+  .ergebnistabelle :is(td, th:not(:first-child)) { text-align: center; }
 }
 
 /* Eingaben */
@@ -654,7 +654,65 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .szenarien { border-top: 2px solid; padding-top: 1.25rem; }
 .szenarien h3 { font-size: 1.375rem; letter-spacing: -.02em; margin-bottom: .35rem; }
 .szenarien :is(.steuerbruecke, .differenz, .einheit) { margin-top: .8rem; }
+.szenariowahl { margin-block: 1rem; }
+.verteilung figcaption { margin: 0; font-size: 1rem; }
+.verteilung figcaption span { text-wrap: pretty; }
+.rangbild {
+  position: relative;
+  height: clamp(8.5rem, 27vw, 11rem);
+  margin-top: .5rem;
+  border-bottom: 2px solid;
+}
+#verteilung {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 75%;
+  background: linear-gradient(to right, #dce4ff var(--rang), var(--hell) 0);
+}
+#verteilung path { fill: #b7c5f8; }
+#verteilung path.darunter { fill: var(--blau); }
+#verteilung line { stroke: var(--papier); stroke-width: 3; }
+.ranglinie {
+  position: absolute;
+  left: var(--rang);
+  top: 2rem;
+  bottom: calc(.75 * var(--hoehe));
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--tinte);
+}
+.ranglinie::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: .8rem;
+  height: .8rem;
+  border: 3px solid var(--tinte);
+  background: var(--gelb);
+  border-radius: 50%;
+}
+.rangbetrag {
+  position: absolute;
+  left: var(--rang);
+  transform: translateX(calc(0% - var(--rang)));
+  padding-inline: .35rem;
+  background: #ffe4a2;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+.anteile { display: flex; justify-content: space-between; font-weight: 620; font-size: .9375rem; margin-block: .4rem .8rem; }
+#darunter { color: var(--blau); }
+#rangtext, .szenarien .differenz { text-wrap: pretty; }
+.ergebnistabelle { margin-top: .55rem; }
 .ergebnistabelle td { white-space: nowrap; }
+.ergebnistabelle .auswahl { background: #ffe4a2; font-weight: 740; }
+@media (prefers-reduced-motion: no-preference) {
+  .ranglinie, .rangbetrag { transition: left .32s ease-out, bottom .32s ease-out, transform .32s ease-out; }
+  #verteilung path { transition: fill .25s ease-out; }
+}
 .ergebnistabelle .rot small { color: inherit; font-weight: 600; }
 .kennzahlen { margin-bottom: 1.25rem; }
 .kennzahlen dd { font-size: 1.25rem; text-align: right; font-weight: 740; }

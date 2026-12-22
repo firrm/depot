@@ -6,20 +6,20 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
-    "./js/rechner.js": "./js/rechner.js?v=3",
-    "./js/grafik.js": "./js/grafik.js?v=3",
+    "./js/rechner.js": "./js/rechner.js?v=4",
+    "./js/grafik.js": "./js/grafik.js?v=4",
     "./js/konsum.js": "./js/konsum.js?v=5",
-    "./js/modell.js": "./js/modell.js?v=3",
+    "./js/modell.js": "./js/modell.js?v=4",
     "./js/anbieter.js": "./js/anbieter.js?v=2"
   }
 }
 </script>
-<script type="module" src="js/app.js?v=9"></script>
+<script type="module" src="js/app.js?v=10"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -600,10 +600,32 @@
           <p class="anm">Heute verzichtest du auf Konsum. Morgen ergänzt die Auszahlung deine Rente. Du siehst den mittleren Verlauf nach Steuer.</p>
         </figure>
       </div>
-      <div class="szenarien">
-        <h3>Bei Rentenbeginn nach Steuer</h3>
-        <p class="feldhilfe">Alle Beträge in heutiger Kaufkraft</p>
-        <p class="steuerbruecke">Im mittleren Verlauf bleiben von <b data-e="brutto">–</b> vor Steuer <b data-e="kapital">–</b> im Vorsorgedepot.</p>
+      <section class="szenarien" id="szenarien" aria-labelledby="szenarien-t">
+        <h3 id="szenarien-t">Bei Rentenbeginn nach Steuer</h3>
+        <p class="feldhilfe">Kapital in heutiger Kaufkraft</p>
+        <fieldset class="feld szenariowahl">
+          <legend class="unsichtbar">Szenario für den Vergleich wählen</legend>
+          <div class="stufenwahl">
+            <label><input type="radio" name="szenario" value="p10"><span>Schlecht</span></label>
+            <label><input type="radio" name="szenario" value="p50" checked><span>Mittel</span></label>
+            <label><input type="radio" name="szenario" value="p90"><span>Gut</span></label>
+          </div>
+        </fieldset>
+        <figure class="verteilung">
+          <figcaption>2.000 Simulationen für dein Vorsorgedepot
+            <span>Nach Kapital sortiert · 200 Ergebnisse je Abschnitt</span>
+          </figcaption>
+          <div class="rangbild" aria-hidden="true">
+            <svg id="verteilung" preserveAspectRatio="none"></svg>
+            <span class="ranglinie"></span>
+            <b class="rangbetrag" data-e="szenariowert">–</b>
+          </div>
+          <div class="anteile" aria-hidden="true">
+            <span id="darunter"></span><span id="darueber"></span>
+          </div>
+          <p id="rangtext"></p>
+        </figure>
+        <p class="steuerbruecke feldhilfe">Von <b data-e="brutto">–</b> bleiben nach Steuer <b data-e="szenariowert">–</b>.</p>
         <table class="buchung ergebnistabelle">
           <caption class="unsichtbar">Kapital bei Rentenbeginn nach Steuer in heutigen Euro</caption>
           <thead><tr><th scope="col">Anlage</th><th scope="col">schlecht</th><th scope="col">mittel</th><th scope="col">gut</th></tr></thead>
@@ -624,7 +646,7 @@
           </dl>
           <p class="feldhilfe">Beim Depot zählt dein Steuersatz im Alter. Beim Sparplan ohne Zulage besteuern wir die Gewinne. Details findest du unter „Für Studierende“.</p>
         </details>
-      </div>
+      </section>
     </div>
     <p id="rechner-status" role="status" class="unsichtbar" aria-atomic="true"></p>
   </form>

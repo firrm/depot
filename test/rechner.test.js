@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { VORGABEN, simuliere, renteEuroProMonat, rentePizzenProMonat } from '../js/modell.js';
-import { auszahlungsjahr, monatsband, pizzamengen, foerderungImStartjahr, pizzaVergleich, kinderdauer } from '../js/rechner.js';
+import { auszahlungsjahr, monatsband, szenario, pizzamengen, foerderungImStartjahr, pizzaVergleich, kinderdauer } from '../js/rechner.js';
 
 test('Monatsraten treffen Mindestbeitrag, Stufenwechsel und Höchstbetrag', () => {
   for (const [sparrateMonat, grund] of [[5, 0], [10, 60], [25, 150], [30, 180],
@@ -87,5 +87,31 @@ test('Beide Phasen behalten bei großen Beträgen denselben Maßstab', () => {
     assert.ok(heute <= 40 && morgen <= 40);
     assert.ok(Math.abs(heute * faktor - 30) < 1e-8);
     assert.ok(Math.abs(morgen * faktor - auszahlung / 10) < 1e-8);
+  }
+});
+
+test('Die Rangfolge umfasst alle simulierten Nettoergebnisse', () => {
+  const r = simuliere(VORGABEN);
+  assert.equal(r.sortiertMit.length, 2000);
+  assert.ok(r.sortiertMit.every((v, i, a) => !i || a[i - 1] <= v));
+  for (const [q, index] of [['p10', 199], ['p50', 999], ['p90', 1799]]) {
+    const s = szenario(r, q);
+    assert.equal(s.netto, r.sortiertMit[index]);
+    assert.equal(s.rang, (index + 1) / 20);
+    assert.equal(s.hoehe, s.netto / r.sortiertMit.at(-1));
+  }
+});
+
+test('Szenariowechsel vergleicht dieselben Quantile beider Sparpläne', () => {
+  for (const eingabe of [VORGABEN, { jahre: 5, sparrateMonat: 5 },
+    { sparrateMonat: 300, steuerAlter: 0.42, aktienquote: 1, jahre: 45 }]) {
+    const r = simuliere(eingabe);
+    for (const q of ['p10', 'p50', 'p90']) {
+      const s = szenario(r, q);
+      assert.equal(s.brutto, r.band.mit[q].at(-1));
+      assert.equal(s.netto, r.ende.mit[q]);
+      assert.equal(s.monat, renteEuroProMonat(r.ende.mit[q]));
+      assert.equal(s.differenz, r.ende.mit[q] - r.ende.ohne[q]);
+    }
   }
 });
