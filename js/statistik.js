@@ -24,6 +24,15 @@ if (location.origin === 'https://firrm.github.io' &&
   skript.onload = () => {
     zaehleKapitel();
     window.addEventListener('hashchange', zaehleKapitel);
+    let letzteRechnung;
+    window.addEventListener('depot:rechnung', ({ detail }) => {
+      const schluessel = JSON.stringify(detail);
+      if (zuletzt !== '/depot/#rechner' || letzteRechnung === schluessel) return;
+      window.umami?.track(({ website, hostname, title }) => ({
+        website, hostname, title, url: zuletzt, name: 'rechnung', data: detail,
+      }));
+      letzteRechnung = schluessel;
+    });
   };
   document.head.append(skript);
 }

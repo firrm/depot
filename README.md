@@ -16,7 +16,22 @@ Die Projektgeschichte stammt aus [firrm/firrm.github.io bis PR 19](https://githu
 
 ## Besucherstatistik
 
-`js/statistik.js` lädt das selbst gehostete Umami nur auf der veröffentlichten Depotseite. Es zählt die Startseite und jeden Wechsel des sichtbaren Kapitels. Sprünge innerhalb eines Kapitels und Änderungen im Rechner erzeugen keine Aufrufe. Als erste Verweisquelle übermitteln wir höchstens den Ursprung der verweisenden Seite. Browser mit aktiviertem „Do Not Track“ oder Global Privacy Control und lokale Vorschauen bleiben aus der Statistik. Bei blockiertem Umami funktioniert der Rechner unabhängig davon.
+`js/statistik.js` lädt das selbst gehostete Umami nur auf der veröffentlichten Depotseite. Es zählt die Startseite und jeden Wechsel des sichtbaren Kapitels. Sprünge innerhalb eines Kapitels erzeugen keine Aufrufe. Als erste Verweisquelle übermitteln wir höchstens den Ursprung der verweisenden Seite. Browser mit aktiviertem „Do Not Track“ oder Global Privacy Control und lokale Vorschauen bleiben aus der Statistik. Bei blockiertem Umami funktioniert der Rechner unabhängig davon.
+
+### Beispielrechnungen auswerten
+
+Unter „Events“ → „Properties“ zeigt Umami die Merkmale des Ereignisses `rechnung`. Nach einer Änderung der Modellannahmen oder der Anbieterwahl warten wir fünf Sekunden. Eine weitere Änderung startet die Wartezeit neu. Beim Versand muss der Rechner sichtbar sein. Zurücksetzen und Verlassen des Kapitels verwerfen die ausstehende Meldung. Das Laden der Seite, der Szenariowechsel und die Pizzaansicht lösen keine Meldung aus. Direkt aufeinanderfolgende identische Merkmalskombinationen zählen einmal.
+
+| Merkmal | Bedeutung |
+|---|---|
+| `sparrate`, `nettoMonat` | Monatlicher Beitrag in 50-€-Gruppen bis 250+ und mittlere monatliche Nettoauszahlung in heutiger Kaufkraft in 100-€-Gruppen bis 1000+ |
+| `laufzeit`, `kinder` | Sparjahre in Fünfergruppen bis 40+ und Kinderzahl 0, 1 oder 2+ |
+| `steuerHeute`, `steuerAlter` | Zehn-Prozentpunkt-Gruppen bis 40+ |
+| `aktienProzent`, `inflationProzent` | Gewählte Aktienquote und Inflationsannahme in Prozent |
+| `anbieter`, `kostenBasispunkte` | Gewählter Anbieter oder „Eigene Kosten“ und regulärer jährlicher Kostensatz in Basispunkten, ohne fixe Entgelte und Aktionen |
+| `abweichend` | Erfasste Eingaben, die beim Vergleich mit den Startwerten vor der Gruppierung abweichen |
+
+Die Auswertung beschreibt ausprobierte Szenarien. Ein Besuch kann mehrere Rechnungen umfassen. Umami kann Ereignisse einer Sitzung zuordnen. Wir senden keine eigene Nutzerkennung, Kindergeldrestjahre oder Altersangabe. Die Gruppierung erfolgt in `js/rechenklassen.js` im Browser.
 
 ## Anbieter prüfen
 
