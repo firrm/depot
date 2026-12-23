@@ -1,4 +1,4 @@
-import { VORGABEN, PIZZA, portfolio, deterministisch } from './modell.js';
+import { VORGABEN, PIZZA, erwarteteRendite, deterministisch } from './modell.js';
 
 export const TYPEN = ['Neobroker', 'Direktbank', 'Sparkasse', 'Filialbank', 'Robo', 'Fondsgesellschaft', 'Versicherer'];
 const STATUS = ['bestaetigt', 'angekuendigt'];
@@ -71,8 +71,8 @@ export function pruefe(daten) {
 // Kostensatz eines Jahres samt Aktion
 export function kostenplan(anbieter, start = new Date('2027-01-01'), aktienquote = VORGABEN.aktienquote) {
   const { aktion } = anbieter;
-  const dauer = dauerKosten(anbieter, aktienquote);
-  return (t, wert) => {
+  return (t, wert, quote = aktienquote) => {
+    const dauer = dauerKosten(anbieter, quote);
     if (!aktion || aktion.freiwillig) return dauer;
     const jahresBeginn = new Date(Date.UTC(start.getUTCFullYear() + t - 1, 0, 1));
     if (aktion.bis && jahresBeginn > new Date(aktion.bis)) return dauer;
@@ -84,7 +84,7 @@ export function kostenplan(anbieter, start = new Date('2027-01-01'), aktienquote
 // Kosten über die Laufzeit, real
 export function kostenUeberLaufzeit(anbieter, eingabe, start) {
   const e = { ...VORGABEN, ...eingabe, steuerAlter: 0 };
-  const r = portfolio(e.aktienquote).mu;
+  const r = erwarteteRendite;
   const ohne = deterministisch({ ...e, kosten: 0, kostenJahr: undefined }, r, true);
   const mit = deterministisch({ ...e, kostenJahr: kostenplan(anbieter, start, e.aktienquote) }, r, true);
   const euroReal = Math.max(0, ohne - mit) / (1 + e.inflation) ** e.jahre;

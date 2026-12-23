@@ -1,6 +1,6 @@
 import {
   VORGABEN, PIZZA, KINDERJAHRE_VORGABE, simuliere, noetigeRendite, zulageAlsRendite, renteEuroProMonat,
-  zulageWertReal, portfolio,
+  zulageWertReal, portfolio, aktienImJahr, jahresBeitraege,
 } from './modell.js';
 import { satz, kostenbetrag, zulagenanteil, kostenstufen } from './kostenanzeige.js';
 import { FOERDERUNG } from './foerderung.js';
@@ -69,6 +69,11 @@ function leseEingaben() {
     inflation: Number(f.get('inflation')) / 100,
     aktienquote: Number(f.get('aktienquote')),
     steuerAlter: Number(f.get('steuer')) / 100,
+    steuerHeute: Number(f.get('heute')) / 100,
+    bisAlter: Number(f.get('ende')),
+    umschichten: f.has('umschichten'),
+    geldmarkt: f.get('ruhig') === 'geldmarkt',
+    dynamik: f.has('dynamik'),
     kosten: Number(f.get('kosten')) / 100,
     kinder: Number(f.get('kinder')),
     kinderJahre: f.getAll('kinderJahre').map(Number),
@@ -106,13 +111,21 @@ function zeigeRegler() {
   const dauer = gewaehlt && dauerKosten(gewaehlt, Number(form.elements.aktienquote.value));
   if (gewaehlt) form.elements.kosten.value = String(dauer * 100);
   zeigeKostenplan(dauer);
-  const quote = form.elements.aktienquote.valueAsNumber;
-  $('#risiko-info').textContent = `${prozent(quote, 0)} Aktien · ${prozent(1 - quote, 0)} Anleihen`;
+  const e = leseEingaben();
+  const quote = e.aktienquote;
+  $('#pfad').textContent = e.umschichten
+    ? 'Standarddepot · letzte fünf Jahre höchstens 50 % Aktien, letzte zwei höchstens 30 %. Der freie Sparplan behält seine Quote.'
+    : 'Beide Sparpläne behalten die gewählte Aktienquote.';
+  $('#dynamik-info').textContent = e.dynamik
+    ? `Im letzten Sparjahr ${geld.format(jahresBeitraege(e, e.jahre).beitrag / 12)} monatlich, höchstens 570 €.`
+    : 'Die Sparrate bleibt in Euro gleich.';
+  $('#risiko-info').textContent = `${prozent(quote, 0)} Aktien · ${prozent(1 - quote, 0)} ${e.geldmarkt ? 'Geldmarkt' : 'Anleihen'}`;
   const text = {
     aktienquote: (v) => prozent(v, 0),
     sparrate: (v) => `${zahl.format(v)} €`,
     jahre: (v) => `in ${v} Jahren · ${auszahlungsjahr(v)}`,
     inflation: (v) => prozent(v / 100),
+    heute: (v) => `${v} %`,
     steuer: (v) => `${v} %`,
     kosten: (v) => satz(dauer ?? v / 100),
   };
@@ -213,7 +226,7 @@ function zeigeFoerderung(e) {
   if ($('#bonus-hilfe').textContent !== hinweis) $('#bonus-hilfe').textContent = hinweis;
   const alter = konflikt ? 'Laufzeit prüfen' : e.unter25 ? 'Unter 25' : 'Ohne Berufseinsteigerbonus';
   $('#familie-kurz').textContent = `${kinder} · ${alter}`;
-  $('#annahmen-kurz').textContent = `${gewaehlt?.name ?? $('[data-zeige="kosten"]').textContent + ' Kosten'} · ${prozent(e.steuerAlter, 0)} Steuer · ${prozent(e.inflation)} Inflation`;
+  $('#annahmen-kurz').textContent = `${gewaehlt?.name ?? $('[data-zeige="kosten"]').textContent + ' Kosten'} · ${prozent(e.steuerHeute, 0)} heute · ${prozent(e.steuerAlter, 0)} im Alter · ${prozent(e.inflation)} Inflation`;
   for (const select of $$('select[name="kinderJahre"]:enabled', form)) {
     const n = kinderdauer(Number(select.value), e.jahre);
     select.parentElement.querySelector('small').textContent = `Davon zählen ${n} ${n === 1 ? 'Jahr' : 'Jahre'}.`;
@@ -225,15 +238,19 @@ function zeigeKonsumvergleich(e, monatsrate) {
   const mengen = konsumphasen(e.sparrateMonat, monatsrate, tage);
   const zeit = tage === 1 ? 'am Tag' : 'pro Woche';
   zeichnePhasen($('#phasenbild'), mengen, zeit);
-  setze('spardauer', e.jahre + ' Jahre');
+  setze('spardauer', e.jahre + ' Jahren');
   setze('verzicht', monatsbetrag(mengen.sparen) + ' ' + zeit);
   setze('ausgabe', monatsbetrag(mengen.netto) + ' ' + zeit);
 }
 
 function zeigeAuszahlung(e, r) {
   const netto = r.ende.mit.p50;
-  const monatsrate = renteEuroProMonat(netto);
-  const band = monatsband(r.ende.mit);
+  const monatsrate = renteEuroProMonat(netto, e.bisAlter);
+  const band = monatsband(r.ende.mit, e.bisAlter);
+  setze('ende', String(e.bisAlter));
+  setze('dauer', String(e.bisAlter - 67));
+  setze('monate', String(12 * (e.bisAlter - 67)));
+  setze('erstattung', euro(r.erstattungReal));
   setze('unten', geld.format(band.unten));
   setze('oben', geld.format(band.oben));
   setze('rente', geld.format(monatsrate));
@@ -246,14 +263,15 @@ function zeigeAuszahlung(e, r) {
     : `<b>${euro(Math.abs(delta))} ${delta > 0 ? 'mehr' : 'weniger'}</b> als im Sparplan ohne Zulage.`;
   const start = auszahlungsjahr(e.jahre);
   $('#jahreswechsel').textContent = `Stand Ende ${start - 1} · Auszahlung ab ${start}`;
-  const { mu, sigma } = portfolio(e.aktienquote);
-  $('#marktwerte').textContent = `${prozent(e.aktienquote, 0)} Aktien. Erwartete Jahresrendite μ vor Kosten und Steuern ${prozent(mu)}. Jährliche Standardabweichung σ ${prozent(sigma, 2)}.`;
+  const { mu, sigma } = portfolio(e.aktienquote, e);
+  $('#marktwerte').textContent = `${prozent(e.aktienquote, 0)} Aktien als Zielquote, im letzten Sparjahr ${prozent(aktienImJahr(e, e.jahre), 0)}. Erwartete Jahresrendite der Zielmischung μ vor Kosten und Steuern ${prozent(mu)}. Jährliche Standardabweichung σ ${prozent(sigma, 2)}.`;
   setze('eingezahlt', euro(r.eingezahltReal));
   const status = $('#rechner-status');
   const meldung = [
     `${euro(e.sparrateMonat)} Sparrate. Zulage im ersten Jahr umgerechnet ${$('#grundbetrag').textContent}.`,
     $('#zusatzfoerderung').textContent,
-    `Im mittleren Verlauf monatlich ${geld.format(monatsrate)} nach Steuer.`,
+    `Im mittleren Verlauf monatlich ${geld.format(monatsrate)} nach Steuer bis ${e.bisAlter}.`,
+    `Zusätzliche Steuererstattung über die Sparzeit ${euro(r.erstattungReal)}.`,
     `Kapital bei Rentenbeginn ${euro(netto)}. ${vergleich.textContent}`,
   ].join(' ');
   if (status.textContent !== meldung) status.textContent = meldung;
@@ -277,8 +295,8 @@ function zeigeSzenario(r, ansagen = false) {
     p90: 'Etwa 1 von 10 Ergebnissen liegt noch höher.',
   }[q];
   const beschreibung = { p10: 'schlechten', p50: 'mittleren', p90: 'guten' }[q];
-  const satz = `Im ${beschreibung} Verlauf bekommst du <b>${geld.format(monat)} pro Monat</b>.`;
-  const bezug = q === 'p50' ? '' : ` Im mittleren Verlauf sind es ${geld.format(renteEuroProMonat(r.ende.mit.p50))} pro Monat.`;
+  const satz = `Im ${beschreibung} Verlauf bekommst du <b>${geld.format(monat)} pro Monat bis ${r.bisAlter}</b>.`;
+  const bezug = q === 'p50' ? '' : ` Im mittleren Verlauf sind es ${geld.format(renteEuroProMonat(r.ende.mit.p50, r.bisAlter))} pro Monat.`;
   $('#rangtext').innerHTML = erklaerung + ' ' + satz + bezug;
   if (ansagen) $('#rechner-status').textContent = `${euro(netto)} nach Steuer. ${$('#rangtext').textContent}`;
 
@@ -319,12 +337,15 @@ function rechne() {
     ? `unter 0 %<small>Die Zulagen allein halten deine Kaufkraft. ${vergleich}</small>`
     : `${prozent(Math.max(0, huerde.mit))}<small>${vergleich}</small>`);
   const aufschlag = r.zulageSumme > 0 ? zulageAlsRendite(e) : 0;
-  setze('zulagerendite', `+${(aufschlag * 100).toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} <span class="wort">Prozentpunkte</span><small>Rendite pro Jahr, vor Kosten und Steuer</small>`);
+  setze('zulagerendite', `+${(aufschlag * 100).toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} <span class="wort">Prozentpunkte</span><small>Bei 5 % Referenzrendite, vor Kosten und Steuer</small>`);
   zeigeAuszug(e, r);
 
   zeigeBand(r);
   $('#grafik-text').textContent = `Mittlerer Verlauf vor Steuer Ende ${START_JAHR - 1 + e.jahre}. Vorsorgedepot ${euro(r.band.mit.p50.at(-1))}, `
     + `Sparplan ohne Zulage ${euro(r.band.ohne.p50.at(-1))}. Eingezahlt in heutiger Kaufkraft ${euro(r.eingezahltReal)}.`;
+  const gleichlauf = $('#gleichlauf');
+  gleichlauf.hidden = !r.band.mit.p50.every((v, i) => Math.abs(v - r.band.ohne.p50[i]) < 0.005);
+  if (!gleichlauf.hidden) $('#grafik-text').textContent += ' ' + gleichlauf.textContent;
   $('#kostenquelle').hidden = !gewaehlt;
   $('#kostenquelle').textContent = gewaehlt ? `Gerechnet mit ${gewaehlt.name}` : '';
 
@@ -346,7 +367,7 @@ function zeigeVergleich(e) {
   $('#vergleichswerte').textContent = [
     euro(e.sparrateMonat) + ' monatlich', e.jahre + ' Jahre', prozent(e.aktienquote, 0) + ' Aktien',
     familie + rest, bonus, prozent(e.inflation) + ' Inflation',
-    prozent(portfolio(e.aktienquote).mu) + ' erwartete Bruttorendite pro Jahr',
+    prozent(portfolio(e.aktienquote, e).mu) + ' erwartete Bruttorendite pro Jahr',
   ].join(' · ');
   $('.vergleichsbasis').hidden = false;
   $('#ohne-zulage').hidden = mitZulage;
@@ -526,6 +547,11 @@ function starteNavigation() {
     const seite = ziel?.closest('.seite');
     const index = seiten.indexOf(seite);
     if (seite?.id === 'risiko' && $('#spannweiten').hidden) starteRisiko();
+    if (ziel?.id === 'risiko-details') {
+      const regler = $('#mix-quote');
+      regler.value = form.elements.aktienquote.valueAsNumber * 100;
+      regler.dispatchEvent(new Event('input'));
+    }
     $('#start').hidden = !!seite;
     $('.weg').hidden = $('.weiter').hidden = !seite;
     for (const kapitel of seiten) kapitel.hidden = kapitel !== seite;
@@ -578,7 +604,8 @@ let warte;
 form.addEventListener('input', (ereignis) => {
   verwerfeSicherung();
   if (ereignis.target.name === 'pizzatage') {
-    zeigeKonsumvergleich(leseEingaben(), renteEuroProMonat(letzteSimulation.ende.mit.p50));
+    const e = leseEingaben();
+    zeigeKonsumvergleich(e, renteEuroProMonat(letzteSimulation.ende.mit.p50, e.bisAlter));
     $('#rechner-status').textContent = $('#phasenbeschreibung').textContent;
     return;
   }
