@@ -906,7 +906,10 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 #erneut { display: block; margin-top: .6rem; border: 0; }
 .bonus-korrektur .knopf { margin-top: .6rem; border: 0; min-height: 2.75rem; }
 .vergleichsbasis { border-block: 1px solid var(--linie); padding: .8rem 0; font-size: 1rem; }
-.vergleichsbasis a { margin-left: .5rem; }
+.vergleichsbasis a, #kostenquelle a, #abwahl { display: inline-block; padding-block: .6rem; }
+#abwahl { background: transparent; color: var(--blau); border: none; text-decoration: underline; margin-left: .6rem; }
+.anbieterpreise { overflow-wrap: anywhere; }
+.a-hinweis a + a { margin-left: .55rem; }
 #zum-minimum { border: 0; background: transparent; padding: 0; color: var(--blau); text-decoration: underline; min-height: 2.75rem; }
 .vergleich .quelle { max-width: 72ch; }
 .a-hinweis a { display: inline-block; padding-block: .2rem; }

@@ -6,8 +6,8 @@ const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
 const dezimal = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const prozent = wert => dezimal.format(wert * 100) + ' %';
 
-export function foerdervergleich(kosten, aktion = null, aktienquote = VORGABEN.aktienquote) {
-  const anbieter = { kosten_dauerhaft: kosten, aktion };
+export function foerdervergleich(kosten, aktion = null, aktienquote = VORGABEN.aktienquote, monat_euro = 0) {
+  const anbieter = { kosten_dauerhaft: kosten, aktion, monat_euro };
   const beispiel = { ...VORGABEN, aktienquote };
   const { ohne, mit } = noetigeRendite({ ...beispiel, kostenJahr: kostenplan(anbieter) });
   const zulagePizzen = zulageWertReal(beispiel) / PIZZA;
@@ -22,7 +22,7 @@ export function zeigeZulage({ kosten, aktienquote }, anbieter) {
 
   regler.value = String(kosten * 100);
   const anzeige = satz(kosten);
-  const { ohne, mit, zulagePizzen, kostenPizzen, kostenanteil } = foerdervergleich(kosten, anbieter?.aktion, aktienquote);
+  const { ohne, mit, zulagePizzen, kostenPizzen, kostenanteil } = foerdervergleich(kosten, anbieter?.aktion, aktienquote, anbieter?.monat_euro);
   text('beispiel-quote', zahl.format(aktienquote * 100) + ' % Aktien');
   text('beispiel-rendite', prozent(portfolio(aktienquote).mu) + ' erwartete Jahresrendite vor Kosten und Steuern');
   const vorteil = dezimal.format(Math.abs(ohne - mit) * 100);

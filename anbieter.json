@@ -1,301 +1,449 @@
 {
   "schema": 1,
+  "regeln": [
+    "bestaetigt erfordert ein zugeordnetes BZSt-Zertifikat und vom Anbieter veröffentlichte reguläre Kosten. Ohne beides zusammen oder bei bloßen Preisgrenzen gilt angekuendigt, ohne Rechnung.",
+    "kosten_dauerhaft ist ein Dezimalsatz, ein Paar nach Anlageklasse oder null. monat_euro kommt als Festpreis hinzu.",
+    "Aktionen gelten bis zum Kalenderdatum oder für ganze Vertragsjahre ab Start. Freiwillige und externe Erstattungen reduzieren die Modellkosten nicht.",
+    "wechsel_euro gilt beim Anbieterwechsel in den ersten fünf Jahren."
+  ],
   "anbieter": [
     {
       "name": "Trade Republic",
       "typ": "Neobroker",
       "status": "angekuendigt",
-      "kosten_dauerhaft": 0.0,
-      "aktion": {
-        "kosten": 0.0,
-        "bis": null,
-        "bis_betrag": null,
-        "freiwillig": true
-      },
+      "zertifikat": null,
+      "kostenart": "TER",
+      "kosten_dauerhaft": null,
+      "aktion": null,
       "bedingungen": null,
-      "anlage": "Lebenszyklus, 2 ETFs (Aktien/Anleihen, Start 90/10)",
-      "frei_waehlbar": true,
+      "anlage": "Standarddepot",
       "quelle": "https://assets.traderepublic.com/assets/files/PressRelease_AVD_DE_DE.pdf",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Depot und Sparplan kostenlos, ETF-Kosten laut Anbieter 'langfristig' erlassen, aber ohne vertragliches Enddatum oder Garantie. Ohne veröffentlichte reguläre TER nicht rechenbar, daher angekündigt.",
-      "hinweis": "Erlässt die Fondskosten „langfristig“, nennt aber keine regulären Kosten."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Reguläre Fondskosten fehlen. Der Anbieter kündigt einen langfristigen Erlass an."
     },
     {
       "name": "Scalable Capital",
       "typ": "Neobroker",
-      "status": "angekuendigt",
+      "status": "bestaetigt",
+      "zertifikat": "006644",
+      "kostenart": "TER",
       "kosten_dauerhaft": 0.0015,
       "aktion": {
-        "kosten": 0.0,
-        "bis": "2027-12-31",
-        "bis_betrag": null
+        "kosten": 0,
+        "bis": "2027-12-31"
       },
-      "bedingungen": "Ab 2028 nur mit aktivem Sparplan am Quartalsende (Rentenbonus, widerruflich); sonst reguläre TER ca. 0,15 %",
+      "bedingungen": "Danach freiwilliger Rentenbonus bei gehaltenem ETF und aktivem Sparplan zum Quartalsende. Der gesetzliche Einzahlungshöchstbetrag darf nicht überschritten werden.",
       "anlage": "Lebenszyklus, 2 ETFs (Scalable Welt-ETF, Scalable EUR Fixed Income)",
-      "frei_waehlbar": true,
-      "quelle": "https://de.scalable.capital/sonderkonditionen",
-      "geprueft_am": "2026-12-21",
-      "notiz": "TER-Erlass bis mindestens 31.12.2027 bedingungslos, danach 0 % nur über widerruflichen Rentenbonus; reguläre TER Anleihen-ETF 0,15 % laut Scalable, Welt-ETF ca. 0,15 % nur laut Datenseiten.",
-      "hinweis": "Bis Ende 2027 ohne Fondskosten, danach nur mit aktivem Sparplan, widerruflich."
+      "quelle": "https://de.scalable.capital/scalable-welt-etf",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "TER entfällt bis Ende 2027.",
+      "zweitquelle": "https://de.scalable.capital/sonderkonditionen"
     },
     {
       "name": "flatex",
       "typ": "Direktbank",
       "status": "bestaetigt",
-      "kosten_dauerhaft": { "aktien": 0.0006, "anleihen": 0.0007 },
+      "zertifikat": "006678",
+      "kostenart": "TER",
+      "kosten_dauerhaft": {
+        "aktien": 0.0006,
+        "anleihen": 0.0007
+      },
       "aktion": {
-        "kosten": 0.0,
+        "kosten": 0,
         "bis": "2031-12-31",
-        "bis_betrag": null
+        "extern": true,
+        "nur_standard": true
       },
       "bedingungen": null,
       "anlage": "2 Xtrackers-ETFs mit flatex-Anteilsklasse (MSCI World 0,06 %, Eurozone Gov. Bond 0-1 0,07 %), Umschichtung vor Rente",
-      "frei_waehlbar": true,
       "quelle": "https://www.flatex.de/altersvorsorgedepot/",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Erstattung 'erste fünf Jahre ab Produktstart' (Enddatum 31.12.2031 abgeleitet), wird quartalsweise aufs Cash-Konto erstattet; ETFs noch in Auflage.",
-      "hinweis": "Erstattet die Fondskosten bis Ende 2031."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Core erstattet die TER bis Ende 2031 aufs reguläre Cash-Konto.",
+      "zweitquelle": "https://www.flatex.de/fileadmin/dateien_flatex/layertexte/lay_avd_standarddepot_core_ter.txt"
     },
     {
       "name": "comdirect",
       "typ": "Direktbank",
-      "status": "bestaetigt",
-      "kosten_dauerhaft": { "aktien": 0.004, "anleihen": 0.0025 },
-      "aktion": {
-        "kosten": 0.001,
-        "bis": null,
-        "bis_betrag": null,
-        "freiwillig": true
-      },
-      "bedingungen": "Werbeeinwilligung (E-Mail) nötig, sonst 0,25–0,40 % je nach Aufteilung; Erstattung 'bis auf Weiteres'",
-      "anlage": "2 ETFs (comdirect All World 0,40 %, comdirect Euro Zins 0,25 %), Aufteilung selbst gewählt",
-      "frei_waehlbar": true,
-      "quelle": "https://www.comdirect.de/altersvorsorge/altersvorsorgedepot.html",
-      "geprueft_am": "2026-12-21",
-      "notiz": "0,1 % ist effektiv nach teilweiser TER-Erstattung, jährlich rückwirkend; Aktion ohne Enddatum, endet bei Widerruf der Einwilligung.",
-      "hinweis": "Erstattet Kosten „bis auf Weiteres“ und nur mit Werbeeinwilligung."
+      "status": "angekuendigt",
+      "zertifikat": null,
+      "kostenart": "TER",
+      "kosten_dauerhaft": null,
+      "aktion": null,
+      "bedingungen": "Wechselpreis gilt außerhalb der Commerzbank-Gruppe.",
+      "anlage": "Altersvorsorgedepot",
+      "quelle": "https://www.comdirect.de/cms/docs/cori7105.pdf",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Reguläre ETF-Kosten und Werberabatt nicht verifiziert.",
+      "wechsel_euro": 150,
+      "notiz": "Produktseite HTTP 401. Keine Übernahme der ungesicherten TER oder Erstattungsmodalitäten."
     },
     {
       "name": "ING",
       "typ": "Direktbank",
       "status": "bestaetigt",
+      "zertifikat": "006706",
+      "kostenart": "TER",
       "kosten_dauerhaft": 0.002,
       "aktion": null,
       "bedingungen": null,
       "anlage": "Relax: 2 aktiv gesteuerte ING Global ETFs (Aktien/Anleihen), Umschichtung vor Rente",
-      "frei_waehlbar": true,
       "quelle": "https://www.ing.de/sparen-anlegen/altersvorsorge-depot/",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Laufende Produktkosten 0,2 % zzgl. Transaktionskosten; keine eigenen ING-Gebühren.",
-      "hinweis": "Keine eigenen Gebühren, nur Fondskosten von 0,2 %."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Relax kostet 0,20 % zuzüglich Transaktionskosten."
     },
     {
       "name": "DKB",
       "typ": "Direktbank",
       "status": "bestaetigt",
+      "zertifikat": "006756",
+      "kostenart": "TER",
       "kosten_dauerhaft": 0.0019,
       "aktion": null,
       "bedingungen": null,
       "anlage": "Lebenszyklus, 2 ETF-Bausteine (Aktien/Anleihen), mehrere Anlageverteilungen wählbar",
-      "frei_waehlbar": false,
       "quelle": "https://www.dkb.de/presse/pressemitteilungen/pm-261126",
-      "geprueft_am": "2026-12-21",
-      "notiz": "DKB nennt ihr Produkt nicht ausdrücklich 'Standarddepot', ETF-Namen nicht veröffentlicht; freie Fondsauswahl nicht angeboten.",
-      "hinweis": "Fondsnamen noch nicht veröffentlicht, keine freie Fondsauswahl."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Keine freie Fondswahl. Transaktionskosten können hinzukommen.",
+      "zweitquelle": "https://www.dkb.de/finanzwissen/riester-oder-altersvorsorgedepot"
     },
     {
       "name": "Consorsbank",
       "typ": "Direktbank",
       "status": "bestaetigt",
-      "kosten_dauerhaft": { "aktien": 0.0012, "anleihen": 0.001 },
-      "aktion": {
-        "kosten": 0.0,
-        "bis": "2030-12-31",
-        "bis_betrag": null
+      "zertifikat": "006749",
+      "kostenart": "TER",
+      "kosten_dauerhaft": {
+        "aktien": 0.0012,
+        "anleihen": 0.001
       },
-      "bedingungen": "ETF-Bonus nur, wenn zum Gutschriftzeitpunkt noch ein Standarddepot besteht",
+      "aktion": {
+        "kosten": 0,
+        "bis": "2030-12-31",
+        "nur_standard": true
+      },
+      "bedingungen": "Bei Gutschrift muss ein Standarddepot oder Standarddepot Fokus bestehen. Der gesetzliche Einzahlungshöchstbetrag darf nicht überschritten werden.",
       "anlage": "2 BNP-Paribas-ETFs (MSCI ACWI 0,12 %, EUR Overnight 0,10 %)",
-      "frei_waehlbar": true,
       "quelle": "https://www.consorsbank.de/web/Sparen-Anlegen/Anlegen/Altersvorsorgedepot",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Der Anbieter reinvestiert den Bonus jährlich im Januar.",
-      "hinweis": "Erstattet die Fondskosten bis Ende 2030 als Bonus ins Depot."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "ETF-Bonus bis Ende 2030. Gutschrift im Januar.",
+      "wechsel_euro": 99.95,
+      "zweitquelle": "https://api.fundinfo.com/document/9f2727994f877af084ca4e43a95f4661_127175/PRP_DE_de_LU3243907741_YES_2026-12-15.pdf",
+      "notiz": "LU3243907741, Basisinformationsblatt vom 15.12.2026 bestätigt 0,12 % statt 0,06 %."
     },
     {
       "name": "Sparkasse / Deka",
       "typ": "Sparkasse",
-      "status": "angekuendigt",
+      "status": "bestaetigt",
+      "zertifikat": "006754",
+      "kostenart": "Effektivkosten",
       "kosten_dauerhaft": 0.001,
       "aktion": null,
       "bedingungen": null,
       "anlage": "Lebenszyklus, 2 passive Deka-ETFs (Aktien Welt, Euro-Anleihen)",
-      "frei_waehlbar": false,
-      "quelle": "https://www.deka.de/deka-gruppe/media-and-research/presseportal/pressearchiv/2026/deka-startet-mit-attraktivem-produktangebot-fuer-altersvorsorge",
-      "geprueft_am": "2026-12-21",
-      "notiz": "0,1 % Effektivkosten laut Deka-PM vom 09.09.2026 'vorbehaltlich BaFin-Genehmigung'; Sparkasse.de selbst nennt noch keine Zahl; Deka-VorsorgePlus (1,0–1,5 %) ist aktiv gemanagt, keine freie Auswahl.",
-      "hinweis": "0,1 % laut Deka „vorbehaltlich BaFin-Genehmigung“, Sparkassen nennen noch keine Zahl."
+      "quelle": "https://www.deka.de/privatkunden/aktuelles-themen/informationen/altersvorsorge-reform",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Deka-Vorsorge mit zwei passiven ETFs. Weitere Kosten sind möglich."
     },
     {
       "name": "Deutsche Bank / Postbank",
       "typ": "Filialbank",
-      "status": "bestaetigt",
+      "status": "angekuendigt",
+      "zertifikat": null,
+      "kostenart": "Entgelt + TER",
       "kosten_dauerhaft": 0.0028,
       "aktion": {
         "kosten": 0.001,
-        "bis": "2028-12-31",
-        "bis_betrag": null
+        "jahre": 2
       },
-      "bedingungen": "Nur digital, ohne Beratung",
+      "bedingungen": "Digital ohne Beratung. Zertifikat für diesen Vertriebsweg nicht eindeutig zugeordnet.",
       "anlage": "DWS-Standarddepot, 2 ETFs nach Risikoprofil",
-      "frei_waehlbar": false,
       "quelle": "https://www.db.com/news/detail/20260928-deutsche-bank-startet-mit-breitem-vorsorgeangebot-zum-altersvorsorgedepot",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Aktion gilt 'zwei Jahre nach Abschluss' (Datum für Abschluss Jan. 2027 abgeleitet); 0,28 % = 0,10 % ETF + 0,18 % Vertragsgebühr, zzgl. Transaktionskosten.",
-      "hinweis": "Zwei Jahre 0,10 %, danach 0,28 %. Nur digital, ohne Beratung."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "DWS als Vertragspartner. Zwei Jahre ab Abschluss 0,10 %, dann 0,28 %. Transaktionskosten kommen hinzu.",
+      "zweitquelle": "https://www.deutsche-bank.de/pk/versichern-und-vorsorgen/versicherungen-optimieren/altersvorsorge-reform.html"
     },
     {
       "name": "Commerzbank",
       "typ": "Filialbank",
       "status": "bestaetigt",
+      "zertifikat": "006742",
+      "kostenart": "Entgelt",
       "kosten_dauerhaft": 0.008,
       "aktion": null,
       "bedingungen": null,
       "anlage": "2 aktiv gemanagte AGI-Mischfonds (stabil ~15 % / entschlossen ~70 % Aktien), inkl. Beratung",
-      "frei_waehlbar": false,
       "quelle": "https://www.commerzbank.de/privatkunden/investieren/depot/altersvorsorgedepot/",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Commerzbank nennt das Angebot nicht 'Standarddepot', ein automatischer Lebenszyklus ist nicht beschrieben; ob es das gesetzliche Standardprodukt ist, bleibt offen.",
-      "hinweis": "Aktiv gemanagte Mischfonds mit Beratung. Ob es das gesetzliche Standardprodukt ist, bleibt offen."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Mischfonds mit rund 15 oder 70 % Aktien. Die Bank bezeichnet das Angebot nicht als Standarddepot."
     },
     {
       "name": "N26",
       "typ": "Direktbank",
       "status": "bestaetigt",
+      "zertifikat": "006753",
+      "kostenart": "TER",
       "kosten_dauerhaft": 0.0009,
       "aktion": {
-        "kosten": 0.0,
+        "kosten": 0,
         "bis": "2028-12-31",
-        "bis_betrag": null
+        "nur_standard": true
       },
-      "bedingungen": "Eröffnung bis 30.06.2027, sonst zusätzlich 0,10 % Servicegebühr dauerhaft",
+      "bedingungen": "Eröffnung bis 30.06.2027, sonst dauerhaft 0,10 Prozentpunkte Servicegebühr zusätzlich.",
       "anlage": "2 Franklin-Templeton-ETFs (Wachstum/risikoarm)",
-      "frei_waehlbar": true,
       "quelle": "https://n26.com/de-de/presse/pressemitteilung/n26-bringt-vollstaendig-digitales-altersvorsorgedepot-in-partnerschaft-mit-franklin-templeton-auf-den-markt",
-      "geprueft_am": "2026-12-21",
-      "notiz": "0,09 % ist Netto-TER nach Rabatten laut N26; ein Lebenszyklus ist in der PM nicht erwähnt.",
-      "hinweis": "Bis Ende 2028 ohne Fondskosten. Wer nach Juni 2027 eröffnet, zahlt dauerhaft 0,10 % mehr."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Rund 0,09 % nach der Startaktion. Umschichtung optional.",
+      "zweitquelle": "https://n26.com/de-de/altersvorsorgedepot"
     },
     {
       "name": "Traders Place",
       "typ": "Neobroker",
       "status": "angekuendigt",
-      "kosten_dauerhaft": 0.0015,
+      "zertifikat": null,
+      "kostenart": "TER",
+      "kosten_dauerhaft": null,
       "aktion": {
-        "kosten": 0.0,
+        "kosten": 0,
         "bis": "2028-12-31",
+        "extern": true,
+        "nur_standard": true,
         "bis_betrag": 20000
       },
       "bedingungen": null,
       "anlage": "3 Varianten mit je 2 ETFs (Franklin IMI, Vanguard FTSE All-World, Xtrackers MSCI World ESG + Anleihen-ETF)",
-      "frei_waehlbar": true,
       "quelle": "https://www.tradersplace.de/angebot/uebersicht/altersvorsorgedepot",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Aktion samt Teilnahmebedingungen auf Anbieterseite, TER nach 2028 dort nicht genannt: Dauerwert aus Fonds-TER der Varianten (ca. 0,08–0,20 %) geschätzt.",
-      "hinweis": "Bis Ende 2028 kostenlos bis 20.000 €, Kosten danach nicht genannt."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "TER-Erstattung bis Ende 2028 für maximal 20.000 € aufs Verrechnungskonto des Hauptdepots."
     },
     {
       "name": "quirion",
       "typ": "Robo",
-      "status": "bestaetigt",
-      "kosten_dauerhaft": 0.00075,
+      "status": "angekuendigt",
+      "zertifikat": null,
+      "kostenart": "TER",
+      "kosten_dauerhaft": {
+        "aktien": 0.0007,
+        "anleihen": 0.0008
+      },
       "aktion": {
-        "kosten": 0.0,
-        "bis": null,
-        "bis_betrag": null,
+        "kosten": 0,
         "freiwillig": true
       },
       "bedingungen": null,
       "anlage": "2 Vanguard-ETFs (FTSE Global All Cap, Global Aggregate Bond hedged), 11 Risikostufen, gesetzlicher Gleitpfad",
-      "frei_waehlbar": false,
       "quelle": "https://www.quirion.de/presse/quirion-vervollstaendigt-angebot-zum-altersvorsorgedepot",
-      "geprueft_am": "2026-12-21",
-      "notiz": "TER 0,07–0,08 % und fondsinterne Transaktionskosten werden laut quirion freiwillig erstattet, ohne Enddatum; Pro-Variante 0,48 % + 0,13–0,20 % ist gemanagt, nicht frei wählbar.",
-      "hinweis": "Erstattet die Fondskosten freiwillig, ohne Enddatum. Wir schätzen 0,075 % als Mittelwert aus 0,07–0,08 %."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Servicegebühr vertraglich 0 €. Aktien 0,07 %, Anleihen 0,08 %. Die Erstattung ist freiwillig.",
+      "zweitquelle": "https://www.quirion.de/post/unser-neuer-standard-fuer-die-altersvorsorge"
     },
     {
       "name": "Revolut",
       "typ": "Neobroker",
       "status": "angekuendigt",
-      "kosten_dauerhaft": 0.0011,
+      "zertifikat": "006659",
+      "kostenart": "TER",
+      "kosten_dauerhaft": null,
       "aktion": {
-        "kosten": 0.0,
-        "bis": "2032-12-31",
-        "bis_betrag": null
+        "kosten": 0,
+        "jahre": 6,
+        "nur_standard": true
       },
       "bedingungen": null,
       "anlage": "2 Amundi-ETFs (Prime All Country World, Smart Overnight Return)",
-      "frei_waehlbar": true,
-      "quelle": "https://www.etfstream.com/de/articles/revolut-arbeitet-fuers-altersvorsorgedepot-mit-amundi-zusammen",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Revolut-Seite (nicht abrufbar, nur Suchauszug) nennt 'kein TER für 6 Jahre', danach übliche Fondskosten; TER danach je Quelle 0,08 % oder 0,10–0,12 %, Enddatum aus Start 2027 abgeleitet.",
-      "hinweis": "Sechs Jahre ohne Fondskosten angekündigt, Kosten danach unklar."
+      "quelle": "https://upvest.co/blog/revolut-brings-the-altersvorsorgedepot-with-upvest",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Revolut trägt die TER sechs Jahre. Danach gelten die laufenden Kosten beider Amundi-ETFs.",
+      "zweitquelle": "https://www.revolut.com/de-DE/investments/altersvorsorgedepot/",
+      "notiz": "IE0003XJA0J9 und LU1190417599 benannt. Kein regulärer Satz beim Anbieter belegt. Pauschale 0,11 % entfällt."
     },
     {
       "name": "Targobank",
       "typ": "Filialbank",
       "status": "angekuendigt",
-      "kosten_dauerhaft": 0.00145,
+      "zertifikat": null,
+      "kostenart": "TER",
+      "kosten_dauerhaft": null,
       "aktion": {
-        "kosten": 0.0,
-        "bis": "2028-12-31",
-        "bis_betrag": null
+        "kosten": 0,
+        "jahre": 2,
+        "nur_standard": true
       },
       "bedingungen": null,
       "anlage": "2 Franklin-Templeton-ETF-Bausteine, Gewichtung selbst gewählt",
-      "frei_waehlbar": true,
       "quelle": "https://www.targobank.de/de/vermoegen/altersvorsorgedepot.html",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Seite nennt 0,14–0,15 % nach zwei kostenfreien Jahren, sagt im Methodik-Teil aber zugleich 'Kosten stehen noch nicht fest'; Beginn der zwei Jahre nicht genannt.",
-      "hinweis": "Zwei Jahre kostenlos angekündigt, zugleich „Kosten stehen noch nicht fest“."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Mindestens zwei Jahre ab Abschluss Erstattung. Danach je nach Mischung 0,14 bis 0,15 %.",
+      "zweitquelle": "https://www.presseportal.de/pm/78980/6403284"
     },
     {
       "name": "Union Investment (Volksbanken)",
       "typ": "Fondsgesellschaft",
       "status": "bestaetigt",
+      "zertifikat": "006658",
+      "kostenart": "Effektivkosten",
       "kosten_dauerhaft": 0.0065,
       "aktion": null,
-      "bedingungen": "Vertrieb mit Beratung über Volks- und Raiffeisenbanken",
+      "bedingungen": "Für Lite sind 0,10 % Verwaltungsvergütung zuzüglich Fondskosten vorgesehen.",
       "anlage": "UniVorsorge Basis: Lebenszyklus, 2 aktiv gemanagte ETFs (Quoniam)",
-      "frei_waehlbar": false,
       "quelle": "https://www.union-investment.de/familien-und-altersvorsorge/fuers-alter-vorsorgen/antworten/was-ist-fuer-das-altersvorsorgedepot-geplant",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Effektivkosten 'rund 0,65 %' (Verwaltungsvergütung 0,55 %); beratungsfreies 'UniVorsorge Lite' (0,1 % + Fondskosten) ab Frühjahr 2027 nur laut Presse angekündigt.",
-      "hinweis": "Rund 0,65 % mit Beratung über Volks- und Raiffeisenbanken."
+      "geprueft_am": "2026-12-23",
+      "hinweis": "UniVorsorge Basis mit Beratung, rund 0,65 %. Lite ist fürs Frühjahr 2027 ohne Beratung angekündigt.",
+      "zweitquelle": "https://unternehmen.union-investment.de/presseservice/aktuelles/pressemitteilungenarchiv/alle-pressemitteilungen/2026/univorsorge_details"
     },
     {
-      "name": "Smartbroker+",
+      "name": "Smartbroker+ Xtrackers",
+      "typ": "Neobroker",
+      "status": "bestaetigt",
+      "zertifikat": "006695",
+      "kostenart": "TER",
+      "kosten_dauerhaft": {
+        "aktien": 0.0012,
+        "anleihen": 0.0025
+      },
+      "aktion": {
+        "kosten": 0,
+        "jahre": 3,
+        "bis_betrag": 25000,
+        "nur_standard": true
+      },
+      "bedingungen": "Hauptdepot erforderlich. Drei Jahre ab erster Aktivierung bis 25.000 €. Danach nur bei 15 Trades im Hauptdepot im vorigen Vertragsjahr. Sparpläne zählen nicht.",
+      "anlage": "MSCI World und Global Government Bond",
+      "quelle": "https://www.smartbrokerplus.de/de-de/konditionen-avd/",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "MSCI World und Global Government Bond.",
+      "zweitquelle": "https://www.finanznachrichten.de/nachrichten-2026-12/70281952-eqs-media-altersvorsorgedepot-smartbroker-startet-standarddepots-mit-xtrackers-vanguard-und-ubs-plus-freies-depot-mit-breitem-anlageuniversum-022.htm"
+    },
+    {
+      "name": "Smartbroker+ Vanguard",
+      "typ": "Neobroker",
+      "status": "bestaetigt",
+      "zertifikat": "006697",
+      "kostenart": "TER",
+      "kosten_dauerhaft": {
+        "aktien": 0.0014,
+        "anleihen": 0.0008
+      },
+      "aktion": {
+        "kosten": 0,
+        "jahre": 3,
+        "bis_betrag": 25000,
+        "nur_standard": true
+      },
+      "bedingungen": "Hauptdepot erforderlich. Drei Jahre ab erster Aktivierung bis 25.000 €. Danach nur bei 15 Trades im Hauptdepot im vorigen Vertragsjahr. Sparpläne zählen nicht.",
+      "anlage": "FTSE All-World und Global Aggregate Bond",
+      "quelle": "https://www.smartbrokerplus.de/de-de/konditionen-avd/",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "FTSE All-World und Global Aggregate Bond.",
+      "zweitquelle": "https://www.finanznachrichten.de/nachrichten-2026-12/70281952-eqs-media-altersvorsorgedepot-smartbroker-startet-standarddepots-mit-xtrackers-vanguard-und-ubs-plus-freies-depot-mit-breitem-anlageuniversum-022.htm"
+    },
+    {
+      "name": "Smartbroker+ UBS",
       "typ": "Neobroker",
       "status": "angekuendigt",
-      "kosten_dauerhaft": 0.0015,
+      "zertifikat": "006732",
+      "kostenart": "TER",
+      "kosten_dauerhaft": null,
       "aktion": {
-        "kosten": 0.0,
-        "bis": "2029-12-31",
-        "bis_betrag": 25000
+        "kosten": 0,
+        "jahre": 3,
+        "bis_betrag": 25000,
+        "nur_standard": true
       },
-      "bedingungen": "Ab Jahr 4 Erstattung nur bei mindestens 15 Trades pro Jahr im Hauptdepot",
-      "anlage": "3 Varianten mit je 2 ETFs (Xtrackers MSCI World, Vanguard FTSE All-World, UBS MSCI ACWI + Anleihen-ETF)",
-      "frei_waehlbar": true,
-      "quelle": "https://www.smartbrokerplus.de/de-de/altersvorsorgedepot/",
-      "geprueft_am": "2026-12-21",
-      "notiz": "Erstattung 'mindestens drei Jahre' ab Start 2027 (Enddatum abgeleitet); TER nach Aktion auf Anbieterseite nicht genannt, Dauerwert aus Fonds-TER (ca. 0,08–0,19 %) geschätzt.",
-      "hinweis": "Erstattung mindestens drei Jahre, ab Jahr vier nur bei 15 Trades im Jahr."
+      "bedingungen": "Hauptdepot erforderlich. Drei Jahre ab erster Aktivierung bis 25.000 €. Danach nur bei 15 Trades im Hauptdepot im vorigen Vertragsjahr. Sparpläne zählen nicht.",
+      "anlage": "UBS Trend plus MSCI ACWI SF",
+      "quelle": "https://www.smartbrokerplus.de/de-de/konditionen-avd/",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "UBS Trend plus MSCI ACWI SF. TER des Trendfonds offen.",
+      "zweitquelle": "https://www.finanznachrichten.de/nachrichten-2026-12/70281952-eqs-media-altersvorsorgedepot-smartbroker-startet-standarddepots-mit-xtrackers-vanguard-und-ubs-plus-freies-depot-mit-breitem-anlageuniversum-022.htm"
+    },
+    {
+      "name": "R+V",
+      "typ": "Versicherer",
+      "status": "angekuendigt",
+      "zertifikat": "006721",
+      "kostenart": "Effektivkosten",
+      "kosten_dauerhaft": null,
+      "aktion": null,
+      "bedingungen": null,
+      "anlage": "Standarddepot",
+      "quelle": "https://www.ruv.de/altersvorsorge/private-rentenversicherung/altersvorsorgedepot",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Effektivkosten ab 0,73 %. Der genaue Satz hängt vom Vertrag ab."
+    },
+    {
+      "name": "Hannoversche",
+      "typ": "Versicherer",
+      "status": "angekuendigt",
+      "zertifikat": "006729",
+      "kostenart": "Entgelt",
+      "kosten_dauerhaft": null,
+      "aktion": null,
+      "bedingungen": null,
+      "anlage": "AltersvorsorgeDepot Standard",
+      "quelle": "https://www.hannoversche.de/altersvorsorge/altersvorsorgedepot/standarddepot",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Garantierte Obergrenze von 0,50 % jährlich über die gesamte Laufzeit."
+    },
+    {
+      "name": "Fidelity",
+      "typ": "Fondsgesellschaft",
+      "status": "angekuendigt",
+      "zertifikat": null,
+      "kostenart": "Entgelt + TER",
+      "kosten_dauerhaft": 0.0035,
+      "aktion": null,
+      "bedingungen": null,
+      "anlage": "Fidelity Vorsorgedepot",
+      "quelle": "https://www.fidelity.de/produkte-services/anlageloesungen/fidelity-vorsorgedepot/",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Rund 0,35 % jährlich plus 1 € monatlich. Zertifikatszuordnung offen.",
+      "monat_euro": 1
+    },
+    {
+      "name": "Raisin",
+      "typ": "Robo",
+      "status": "angekuendigt",
+      "zertifikat": null,
+      "kostenart": "Entgelt",
+      "kosten_dauerhaft": null,
+      "aktion": null,
+      "bedingungen": null,
+      "anlage": "Standarddepot",
+      "quelle": "https://www.raisin.com/de-de/altersvorsorgedepot/",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Ab 0,15 % Verwaltungsgebühr zuzüglich Fondskosten."
+    },
+    {
+      "name": "OSKAR",
+      "typ": "Robo",
+      "status": "bestaetigt",
+      "zertifikat": "006705",
+      "kostenart": "Entgelt + TER",
+      "kosten_dauerhaft": 0.005,
+      "aktion": {
+        "kosten": 0.0025,
+        "bis": "2027-12-31"
+      },
+      "bedingungen": null,
+      "anlage": "Oskar Altersvorsorge",
+      "quelle": "https://www.oskar.de/altersvorsorgedepot/",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Rund 0,25 % Fondskosten. Ab 2028 zusätzlich 0,25 % Servicegebühr."
+    },
+    {
+      "name": "DWS direkt",
+      "typ": "Fondsgesellschaft",
+      "status": "angekuendigt",
+      "zertifikat": "006661",
+      "kostenart": "Entgelt + TER",
+      "kosten_dauerhaft": null,
+      "aktion": null,
+      "bedingungen": null,
+      "anlage": "DWS VorsorgeDepot ETF",
+      "quelle": "https://www.dws.de/informieren/altersvorsorge/vorsorgedepot-standardprodukt/",
+      "geprueft_am": "2026-12-23",
+      "hinweis": "Für den Direktabschluss fehlt ein belegter regulärer Preis. Die Bankaktion gilt hier nicht."
     }
-  ],
-  "regeln": [
-    "kosten_dauerhaft enthält einen Satz oder Sätze je Anlageklasse.",
-    "Rabatte mit Enddatum stehen in aktion und werden gerechnet.",
-    "Freiwillige Erstattung ohne Enddatum: aktion.freiwillig = true, wird nicht gerechnet, nur im hinweis genannt.",
-    "Ohne veröffentlichte reguläre Kosten: status angekuendigt.",
-    "hinweis wird angezeigt (Klartext), notiz bleibt intern."
   ]
 }

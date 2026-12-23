@@ -126,7 +126,7 @@ export function simuliere(eingabe) {
       const j = jahreswerte[t - 1];
       const z = r.normal();
       const brutto = Math.exp(j.m + j.s * z);
-      const netto = brutto * (1 - kostenSatz(t, g + f + j.beitrag, j.quote));
+      const netto = brutto * (1 - kostenSatz(t, g + f + j.beitrag, j.quote, brutto));
       const nettoFrei = Math.exp(vergleich.m + vergleich.s * z) * (1 - KOSTEN_FREI);
       g = (g + j.gefoerdert) * netto + j.zulage;
       f = (f + j.frei) * netto;
@@ -161,8 +161,8 @@ function sparplan(e, r, { zulagen, kostenSatz }) {
     const { gefoerdert: bg, frei: bf } = jahresBeitraege(e, t);
     freiEingezahlt += bf;
     eingezahlt += bg + bf;
-    const k = kostenSatz(t, g + f + bg + bf, aktienImJahr(e, t));
     const rendite = typeof r === 'function' ? r(e, t) : r;
+    const k = kostenSatz(t, g + f + bg + bf, aktienImJahr(e, t), 1 + rendite);
     const faktor = (1 + rendite) * (1 - k);
     g = (g + bg) * faktor + (zulagen ? zulageImJahr(e, t) : 0);
     f = (f + bf) * faktor;

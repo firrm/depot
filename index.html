@@ -6,23 +6,24 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
     "./js/rechner.js": "./js/rechner.js?v=8",
-    "./js/zulage.js": "./js/zulage.js?v=5",
+    "./js/zulage.js": "./js/zulage.js?v=6",
     "./js/phasen.js": "./js/phasen.js?v=3",
     "./js/grafik.js": "./js/grafik.js?v=5",
     "./js/risiko.js": "./js/risiko.js?v=2",
     "./js/konsum.js": "./js/konsum.js?v=7",
-    "./js/modell.js": "./js/modell.js?v=5",
-    "./js/anbieter.js": "./js/anbieter.js?v=3"
+    "./js/modell.js": "./js/modell.js?v=6",
+    "./js/anbieter.js": "./js/anbieter.js?v=4",
+    "./js/kostenanzeige.js": "./js/kostenanzeige.js?v=2"
   }
 }
 </script>
-<script type="module" src="js/app.js?v=18"></script>
+<script type="module" src="js/app.js?v=19"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -615,6 +616,11 @@
         <p><span>Netto bis <span data-e="ende">85</span> · Mittel</span> <b data-e="rente">–</b></p>
       </div>
       <div class="bilanz">
+        <div id="kostenquelle" hidden>
+          <p id="kostenname"></p>
+          <a id="zum-angebot" href="#anbieter">Zum Angebot</a>
+          <button type="button" id="abwahl">Auswahl aufheben</button>
+        </div>
         <p class="auszahlung"><strong data-e="rente">–</strong> <span>im Monat bis <b data-e="ende">85</b></span></p>
         <p class="auszahlplan">Mittlerer Verlauf · netto in heutiger Kaufkraft</p>
         <p id="monatsband">In 8 von 10 Simulationen <span><b data-e="unten">–</b> bis <b data-e="oben">–</b></span></p>
@@ -624,7 +630,6 @@
         <p class="erstattung"><b>Zusätzlich aufs Konto</b> <strong data-e="erstattung">–</strong></p>
         <p class="einheit">Geschätzte Steuererstattung über die Sparzeit in heutiger Kaufkraft. Sie ist im Kapitalvergleich nicht enthalten.</p>
         <p class="feldhilfe">Über den freien Sparplan kannst du jederzeit verfügen. Das Depot bleibt in der Regel <a href="#bindung">bis zur Rente gebunden</a>.</p>
-        <p id="kostenquelle" hidden></p>
         <figure class="grafik">
           <figcaption>Depot vor Steuer <span>in heutigen Euro</span></figcaption>
           <p class="einheit" id="jahreswechsel"></p>
@@ -746,8 +751,8 @@
   <div class="lesespalte">
     <h2 id="anbieter-t">Anbieter nach Kosten</h2>
     <p>Die Zulage ist überall gleich, die Gebühren unterscheiden sich. Wie viele Pizzen kosten dich die Gebühren über deine Laufzeit?</p>
-    <p><b>Keine Anlageberatung oder Empfehlung.</b> Der Vergleich zeigt nur eine Auswahl von Anbietern. Prüfe vor dem Abschluss die aktuellen Konditionen beim Anbieter.</p>
-    <p class="vergleichsbasis" hidden><b id="vergleichswerte"></b> <a href="#rechner">Ändern</a></p>
+    <p><b>Keine Anlageberatung oder Empfehlung.</b> Wir zeigen eine Auswahl öffentlich beschriebener Depotangebote von Banken, Brokern, Fondsgesellschaften, Vermögensverwaltern und Versicherern. Wir rechnen nur mit zugeordnetem <a href="https://www.bzst.de/DE/Unternehmen/RenteVorsorge/ZertifizierungAltersvorsorgeprodukte/ListeZertifikate/listezertifikate_node.html">BZSt-Zertifikat</a> und veröffentlichten regulären Kosten des Anbieters. Die Kostenarten unterscheiden sich. Vergleiche vor allem die Effektivkosten im Produktinformationsblatt. Prüfe vor dem Abschluss die aktuellen Konditionen beim Anbieter.</p>
+    <div class="vergleichsbasis" hidden><div id="vergleichswerte"></div><a href="#rechner">Annahmen ändern</a></div>
     <p class="anm" id="ohne-zulage" hidden>Unter 10 € im Monat entfällt die Zulage. <button type="button" id="zum-minimum">Mit 10 € rechnen</button></p>
     <p class="stand" id="stand">Stand der Anbieterdaten: wird geladen …</p>
   </div>
@@ -795,7 +800,7 @@
     </div>
     <div>
       <p><b>Quellen</b> · <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF zur Reform der privaten Altersvorsorge</a> · Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156 · <a href="https://www.gesetze-im-internet.de/invstg_2018/__2.html">§ 2</a> und <a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html">§ 20 InvStG</a> · <a href="#quellen">Quellen im Anbietervergleich</a></p>
-      <p>Texte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> · Code und Anbieterdaten unter MIT-Lizenz</p>
+      <p>Texte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> · Code und Anbieterdaten unter <a href="LICENSE.txt">MIT-Lizenz</a></p>
     </div>
   </div>
 </footer>

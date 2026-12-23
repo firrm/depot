@@ -86,6 +86,23 @@ function leseEingaben() {
   return e;
 }
 
+function bedingungen(a) {
+  return [a.aktion?.nur_standard && 'Aktion nur im Standarddepot.',
+    a.aktion?.extern && 'Externe Erstattung bleibt unberücksichtigt.',
+    a.wechsel_euro && `Anbieterwechsel in den ersten fünf Jahren ${geld.format(a.wechsel_euro)}.`,
+    a.bedingungen].filter(Boolean).join(' ');
+}
+
+function anbieterHinweis(a) {
+  const link = (url, text) => `<a href="${maskiere(url)}" aria-label="${text} für ${maskiere(a.name)}">${text}</a>`;
+  return `<span class="a-hinweis">${maskiere(a.hinweis)} ${maskiere(bedingungen(a))}
+    ${link(a.quelle, 'Quelle')} ${a.zweitquelle ? link(a.zweitquelle, 'Weitere Quelle') : ''}</span>`;
+}
+
+function kostenname() {
+  return gewaehlt ? `Kosten von ${gewaehlt.name} · deine eigene Modellmischung` : '';
+}
+
 function zeigeKostenplan(dauer) {
   const aktiv = !!gewaehlt;
   $('#plan-wahl').hidden = aktiv;
@@ -97,9 +114,11 @@ function zeigeKostenplan(dauer) {
     plan.replaceChildren();
     if (!aktiv) continue;
     const name = document.createElement('b');
-    name.textContent = gewaehlt.name;
+    name.textContent = kostenname();
     plan.append(name);
-    for (const stufe of kostenstufen(dauer, gewaehlt.aktion)) {
+    const stufen = kostenstufen(dauer, gewaehlt.aktion);
+    if (gewaehlt.monat_euro) stufen.push(`Plus ${geld.format(gewaehlt.monat_euro)} monatlich`);
+    for (const stufe of [...stufen, gewaehlt.hinweis, bedingungen(gewaehlt)].filter(Boolean)) {
       const zeile = document.createElement('span');
       zeile.textContent = stufe;
       plan.append(zeile);
@@ -268,6 +287,7 @@ function zeigeAuszahlung(e, r) {
   setze('eingezahlt', euro(r.eingezahltReal));
   const status = $('#rechner-status');
   const meldung = [
+    kostenname(),
     `${euro(e.sparrateMonat)} Sparrate. Zulage im ersten Jahr umgerechnet ${$('#grundbetrag').textContent}.`,
     $('#zusatzfoerderung').textContent,
     `Im mittleren Verlauf monatlich ${geld.format(monatsrate)} nach Steuer bis ${e.bisAlter}.`,
@@ -347,7 +367,8 @@ function rechne() {
   gleichlauf.hidden = !r.band.mit.p50.every((v, i) => Math.abs(v - r.band.ohne.p50[i]) < 0.005);
   if (!gleichlauf.hidden) $('#grafik-text').textContent += ' ' + gleichlauf.textContent;
   $('#kostenquelle').hidden = !gewaehlt;
-  $('#kostenquelle').textContent = gewaehlt ? `Gerechnet mit ${gewaehlt.name}` : '';
+  $('#kostenname').textContent = kostenname();
+  $('#zum-angebot').hash = gewaehlt ? 'aktive-kosten' : 'anbieter';
 
   zeigeVergleich(e);
 }
@@ -364,11 +385,11 @@ function zeigeVergleich(e) {
   const familie = e.kinder === 1 ? '1 Kind' : e.kinder + ' Kinder';
   const rest = e.kinder ? ' (' + e.kinderJahre.map(j => kinderdauer(j, e.jahre)).join(' / ') + ' J.)' : '';
   const bonus = foerderungImStartjahr(e).bonus ? 'mit Bonus' : 'ohne Bonus';
-  $('#vergleichswerte').textContent = [
-    euro(e.sparrateMonat) + ' monatlich', e.jahre + ' Jahre', prozent(e.aktienquote, 0) + ' Aktien',
-    familie + rest, bonus, prozent(e.inflation) + ' Inflation',
-    prozent(portfolio(e.aktienquote, e).mu) + ' erwartete Bruttorendite pro Jahr',
-  ].join(' · ');
+  const markt = portfolio(e.aktienquote, e);
+  $('#vergleichswerte').innerHTML = `
+    <p><b>Sparplan</b> ${euro(e.sparrateMonat)} monatlich · ${e.jahre} Jahre · ${e.dynamik ? 'mit Inflationsausgleich' : 'feste Rate'}</p>
+    <p><b>Familie</b> ${familie}${rest} · ${bonus}</p>
+    <p><b>Markt</b> ${prozent(e.aktienquote, 0)} Aktien · ${e.geldmarkt ? 'Geldmarkt' : 'Anleihen'} · ${e.umschichten ? 'mit' : 'ohne'} Umschichtung · ${prozent(e.inflation)} Inflation · ${prozent(markt.mu)} erwartete Bruttorendite der Zielmischung</p>`;
   $('.vergleichsbasis').hidden = false;
   $('#ohne-zulage').hidden = mitZulage;
   ziel.replaceChildren();
@@ -387,7 +408,7 @@ function zeigeVergleich(e) {
     const einheit = best.some(({ k }) => k.euroReal < PIZZA)
       ? 'Beträge unter einer Pizza zeigen wir in Euro. ' : '';
     legende.innerHTML = `<b>1 Pizza = ${euro(PIZZA)}</b> in heutiger Kaufkraft. <b>Violett</b> zeigt Gebühren und entgangene Erträge vor Steuer. `
-      + einheit + marke + 'Wähle einen Anbieter für den Rechner.';
+      + einheit + marke + 'Übernimm nur die Kosten. Deine Modellmischung bleibt gleich und kann vom Produkt abweichen.';
     ziel.append(legende);
   } else {
     const p = document.createElement('p');
@@ -411,16 +432,17 @@ function zeigeVergleich(e) {
       const tr = document.createElement('tr');
       const aktiv = gewaehlt?.name === a.name;
       if (aktiv) tr.className = 'gewaehlt';
-      const abwahl = aktiv ? `<span class="abwahl">Auswahl aufheben · zurück zu ${satz(Number(eigeneKosten) / 100)}</span>` : '';
+      const abwahl = aktiv ? `<span class="abwahl">Auswahl aufheben · zurück zu ${satz(Number(eigeneKosten) / 100)}</span>` : '<span class="abwahl">Kosten übernehmen</span>';
       const marke = mitZulage ? `<span class="a-zulage" style="left:${(zulagePizzen / skala) * 100}%"></span>` : '';
       const anteil = mitZulage ? zulagenanteil(k.pizzen / zulagePizzen) : '';
       const stufen = kostenstufen(dauerKosten(a, e.aktienquote), a.aktion);
       const betrag = k.euroReal >= PIZZA ? `<small>${euro(k.euroReal)}</small>` : '';
       tr.innerHTML = `<th scope="row"><button type="button" class="anbieter-wahl" data-name="${maskiere(a.name)}" aria-pressed="${aktiv}">${maskiere(a.name)}${abwahl}</button>`
-        + `<span class="a-typ">${maskiere(a.typ)}</span><span class="a-hinweis">${maskiere(a.hinweis ?? '')} <a href="${maskiere(a.quelle)}" aria-label="Quelle für ${maskiere(a.name)}">Quelle</a></span></th>`
-        + `<td class="a-kosten">${maskiere(stufen[0])}${stufen[1] ? `<small>${maskiere(stufen[1])}</small>` : ''}</td>`
+        + `<span class="a-typ">${maskiere(a.typ)} · Zertifikat ${maskiere(a.zertifikat)}</span>${anbieterHinweis(a)}</th>`
+        + `<td class="a-kosten"><small>${maskiere(a.kostenart)}</small>${maskiere(stufen[0])}${a.monat_euro ? `<small>+ ${geld.format(a.monat_euro)} monatlich</small>` : ''}${stufen[1] ? `<small>${maskiere(stufen[1])}</small>` : ''}</td>`
         + `<td class="a-wert">${maskiere(kostenbetrag(k.euroReal))}${betrag}<span class="a-skala" aria-hidden="true"><span class="a-balken" style="width:${(k.pizzen / skala) * 100}%"></span>${marke}</span></td>`
         + (mitZulage ? `<td class="a-anteil">${maskiere(anteil)}</td>` : "");
+      if (aktiv) tr.querySelector('button').id = 'aktive-kosten';
       tr.querySelector('button').addEventListener('click', () => waehle(a));
       tbody.append(tr);
     }
@@ -430,11 +452,11 @@ function zeigeVergleich(e) {
   if (offen.length) {
     const tbody = document.createElement('tbody');
     tbody.className = 'angekuendigt';
-    tbody.innerHTML = `<tr class="zwischenkopf"><th scope="rowgroup" colspan="${spalten}">Angekündigt, noch nicht bestätigt <small>Dauerhafte Kosten fehlen auf der Anbieterseite, deshalb ohne Rechnung.</small></th></tr>`;
+    tbody.innerHTML = `<tr class="zwischenkopf"><th scope="rowgroup" colspan="${spalten}">Weitere Angebote ohne Rechnung <small>Regulärer Preis oder Zertifikatszuordnung noch offen.</small></th></tr>`;
     for (const a of offen) {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<th scope="row"><span class="a-name">${maskiere(a.name)}</span><span class="a-typ">${maskiere(a.typ)}</span></th>`
-        + `<td colspan="${spalten - 1}"><span class="a-hinweis">${maskiere(a.hinweis ?? '')} <a href="${maskiere(a.quelle)}" rel="noopener">Quelle</a></span></td>`;
+      tr.innerHTML = `<th scope="row"><span class="a-name">${maskiere(a.name)}</span><span class="a-typ">${maskiere(a.typ)} · ${maskiere(a.kostenart)}${a.zertifikat ? ' · Zertifikat ' + maskiere(a.zertifikat) : ''}</span></th>`
+        + `<td colspan="${spalten - 1}">${anbieterHinweis(a)}</td>`;
       tbody.append(tr);
     }
     tabelle.append(tbody);
@@ -444,14 +466,17 @@ function zeigeVergleich(e) {
   if (!zeigeBest) return;
   const methodik = document.createElement('p');
   methodik.className = 'quelle';
-  methodik.innerHTML = '<b>So rechnen wir.</b> Wir gewichten bekannte Fondskosten nach deiner festen Aktienquote. '
+  methodik.innerHTML = '<b>So rechnen wir.</b> Wir starten im Januar 2027 und gewichten die Fondskosten jedes Jahr nach deiner Modellmischung. '
+    + 'Die TER erfasst laufende Fondskosten. Ein Entgelt kann einzelne Leistungen betreffen. Nur Effektivkosten bilden die Kosten der Ansparphase nach einheitlicher Methode ab. '
     + '„Kostet dich“ umfasst laufende Gebühren und entgangene Erträge. '
     + 'Wir rechnen mit erwarteter Rendite in heutiger Kaufkraft vor Steuer. '
-    + 'Freiwillige Erstattungen ohne Enddatum lassen wir außen vor.';
+    + 'Aktionen setzen erfüllte Bedingungen voraus. Wir verrechnen Erstattungen im Depot im selben Jahr und feste Monatsgebühren gesammelt am Jahresende. Freiwillige und externe Erstattungen bleiben außen vor. Zusätzliche Transaktionskosten, Wechselgebühren und Kosten der Auszahlung rechnen wir nicht gesondert ein.';
   ziel.append(methodik);
 }
 
-function waehle(a) {
+$('#abwahl').addEventListener('click', () => waehle(gewaehlt, true));
+
+function waehle(a, imRechner = false) {
   verwerfeSicherung();
   gewaehlt = gewaehlt?.name === a.name ? null : a;
   if (!gewaehlt) form.elements.kosten.value = eigeneKosten;
@@ -459,7 +484,8 @@ function waehle(a) {
   zeigeFoerderung(leseEingaben());
   rechne();
   if (!gewaehlt) {
-    $(`.anbieter-wahl[data-name="${CSS.escape(a.name)}"]`)?.focus();
+    if (imRechner) $('#rechner-t').focus();
+    else $(`.anbieter-wahl[data-name="${CSS.escape(a.name)}"]`)?.focus();
     return;
   }
   history.replaceState({ anbieter: a.name, position: window.scrollY }, '');
@@ -485,10 +511,10 @@ async function ladeAnbieter() {
       `<li><a href="${maskiere(a.quelle)}" rel="noopener">${maskiere(a.name)}</a></li>`).join('');
     $('#anbieterquellen').hidden = false;
     const s = stand(daten.anbieter);
-    standText.textContent = `Stand der Anbieterdaten: ${s.datum.toLocaleDateString('de-DE')}. Bestätigte Kosten stammen von der Seite des Anbieters.`;
+    standText.textContent = `Stand der Anbieterdaten: ${s.datum.toLocaleDateString('de-DE')}.`;
     if (s.veraltet) {
       standText.classList.add('veraltet');
-      standText.textContent += ' Achtung: Diese Daten sind älter als sieben Monate und möglicherweise veraltet.';
+      standText.textContent += ' Prüffrist abgelaufen. Bitte kontrolliere die aktuellen Anbieterpreise.';
     }
     rechne();
     if (location.hash === '#quellen') {
@@ -541,7 +567,8 @@ function starteNavigation() {
     if (['#was', '#was-t'].includes(location.hash)) {
       history.replaceState(history.state, '', '#zulage');
     }
-    const ziel = document.getElementById(location.hash.slice(1));
+    const ziel = document.getElementById(location.hash.slice(1))
+      ?? (location.hash === '#aktive-kosten' ? $('#anbieter') : null);
     const fach = ziel?.closest('details');
     if (fach) fach.open = true;
     const seite = ziel?.closest('.seite');

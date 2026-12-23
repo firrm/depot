@@ -24,5 +24,5 @@ test('Der Aktionszeitraum steht vor dem Folgesatz', () => {
 test('Freiwillige Erstattungen zählen nicht zum Kostenplan', () => {
   const [satz, hinweis] = kostenstufen(0.002, { kosten: 0, freiwillig: true });
   assert.match(satz, /0,20 %/);
-  assert.match(hinweis, /Ohne freiwillige Erstattung/);
+  assert.match(hinweis, /Mit freiwilliger Erstattung/);
 });
