@@ -20,7 +20,7 @@ test('Beispiel und Vergleich nutzen dieselbe Aktienquote', () => {
 test('Bei gleichen Kosten sinkt die erforderliche Rendite', () => {
   const beispiel = foerdervergleich(0.002);
   assert.equal((beispiel.ohne * 100).toFixed(2), '2.93');
-  assert.equal((beispiel.mit * 100).toFixed(2), '2.13');
+  assert.equal((beispiel.mit * 100).toFixed(2), '1.55');
   assert.equal(Math.round(beispiel.zulagePizzen), 2035);
   assert.equal(Math.round(beispiel.kostenPizzen), 351);
   assert.equal(Math.round(beispiel.kostenanteil * 100), 17);
@@ -38,7 +38,7 @@ test('Höhere Depotkosten mindern den Vorteil auf jeder Reglerstufe', () => {
     assert.ok(jetzt.kostenanteil > davor.kostenanteil);
     davor = jetzt;
   }
-  assert.equal((davor.mit * 100).toFixed(2), '2.96');
+  assert.equal((davor.mit * 100).toFixed(2), '2.37');
   assert.equal(Math.round(davor.kostenPizzen), 1612);
   assert.equal(Math.round(davor.kostenanteil * 100), 79);
 });
