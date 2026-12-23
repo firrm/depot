@@ -2,7 +2,13 @@
 
 [Zum Vorsorgedepot](https://firrm.github.io/depot/) · [Rechner](https://firrm.github.io/depot/#rechner) · [Anbietervergleich](https://firrm.github.io/depot/#anbieter)
 
-Sieben interaktive Kapitel erklären die Altersvorsorge. Der Rechner und der Anbietervergleich laufen direkt im Browser.
+Acht interaktive Kapitel erklären die Altersvorsorge. Der Rechner und der Anbietervergleich laufen direkt im Browser.
+
+## Zwei Depots bei gleichem Konsumverzicht
+
+Kapitel 3 zeigt die Anlage vor persönlichen Steuern. [Kapitel 4](https://firrm.github.io/depot/#steuern) isoliert den Steuereffekt an einer Einmalanlage. Eine Pizza kostet heute 10 €. Das vereinfachte Modell unterstellt vollständigen Sonderausgabenabzug und 25 % Steuer auf Gewinne beim Verkauf. Die drei Regler gelten nur für dieses Beispiel.
+
+Kapitel 5 zeigt für 150 € Eigenbeitrag im Monat den Schnittpunkt bei konstanter Rendite. Aktienquote und Kostenplan folgen dem Rechner. Der Rechner selbst simuliert 2.000 Marktverläufe. Die geschätzte Erstattung mindert in jedem Jahr den Konsumverzicht und damit die Einzahlung ins normale Depot. Die Modellrechnung verrechnet sie am Jahresanfang, obwohl sie in der Praxis später kommt. Die Zulage fließt zum Jahresende ins Vorsorgedepot. Die gesonderten Kennzahlen für den reinen Zulagenwert verwenden gleiche Eigenbeiträge vor Steuern.
 
 ## Lokal starten
 

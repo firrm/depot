@@ -15,7 +15,7 @@ Web, Read, code-led. Deutsch, mobil ab 360 px, lokale Schriften und ES-Module. Z
 
 **OWN-WORLD:** Ein heller, am Handy auf dem Weg zur Vorlesung lesbarer Plan. Inter Display Bold, klare Strecken, offene Haltestellen und gefüllte Standortmarken. Tinte auf Weiß, Blau für die Erklärung, Gelb für den Rechner und Grün für den Vergleich. Dieselben Formen führen durch Regler, Tabellen und Diagramme.
 
-**STORY:** Erklärung, Rechner und Vergleich sind sofort erreichbar. Sieben einzeln verlinkbare Kapitel mit Vor- und Rückweg führen von zwei Pizzen heute über Kaufkraft und Zulage bis zum Anbietervergleich. Rechnerwerte bleiben beim Wechsel erhalten.
+**STORY:** Erklärung, Rechner und Vergleich sind sofort erreichbar. Acht einzeln verlinkbare Kapitel mit Vor- und Rückweg führen von zwei Pizzen heute über Kaufkraft, Steuern und Zulage bis zum Anbietervergleich. Rechnerwerte bleiben beim Wechsel erhalten.
 
 **FIRST VIEWPORT:** Weißer Kopf mit FiRRM-Marke 07M und Seitentitel. In den Kapiteln steht das Symbol. „Heute sparen. Morgen Pizza?“ auf zwei Zeilen, kurzer Einstieg, dann ein Linienknoten mit Pizza und drei gleichrangige Ziele untereinander. Auf dem Handy rund 49 px Titel und 90 px pro Ziel. Auf breiten Bildschirmen steht die Frage links vom Plan. Der Umrechnungssatz steht beim Einstieg.
 
