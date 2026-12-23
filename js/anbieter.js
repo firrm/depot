@@ -3,7 +3,7 @@ import { VORGABEN, PIZZA, erwarteteRendite, deterministisch } from './modell.js'
 export const TYPEN = ['Neobroker', 'Direktbank', 'Sparkasse', 'Filialbank', 'Robo', 'Fondsgesellschaft', 'Versicherer'];
 const STATUS = ['bestaetigt', 'angekuendigt'];
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
-const MONATE_GUELTIG = 7;
+const KOSTENARTEN = ['TER', 'Entgelt', 'Effektivkosten', 'Entgelt + TER'];
 
 function gueltigesDatum(text) {
   if (typeof text !== 'string' || !DATUM.test(text)) return false;
@@ -51,14 +51,31 @@ export function pruefe(daten) {
     if (!TYPEN.includes(a.typ)) fehler.push(`${wo}: Typ unbekannt`);
     if (!STATUS.includes(a.status)) fehler.push(`${wo}: Status unbekannt`);
     const k = a.kosten_dauerhaft;
-    if (!gueltigerSatz(k) && !(gueltigerSatz(k?.aktien) && gueltigerSatz(k?.anleihen)))
+    if (!KOSTENARTEN.includes(a.kostenart)) fehler.push(`${wo}: Kostenart fehlt`);
+    if (a.status === 'bestaetigt' || a.zertifikat != null) {
+      if (typeof a.zertifikat !== 'string' || !/^\d{6}$/.test(a.zertifikat))
+        fehler.push(`${wo}: Zertifikat fehlt`);
+    }
+    for (const feld of ['monat_euro', 'wechsel_euro']) {
+      if (a[feld] != null && !(Number.isFinite(a[feld]) && a[feld] >= 0))
+        fehler.push(`${wo}: ${feld} ungültig`);
+    }
+    if (a.zweitquelle && !sichereQuelle(a.zweitquelle)) fehler.push(`${wo}: Zweitquelle ungültig`);
+    if (!(k === null && a.status === 'angekuendigt') && !gueltigerSatz(k) && !(gueltigerSatz(k?.aktien) && gueltigerSatz(k?.anleihen)))
       fehler.push(`${wo}: Kosten unplausibel`);
     if (!gueltigesDatum(a.geprueft_am)) fehler.push(`${wo}: Prüfdatum ungültig`);
     if (!sichereQuelle(a.quelle)) fehler.push(`${wo}: Quelle ungültig`);
     if (a.aktion != null) {
       const { kosten, bis, bis_betrag, freiwillig } = a.aktion;
       if (!gueltigerSatz(kosten)) fehler.push(`${wo}: Aktionskosten ungültig`);
-      if (bis !== null && !gueltigesDatum(bis)) fehler.push(`${wo}: Aktionsende ungültig`);
+      const { jahre } = a.aktion;
+      if (jahre != null && (!Number.isInteger(jahre) || jahre < 1 || bis != null))
+        fehler.push(`${wo}: Aktionsdauer ungültig`);
+      for (const feld of ['extern', 'nur_standard']) {
+        if (a.aktion[feld] != null && typeof a.aktion[feld] !== 'boolean')
+          fehler.push(`${wo}: ${feld} ungültig`);
+      }
+      if (bis != null && !gueltigesDatum(bis)) fehler.push(`${wo}: Aktionsende ungültig`);
       if (bis_betrag != null && !(Number.isFinite(bis_betrag) && bis_betrag > 0))
         fehler.push(`${wo}: Betragsgrenze ungültig`);
       if (freiwillig !== undefined && typeof freiwillig !== 'boolean')
@@ -71,13 +88,19 @@ export function pruefe(daten) {
 // Kostensatz eines Jahres samt Aktion
 export function kostenplan(anbieter, start = new Date('2027-01-01'), aktienquote = VORGABEN.aktienquote) {
   const { aktion } = anbieter;
-  return (t, wert, quote = aktienquote) => {
+  const jahre = aktion?.bis ? Number(aktion.bis.slice(0, 4)) - start.getUTCFullYear() + 1
+    : aktion?.jahre ?? Infinity;
+  const rabatt = aktion && !aktion.freiwillig && !aktion.extern;
+  const fix = 12 * (anbieter.monat_euro ?? 0);
+  return (t, wert, quote = aktienquote, brutto = 1) => {
     const dauer = dauerKosten(anbieter, quote);
-    if (!aktion || aktion.freiwillig) return dauer;
-    const jahresBeginn = new Date(Date.UTC(start.getUTCFullYear() + t - 1, 0, 1));
-    if (aktion.bis && jahresBeginn > new Date(aktion.bis)) return dauer;
-    if (!aktion.bis_betrag || wert <= aktion.bis_betrag) return aktion.kosten;
-    return (aktion.bis_betrag * aktion.kosten + (wert - aktion.bis_betrag) * dauer) / wert;
+    let satz = dauer;
+    if (rabatt && t <= jahre) {
+      const grenze = aktion.bis_betrag;
+      satz = !grenze || wert <= grenze ? aktion.kosten
+        : (grenze * aktion.kosten + (wert - grenze) * dauer) / wert;
+    }
+    return fix && wert > 0 ? Math.min(1, satz + fix / (wert * brutto)) : satz;
   };
 }
 
@@ -95,7 +118,10 @@ export function kostenUeberLaufzeit(anbieter, eingabe, start) {
 export function stand(liste, heute = new Date()) {
   const datum = new Date(Math.min(...liste.map((a) => new Date(a.geprueft_am))));
   const grenze = new Date(datum);
-  grenze.setUTCMonth(grenze.getUTCMonth() + MONATE_GUELTIG);
+  const monate = datum < new Date('2027-07-01') ? 2 : 7;
+  grenze.setUTCMonth(grenze.getUTCMonth() + monate + 1, 0);
+  grenze.setUTCDate(Math.min(datum.getUTCDate(), grenze.getUTCDate()));
+  grenze.setUTCHours(23, 59, 59, 999);
   return { datum, veraltet: heute > grenze };
 }
 
@@ -105,5 +131,5 @@ export function bestaetigte(liste) {
 
 export function freigegeben(liste) {
   const b = bestaetigte(liste);
-  return b.length >= 8 && new Set(b.map((a) => a.typ)).size >= 3;
+  return liste.some(a => a.typ === 'Versicherer') && b.length >= 8 && new Set(b.map((a) => a.typ)).size >= 3;
 }

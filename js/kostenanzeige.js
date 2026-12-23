@@ -20,15 +20,16 @@ export function zulagenanteil(anteil) {
 }
 
 export function kostenstufen(dauer, aktion) {
-  if (!aktion) return [satz(dauer)];
+  if (!aktion || aktion.extern) return [satz(dauer)];
   if (aktion.freiwillig) {
-    return [satz(dauer), `Ohne freiwillige Erstattung auf ${satz(aktion.kosten)}`];
+    return [satz(dauer), `Mit freiwilliger Erstattung ${satz(aktion.kosten)}, hier nicht eingerechnet`];
   }
   const bis = aktion.bis && Number(aktion.bis.slice(0, 4));
   let zeit = `Ab ${START_JAHR}`;
+  if (aktion.jahre) zeit = `Jahr 1–${aktion.jahre}`;
   if (bis) zeit = bis === START_JAHR ? String(bis) : `${START_JAHR}–${bis}`;
   const grenze = aktion.bis_betrag ? ` bis ${ganz.format(aktion.bis_betrag)} €` : '';
   const stufen = [`${zeit} · ${satz(aktion.kosten)}${grenze}`];
-  if (bis || grenze) stufen.push(`${grenze ? 'Sonst' : 'Danach'} · ${satz(dauer)}`);
+  if (bis || aktion.jahre || grenze) stufen.push(`${grenze ? 'Sonst' : 'Danach'} · ${satz(dauer)}`);
   return stufen;
 }
