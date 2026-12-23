@@ -137,7 +137,7 @@ Im Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich ze
 
 **Key Characteristics:**
 
-- Drei gleichrangige Einstiege, sieben direkt verlinkte Haltestellen.
+- Drei gleichrangige Einstiege, acht direkt verlinkte Haltestellen.
 - Inter Display Bold, dunkle Tinte und offene Flächen.
 - Eine Pizza entspricht 10 € heutiger Kaufkraft.
 
@@ -163,7 +163,7 @@ Die Palette **Tinte** verbindet dunkle Schrift auf Weiß mit drei gut unterschei
 
 ### Named Rules
 
-**Die Regel für Portfoliodaten.** Verlustrot und dunkles Gewinngrün bleiben den Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. Beim Aktienanteil verläuft die Risikoskala von Grün über Gelb zu Rot. „Weniger Risiko“ und „Mehr Risiko“ benennen die Richtung auch ohne Farbe.
+**Die Regel für Portfoliodaten.** Verlustrot und dunkles Gewinngrün bleiben den Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter dem realen Konsumverzicht. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. Beim Aktienanteil verläuft die Risikoskala von Grün über Gelb zu Rot. „Weniger Risiko“ und „Mehr Risiko“ benennen die Richtung auch ohne Farbe.
 
 ## Typography
 
@@ -211,7 +211,7 @@ Kreise markieren Halte, Reglergriffe und Messpunkte. Knöpfe, Tabellen, Eingabef
 
 Der weiße Kopf zeigt auf der Startseite die unveränderte FiRRM-Marke 07M, in den Kapiteln das Symbol. Beide führen zusammen mit dem Seitentitel zum Einstieg. Über 32rem steht rechts der Monat. Der Linienplan kombiniert eine SVG-Zeichnung mit drei ganzflächig verlinkten Zeilen (mindestens 5.7rem hoch, ab 60rem 6.5rem). Bei Hover und Tastaturfokus füllt sich der Halt in Streckenfarbe und der Text wird unterstrichen.
 
-Im Kapitel unterstreicht die Streckenfarbe den aktiven Bereich (`aria-current="location"`) und den Bereich unter dem Zeiger. Die Halte 1 bis 4 sind blau, 5 gelb, 6 und 7 grün. Hover füllt den Kreis mit Tinte. Der Standort (`aria-current="step"`) trägt zusätzlich eine äußere Kontur und einen fetten Namen.
+Im Kapitel unterstreicht die Streckenfarbe den aktiven Bereich (`aria-current="location"`) und den Bereich unter dem Zeiger. Die Halte 1 bis 5 sind blau, 6 gelb, 7 und 8 grün. Hover füllt den Kreis mit Tinte. Der Standort (`aria-current="step"`) trägt zusätzlich eine äußere Kontur und einen fetten Namen.
 
 ### Vor und zurück
 
@@ -225,13 +225,17 @@ Blau zeigt heutigen Konsum und Rente. Eine gestrichelte Kontur zeigt den Verzich
 
 ### Rendite und Risiko
 
-Alle drei Anlagen teilen eine Skala in Pizzen. Die gestrichelte Linie markiert die reale Einzahlung. Offene Kreise zeigen das 10. und 90. Perzentil, ein gefüllter Punkt den Median. Beim Wechsel des Verlaufs wandert die Pizza in 440 ms zum gewählten Wert. Bei reduzierter Bewegung springt sie direkt dorthin. Bis 23rem bleiben drei Skalenwerte sichtbar. Die Tabelle lässt sich aufklappen. Schalter und Tabelle verwenden dieselben Gesichter und Szenarionamen wie der Rechner. Die hellgelbe Spalte folgt der Auswahl im jeweiligen Kapitel.
+Alle drei Anlagen teilen eine Skala in Pizzen vor persönlichen Steuern. Die gestrichelte Linie markiert die reale Einzahlung. Offene Kreise zeigen das 10. und 90. Perzentil, ein gefüllter Punkt den Median. Beim Wechsel des Verlaufs wandert die Pizza in 440 ms zum gewählten Wert. Bei reduzierter Bewegung springt sie direkt dorthin. Bis 23rem bleiben drei Skalenwerte sichtbar. Die Tabelle lässt sich aufklappen. Schalter und Tabelle verwenden dieselben Gesichter und Szenarionamen wie der Rechner. Die hellgelbe Spalte folgt der Auswahl im jeweiligen Kapitel.
 
 Das μ-σ-Diagramm unter „Weitere Details“ zeigt nominale Jahreswerte. Der gelbe Punkt folgt dem Regler für den Aktienanteil. Die horizontale Achse misst die Standardabweichung, die vertikale die erwartete Rendite.
 
+### Steuern
+
+Von einer Pizza führen zwei Linien zum Vorsorgedepot (4a, blau) und zum normalen Depot (4b, grau gestrichelt). Dieselben Linien zeigen die Kaufkraft nach Steuern. Der gelbe Punkt markiert den Schnittpunkt. Die drei Regler verändern das Beispiel unabhängig vom Rechner.
+
 ### Depot und Zulage
 
-„Depot & Zulage“ verbindet die Einführung ins Altersvorsorgedepot mit dem Renditevergleich. Förderregeln und Depotauszug lassen sich einzeln aufklappen. Der Auszug folgt den Eingaben im Rechner. Beispiel und Rechner teilen sich Aktienquote und Kostenplan. Dieselbe Quote bestimmt die erwartete Rendite und die gewichteten Fondskosten. Im Lehrbeispiel bleiben 150 € monatlich und 30 Jahre Laufzeit fest.
+„Zulage“ verbindet die Jahresrechnung mit dem Renditevergleich. Der Kostenregler verschiebt auch den Schnittpunkt des Sparplans. Förderregeln und Depotauszug lassen sich einzeln aufklappen. Der Auszug folgt den Eingaben im Rechner. Beispiel und Rechner teilen sich Aktienquote und Kostenplan. Dieselbe Quote bestimmt die erwartete Rendite und die gewichteten Fondskosten. Im Lehrbeispiel bleiben 150 € monatlich und 30 Jahre Laufzeit fest.
 
 ### Eingaben
 
@@ -245,17 +249,17 @@ Direkt unter der Sparrate steht die auf einen Monat umgerechnete Zulage des erst
 
 Der Risikoregler rastet bei fünf Aktienanteilen ein. Über der Farbspur steht die Aktienquote, darunter die Aufteilung in Aktien und Anleihen oder Geldmarkt. Die Spanne der monatlichen Nettoauszahlungen steht direkt unter der mittleren Auszahlung.
 
-Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen die Spanne für acht von zehn Simulationen, das Nettokapital bei Rentenbeginn, sein Unterschied zum Sparplan ohne Zulage und die Dauer des Auszahlplans. Der Vergleich bleibt beim mittleren Verlauf. Das Diagramm nennt das letzte Sparjahr und das erste Auszahlungsjahr. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Kosten, Steuern und Inflation stehen über den Familienangaben und sind zunächst aufgeklappt. Mobil begleitet eine kompakte Zeile mit Nettozahlung und Spanne die weiteren Regler. Der Pizzavergleich folgt dort unter den Eingaben. Am Desktop bleibt die Nettozahlung beim Scrollen in einer Kurzfassung sichtbar. Auf großen Bildschirmen stehen Verteilung und Tabelle nebeneinander unter beiden Spalten. Nach dem Zurücksetzen stellt „Rückgängig“ alle Eingaben samt Anbieterwahl bis zur nächsten Eingabe wieder her.
+Über der Kurve steht die monatliche Auszahlung nach Steuer in heutiger Kaufkraft. Darunter folgen die Spanne für acht von zehn Simulationen, das Nettokapital bei Rentenbeginn, sein Unterschied zum normalen Depot bei gleichem Verzicht und die Dauer des Auszahlplans. Der Vergleich bleibt beim mittleren Verlauf. Das Diagramm nennt das letzte Sparjahr und das erste Auszahlungsjahr. Auf schmalen Bildschirmen folgen Auszahlung und Kurve direkt auf Sparrate und Laufzeit. Kosten, Steuern und Inflation stehen über den Familienangaben und sind zunächst aufgeklappt. Mobil begleitet eine kompakte Zeile mit Nettozahlung und Spanne die weiteren Regler. Der Pizzavergleich folgt dort unter den Eingaben. Am Desktop bleibt die Nettozahlung beim Scrollen in einer Kurzfassung sichtbar. Auf großen Bildschirmen stehen Verteilung und Tabelle nebeneinander unter beiden Spalten. Nach dem Zurücksetzen stellt „Rückgängig“ alle Eingaben samt Anbieterwahl bis zur nächsten Eingabe wieder her.
 
-Unter der Kurve zeigt die Pizzagrafik den Konsum pro Tag oder Woche. Im schmalen SVG mit 480 Einheiten Breite verwenden die Phasen und der Pfeil 21 Einheiten Schriftgröße, die Balkentitel 19. Wie in Kapitel 1 reicht das Gehalt im Beispiel für zwei Pizzen am Tag, die Rente für eine halbe. Die Sparrate mindert den heutigen Konsum, die mittlere Nettoauszahlung ergänzt die Rente. Beide Balken nutzen denselben Maßstab und zeigen unter der Achse weitere Ausgaben. Für die Umrechnung hat jeder Monat 30 Tage. Über zwölf Pizzen pro Abschnitt steht eine Pizza mit Multiplikator für die Menge.
+Unter der Kurve zeigt die Pizzagrafik den Konsum pro Tag oder Woche. Im schmalen SVG mit 480 Einheiten Breite verwenden die Phasen und der Pfeil 21 Einheiten Schriftgröße, die Balkentitel 19. Wie in Kapitel 1 reicht das Gehalt im Beispiel für zwei Pizzen am Tag, die Rente für eine halbe. Der Eigenbeitrag abzüglich Erstattung mindert den heutigen Konsum, die mittlere Nettoauszahlung ergänzt die Rente. Beide Balken nutzen denselben Maßstab und zeigen unter der Achse weitere Ausgaben. Für die Umrechnung hat jeder Monat 30 Tage. Über zwölf Pizzen pro Abschnitt steht eine Pizza mit Multiplikator für die Menge.
 
 Die Szenarien ordnen 2.000 simulierte Depotwerte nach Steuer von klein nach groß. Jedes der zehn Felder umfasst 200 Ergebnisse. Die Höhe zeigt das Kapital, die horizontale Position den Rang. Der gelbe Punkt markiert die Auswahl. Die Anteile unterhalb und oberhalb der Auswahl stehen in Prozent unter der Grafik.
 
 „Schlecht“, „Mittel“ und „Gut“ wechseln zwischen dem 10., 50. und 90. Perzentil. Gesichter mit unterschiedlichem Ausdruck begleiten die Begriffe im Schalter und in der Tabelle. Im aktiven Schalter erscheint das Gesicht gelb. Die Auswahl aktualisiert die Monatszahlung im Szenario, den Übergang von brutto zu netto und den Vergleich mit dem Sparplan ohne Zulage. Die gewählte Spalte erscheint hellgelb. Die Hauptauszahlung über der Depotkurve zeigt weiterhin den mittleren Verlauf.
 
-Die Tabelle zeigt die Kaufkraft bei Rentenbeginn nach Steuer. Unter „schlecht“, „mittel“ und „gut“ stehen das 10., 50. und 90. Perzentil. Die Depotzeile liegt auf Mint. Liegt der Wert unter den realen Einzahlungen, ergänzt der Rechner die Zahl um „Verlust“.
+Die Tabelle zeigt die Kaufkraft bei Rentenbeginn nach Steuer. Unter „schlecht“, „mittel“ und „gut“ stehen das 10., 50. und 90. Perzentil. Die Depotzeile liegt auf Mint. Liegt der Wert unter dem realen Konsumverzicht, ergänzt der Rechner die Zahl um „Verlust“.
 
-Der Verlauf zeigt reale Werte vor Steuer. Die blaue Linie zeigt den Median des Vorsorgedepots. Die gestrichelte petrolfarbene Linie zeigt den Median des Sparplans ohne Zulage. Ihre Bänder reichen vom 10. bis zum 90. Perzentil (16 % und 13 % Deckkraft). Die gepunktete Linie in Schiefer zeigt die eigenen Einzahlungen. Legende und Textalternative ergänzen die Grafik.
+Der Verlauf zeigt reale Werte vor Steuer. Die blaue Linie zeigt den Median des Vorsorgedepots. Die gestrichelte petrolfarbene Linie zeigt den Median des Sparplans ohne Zulage. Ihre Bänder reichen vom 10. bis zum 90. Perzentil (16 % und 13 % Deckkraft). Die gepunktete Linie in Schiefer zeigt den kumulierten Konsumverzicht. Legende und Textalternative ergänzen die Grafik.
 
 ### Anbietervergleich und Hinweise
 

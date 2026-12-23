@@ -17,7 +17,7 @@ delegated: statisches HTML/CSS/Vanilla-JS (ES-Module) im Stammverzeichnis von `f
 
 ## Product Purpose
 
-Eine Seite, drei Teile: Erklärung (Sparen = Konsum verschieben; nur oberhalb der Inflation; mehr Rendite heißt mehr Risiko; die Zulage senkt die nötige Rendite), ein kleiner Rechner (monatliche Auszahlung und Kapital nach Steuer in heutigen Euro, Spanne schlecht/mittel/gut, Steuer im Alter als Regler) und ein Anbietervergleich über Kosten. Erfolg: Laien gehen mit einer begründeten Einschätzung und wissen, dass Kosten die Zulage auffressen können.
+Eine Seite, drei Teile: Erklärung (Sparen = Konsum verschieben; nur oberhalb der Inflation; mehr Rendite heißt mehr Risiko, Steuern und Förderung verschieben den Vergleich), ein kleiner Rechner (monatliche Auszahlung und Kapital nach Steuer in heutigen Euro, Spanne schlecht/mittel/gut, Steuer im Alter als Regler) und ein Anbietervergleich über Kosten. Erfolg: Laien gehen mit einer begründeten Einschätzung und wissen, dass Kosten die Zulage auffressen können.
 
 ## Positioning
 
@@ -29,7 +29,7 @@ Aufruf auf dem Handy (Link aus Vorlesung/Moodle, aus Gesprächen) und am Laptop.
 
 ## Capabilities and Constraints
 
-- Rechner: Sparrate mit optionalem Inflationsausgleich, Jahre, Inflation, Aktienquote (5 Stufen), Umschichtung, Anleihen oder Geldmarkt, Kinder, unter 25, Steuersätze heute und im Alter, Kosten und Auszahlungsdauer. Die Steuererstattung bleibt außerhalb des Depots. Monte-Carlo im Browser, deterministisch.
+- Rechner: Sparrate mit optionalem Inflationsausgleich, Jahre, Inflation, Aktienquote (5 Stufen), Umschichtung, Anleihen oder Geldmarkt, Kinder, unter 25, Steuersätze heute und im Alter, Kosten und Auszahlungsdauer. Die Steuererstattung bleibt außerhalb des Depots. Sie senkt den Konsumverzicht und die Vergleichsrate im normalen Depot. Monte-Carlo im Browser, deterministisch.
 - Anbieterdaten in `anbieter.json` mit Quellen und Prüfdatum. Prüffrist bis einschließlich Juni 2027 zwei Monate, danach sieben. Der Vergleich erfordert acht bestätigte Angebote aus drei Typen und mindestens einen Versicherer in der Übersicht. Bei fehlender Zertifikatszuordnung oder bloßen Preisgrenzen bleibt das Angebot ohne Rechnung.
 - Deutsch, Du-Form, deutsche Zahlenformate. 1 Pizza = 10 €.
 - Verantwortlich: Lehrstuhl FiRRM, TU Dortmund; Impressum/Datenschutz als Link auf TU-Seiten.

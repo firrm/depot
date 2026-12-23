@@ -7,6 +7,7 @@ import { FOERDERUNG } from './foerderung.js';
 import { pruefe, dauerKosten, kostenUeberLaufzeit, kostenplan, stand, freigegeben, bestaetigte, maskiere } from './anbieter.js';
 import { zeichneBand, zeichneVerteilung, markiereSzenario } from './grafik.js';
 import { starteKonsum } from './konsum.js';
+import { starteSteuern } from './steuern.js';
 import { starteRisiko } from './risiko.js';
 import { bonusMoeglich, START_JAHR, auszahlungsjahr, monatsband, szenario, foerderungImStartjahr, kinderdauer, konsumphasen, zulagenwechsel } from './rechner.js';
 import { zeichnePhasen } from './phasen.js';
@@ -134,7 +135,7 @@ function zeigeRegler() {
   const e = leseEingaben();
   const quote = e.aktienquote;
   $('#pfad').textContent = e.umschichten
-    ? 'Standarddepot · letzte fünf Jahre höchstens 50 % Aktien, letzte zwei höchstens 30 %. Der freie Sparplan behält seine Quote.'
+    ? 'Standarddepot · letzte fünf Jahre höchstens 50 % Aktien, letzte zwei höchstens 30 %. Das normale Depot behält seine Quote.'
     : 'Beide Sparpläne behalten die gewählte Aktienquote.';
   $('#dynamik-info').textContent = e.dynamik
     ? `Im letzten Sparjahr ${geld.format(jahresBeitraege(e, e.jahre).beitrag / 12)} monatlich, höchstens 570 €.`
@@ -166,14 +167,14 @@ function setze(schluessel, text) {
   }
 }
 
-function eingezahltVerlauf(jahreswerte) {
+function verzichtVerlauf(jahreswerte) {
   const reihe = [0];
-  for (const jahr of jahreswerte) reihe.push(reihe.at(-1) + jahr.beitragReal);
+  for (const jahr of jahreswerte) reihe.push(reihe.at(-1) + jahr.verzichtReal);
   return reihe;
 }
 
 function zeigeBand(r) {
-  const eingezahlt = eingezahltVerlauf(r.jahreswerte);
+  const eingezahlt = verzichtVerlauf(r.jahreswerte);
   zeichneBand($('#grafik'), r.band, { startJahr: START_JAHR, eingezahlt });
 }
 
@@ -253,9 +254,9 @@ function zeigeFoerderung(e) {
   }
 }
 
-function zeigeKonsumvergleich(e, monatsrate) {
+function zeigeKonsumvergleich(e, monatsrate, verzicht) {
   const tage = Number(form.elements.pizzatage.value);
-  const mengen = konsumphasen(e.sparrateMonat, monatsrate, tage);
+  const mengen = konsumphasen(verzicht, monatsrate, tage);
   const zeit = tage === 1 ? 'am Tag' : 'pro Woche';
   zeichnePhasen($('#phasenbild'), mengen, zeit);
   setze('spardauer', e.jahre + ' Jahren');
@@ -274,24 +275,28 @@ function zeigeAuszahlung(e, r) {
   setze('unten', geld.format(band.unten));
   setze('oben', geld.format(band.oben));
   setze('rente', geld.format(monatsrate));
-  zeigeKonsumvergleich(e, monatsrate);
+  const verzicht = r.jahreswerte[0].verzicht / 12;
+  setze('normalrate', monatsbetrag(verzicht));
+  setze('eigenrate', monatsbetrag(e.sparrateMonat));
+  zeigeKonsumvergleich(e, monatsrate, verzicht);
   setze('kapital', euro(netto));
   const delta = szenario(r, 'p50').differenz;
   const vergleich = $('#nettovergleich');
   vergleich.innerHTML = Math.abs(delta) < 0.5
-    ? 'Gleich viel wie im Sparplan ohne Zulage.'
-    : `<b>${euro(Math.abs(delta))} ${delta > 0 ? 'mehr' : 'weniger'}</b> als im Sparplan ohne Zulage.`;
+    ? 'Gleich viel wie im normalen Depot.'
+    : `<b>${euro(Math.abs(delta))} ${delta > 0 ? 'mehr' : 'weniger'}</b> als im normalen Depot.`;
   const start = auszahlungsjahr(e.jahre);
   $('#jahreswechsel').textContent = `Stand Ende ${start - 1} · Auszahlung ab ${start}`;
   const { mu, sigma } = portfolio(e.aktienquote, e);
   $('#marktwerte').textContent = `${prozent(e.aktienquote, 0)} Aktien als Zielquote, im letzten Sparjahr ${prozent(aktienImJahr(e, e.jahre), 0)}. Erwartete Jahresrendite der Zielmischung μ vor Kosten und Steuern ${prozent(mu)}. Jährliche Standardabweichung σ ${prozent(sigma, 2)}.`;
-  setze('eingezahlt', euro(r.eingezahltReal));
+  setze('eingezahlt', euro(r.verzichtReal));
   const status = $('#rechner-status');
   const meldung = [
     kostenname(),
     `${euro(e.sparrateMonat)} Sparrate. Zulage im ersten Jahr umgerechnet ${$('#grundbetrag').textContent}.`,
     $('#zusatzfoerderung').textContent,
     `Im mittleren Verlauf monatlich ${geld.format(monatsrate)} nach Steuer bis ${e.bisAlter}.`,
+    `Anfangs ${monatsbetrag(verzicht)} monatlich im normalen Depot.`,
     `Zusätzliche Steuererstattung über die Sparzeit ${euro(r.erstattungReal)}.`,
     `Kapital bei Rentenbeginn ${euro(netto)}. ${vergleich.textContent}`,
   ].join(' ');
@@ -324,7 +329,7 @@ function zeigeSzenario(r, ansagen = false) {
   markiereSzenario($('#szenarien .ergebnistabelle'), q);
   setze('differenz', Math.abs(differenz) < 0.5
     ? `Im ${beschreibung} Verlauf ergeben beide Sparpläne gleich viel.`
-    : `Im ${beschreibung} Verlauf bringt das Depot <b>${euro(Math.abs(differenz))} ${differenz > 0 ? 'mehr' : 'weniger'}</b> als der Sparplan ohne Zulage.`);
+    : `Im ${beschreibung} Verlauf bringt das Depot <b>${euro(Math.abs(differenz))} ${differenz > 0 ? 'mehr' : 'weniger'}</b> als das normale Depot.`);
 }
 
 const vorgabe = leseEingaben();
@@ -337,7 +342,7 @@ function planeAuswertung() {
   clearTimeout(statistikTimer);
   if (!freigabe.checked || freigabe.disabled) return;
   statistikTimer = setTimeout(() => {
-    if (!freigabe.checked || !window.umami?.track || $('#rechner').hidden || document.hidden) return;
+    if (!freigabe.checked || freigabe.disabled || $('#rechner').hidden || document.hidden) return;
     const e = leseEingaben();
     const monat = renteEuroProMonat(letzteSimulation.ende.mit.p50, e.bisAlter);
     const detail = rechenklassen(e, vorgabe, monat, gewaehlt?.name);
@@ -354,12 +359,12 @@ function rechne() {
       const wert = r.ende[art][q];
       const zelle = $(`[data-e="${art}.${q}"]`);
       zelle.textContent = euro(wert);
-      if (wert < r.eingezahltReal) {
+      if (wert < r.verzichtReal) {
         const hinweis = document.createElement('small');
         hinweis.textContent = 'Verlust';
         zelle.append(hinweis);
       }
-      zelle.classList.toggle('rot', wert < r.eingezahltReal);
+      zelle.classList.toggle('rot', wert < r.verzichtReal);
     }
   }
   letzteSimulation = r;
@@ -371,9 +376,9 @@ function rechne() {
   setze('zulage', r.zulageSumme > 0
     ? `${euro(r.zulageReal)}<small>nominal ${euro(r.zulageSumme)}</small>`
     : '0 €');
-  const vergleich = `ohne Zulage ${prozent(huerde.ohne)}, Inflation ${prozent(e.inflation)}`;
+  const vergleich = `normales Depot ${prozent(huerde.ohne)}, Inflation ${prozent(e.inflation)}`;
   setze('huerde', huerde.mit === null || huerde.mit < -1e-10
-    ? `unter 0 %<small>Die Zulagen allein halten deine Kaufkraft. ${vergleich}</small>`
+    ? `unter 0 %<small>Die Förderung erhält deine Kaufkraft. ${vergleich}</small>`
     : `${prozent(Math.max(0, huerde.mit))}<small>${vergleich}</small>`);
   const aufschlag = r.zulageSumme > 0 ? zulageAlsRendite(e) : 0;
   setze('zulagerendite', `+${(aufschlag * 100).toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} <span class="wort">Prozentpunkte</span><small>Bei 5 % Referenzrendite, vor Kosten und Steuer</small>`);
@@ -381,7 +386,7 @@ function rechne() {
 
   zeigeBand(r);
   $('#grafik-text').textContent = `Mittlerer Verlauf vor Steuer Ende ${START_JAHR - 1 + e.jahre}. Vorsorgedepot ${euro(r.band.mit.p50.at(-1))}, `
-    + `Sparplan ohne Zulage ${euro(r.band.ohne.p50.at(-1))}. Eingezahlt in heutiger Kaufkraft ${euro(r.eingezahltReal)}.`;
+    + `Normales Depot ${euro(r.band.ohne.p50.at(-1))}. Konsumverzicht in heutiger Kaufkraft ${euro(r.verzichtReal)}.`;
   const gleichlauf = $('#gleichlauf');
   gleichlauf.hidden = !r.band.mit.p50.every((v, i) => Math.abs(v - r.band.ohne.p50[i]) < 0.005);
   if (!gleichlauf.hidden) $('#grafik-text').textContent += ' ' + gleichlauf.textContent;
@@ -653,7 +658,7 @@ form.addEventListener('input', (ereignis) => {
   verwerfeSicherung();
   if (ereignis.target.name === 'pizzatage') {
     const e = leseEingaben();
-    zeigeKonsumvergleich(e, renteEuroProMonat(letzteSimulation.ende.mit.p50, e.bisAlter));
+    zeigeKonsumvergleich(e, renteEuroProMonat(letzteSimulation.ende.mit.p50, e.bisAlter), letzteSimulation.jahreswerte[0].verzicht / 12);
     $('#rechner-status').textContent = $('#phasenbeschreibung').textContent;
     return;
   }
@@ -748,3 +753,4 @@ rechne();
 starteNavigation();
 ladeAnbieter();
 starteKonsum();
+starteSteuern();
