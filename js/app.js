@@ -11,6 +11,7 @@ import { starteRisiko } from './risiko.js';
 import { bonusMoeglich, START_JAHR, auszahlungsjahr, monatsband, szenario, foerderungImStartjahr, kinderdauer, konsumphasen, zulagenwechsel } from './rechner.js';
 import { zeichnePhasen } from './phasen.js';
 import { zeigeZulage } from './zulage.js';
+import { rechenklassen } from './rechenklassen.js?v=1';
 
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
 const prozent = (x, stellen = 1) => `${(x * 100).toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })} %`;
@@ -326,6 +327,20 @@ function zeigeSzenario(r, ansagen = false) {
     : `Im ${beschreibung} Verlauf bringt das Depot <b>${euro(Math.abs(differenz))} ${differenz > 0 ? 'mehr' : 'weniger'}</b> als der Sparplan ohne Zulage.`);
 }
 
+const vorgabe = leseEingaben();
+let statistikTimer;
+
+function planeAuswertung() {
+  clearTimeout(statistikTimer);
+  statistikTimer = setTimeout(() => {
+    if (!window.umami?.track || $('#rechner').hidden || document.hidden) return;
+    const e = leseEingaben();
+    const monat = renteEuroProMonat(letzteSimulation.ende.mit.p50, e.bisAlter);
+    const detail = rechenklassen(e, vorgabe, monat, gewaehlt?.name);
+    window.dispatchEvent(new CustomEvent('depot:rechnung', { detail }));
+  }, 5000);
+}
+
 function rechne() {
   const e = leseEingaben();
   zeigeZulage(e, gewaehlt);
@@ -479,6 +494,7 @@ $('#abwahl').addEventListener('click', () => waehle(gewaehlt, true));
 function waehle(a, imRechner = false) {
   verwerfeSicherung();
   gewaehlt = gewaehlt?.name === a.name ? null : a;
+  planeAuswertung();
   if (!gewaehlt) form.elements.kosten.value = eigeneKosten;
   zeigeRegler();
   zeigeFoerderung(leseEingaben());
@@ -572,6 +588,7 @@ function starteNavigation() {
     const fach = ziel?.closest('details');
     if (fach) fach.open = true;
     const seite = ziel?.closest('.seite');
+    if (seite?.id !== 'rechner') clearTimeout(statistikTimer);
     const index = seiten.indexOf(seite);
     if (seite?.id === 'risiko' && $('#spannweiten').hidden) starteRisiko();
     if (ziel?.id === 'risiko-details') {
@@ -641,6 +658,7 @@ form.addEventListener('input', (ereignis) => {
     return;
   }
   if (ereignis.target.name === 'kinder') zeigeKinderjahre();
+  planeAuswertung();
   if (ereignis.target.name === 'kosten') {
     gewaehlt = null;
     eigeneKosten = form.elements.kosten.value;
@@ -673,6 +691,7 @@ function verwerfeSicherung() {
 }
 
 reset.addEventListener('click', () => {
+  clearTimeout(statistikTimer);
   clearTimeout(warte);
   if (sicherung) {
     ({ gewaehlt, eigeneKosten } = sicherung);
