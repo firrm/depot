@@ -14,6 +14,10 @@ GitHub Pages veröffentlicht das Stammverzeichnis von `main` unter `/depot/`. Di
 
 Die Projektgeschichte stammt aus [firrm/firrm.github.io bis PR 19](https://github.com/firrm/firrm.github.io/pull/19). Beim Herauslösen des Unterordners `vorsorgedepot/` haben sich die Commit-IDs geändert.
 
+## Besucherstatistik
+
+`js/statistik.js` lädt das selbst gehostete Umami nur auf der veröffentlichten Depotseite. Es zählt die Startseite und jeden Wechsel des sichtbaren Kapitels. Sprünge innerhalb eines Kapitels und Änderungen im Rechner erzeugen keine Aufrufe. Als erste Verweisquelle übermitteln wir höchstens den Ursprung der verweisenden Seite. Browser mit aktiviertem „Do Not Track“ oder Global Privacy Control und lokale Vorschauen bleiben aus der Statistik. Bei blockiertem Umami funktioniert der Rechner unabhängig davon.
+
 ## Anbieter prüfen
 
 Die [BZSt-Liste](https://www.bzst.de/DE/Unternehmen/RenteVorsorge/ZertifizierungAltersvorsorgeprodukte/ListeZertifikate/listezertifikate_node.html) führt Verträge unter dem Namen des Zertifikatsinhabers. Prüfe für jede Variante Produktname, Inhaber und Gültigkeit. Ein Zertifikat allein belegt keinen Preis. Für eine Modellrechnung braucht es auch reguläre Kosten aus einer Veröffentlichung des Anbieters. Der Status bezieht sich auf diese beiden Nachweise. Er bedeutet keine Preisgarantie.
