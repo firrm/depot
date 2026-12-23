@@ -588,6 +588,18 @@ legend { padding: 0; margin-bottom: .45rem; }
 .stufenwahl input:focus-visible + span { position: relative; }
 .haken { display: flex; align-items: center; gap: .65rem; cursor: pointer; min-height: 2.75rem; }
 .haken input { width: 1.4rem; height: 1.4rem; margin: 0; }
+.statistik { font-size: .9375rem; line-height: 1.45; }
+.statistik input { width: 1.1rem; height: 1.1rem; }
+.statistik summary { cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+.statistik details p { margin-top: .6rem; max-width: 72ch; }
+.statistik [role=status]:empty { display: none; }
+.statistik label:has(:disabled) { cursor: default; }
+.fuss .statistik { margin-block: .75rem; }
+.fuss .statistik :focus-visible { outline-color: var(--papier); }
+@media (min-width: 48rem) {
+  #rechner-statistik { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; }
+  #rechner-statistik details[open] { flex-basis: 100%; }
+}
 select { border: 1px solid var(--tinte); padding: .55rem; background: var(--papier); min-width: 5rem; }
 @media (max-width: 28rem) {
   .stufenwahl { font-size: .875rem; }
