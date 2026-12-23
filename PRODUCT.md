@@ -29,7 +29,7 @@ Aufruf auf dem Handy (Link aus Vorlesung/Moodle, aus Gesprächen) und am Laptop.
 
 ## Capabilities and Constraints
 
-- Rechner: Sparrate, Jahre, Inflation, Aktienquote (5 Stufen), Kinder, unter 25, Steuersatz im Alter, Kosten. Monte-Carlo im Browser, deterministisch.
+- Rechner: Sparrate mit optionalem Inflationsausgleich, Jahre, Inflation, Aktienquote (5 Stufen), Umschichtung, Anleihen oder Geldmarkt, Kinder, unter 25, Steuersätze heute und im Alter, Kosten und Auszahlungsdauer. Die Steuererstattung bleibt außerhalb des Depots. Monte-Carlo im Browser, deterministisch.
 - Anbieterdaten in `anbieter.json` mit Quelle und Prüfdatum, Pflege pro Semester; unbestätigte Anbieter ausgegraut ohne Zahlen; Vollvergleich ab 8 bestätigten Anbietern in 3 Typen.
 - Deutsch, Du-Form, deutsche Zahlenformate. 1 Pizza = 10 €.
 - Verantwortlich: Lehrstuhl FiRRM, TU Dortmund; Impressum/Datenschutz als Link auf TU-Seiten.

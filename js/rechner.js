@@ -29,8 +29,8 @@ export function zulagenwechsel(e) {
     }));
 }
 
-export function monatsband({ p10, p90 }) {
-  return { unten: renteEuroProMonat(p10), oben: renteEuroProMonat(p90) };
+export function monatsband({ p10, p90 }, bisAlter = 85) {
+  return { unten: renteEuroProMonat(p10, bisAlter), oben: renteEuroProMonat(p90, bisAlter) };
 }
 
 export function kinderdauer(restjahre, laufzeit) {
@@ -63,7 +63,7 @@ export function szenario(r, q) {
     rang, netto,
     brutto: r.band.mit[q].at(-1),
     differenz: netto - r.ende.ohne[q],
-    monat: renteEuroProMonat(netto),
+    monat: renteEuroProMonat(netto, r.bisAlter),
     hoehe: netto / (r.sortiertMit.at(-1) || 1),
   };
 }

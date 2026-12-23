@@ -6,16 +6,16 @@ test('Die drei Spannweiten verwenden reale Pizzen nach Steuer', () => {
   const { einsatz, reihen } = risikovergleich();
   assert.equal(einsatz, 3862);
   assert.deepEqual(reihen.map(r => [r.p10, r.p50, r.p90]), [
-    [3039, 3620, 4399],
-    [3388, 4806, 7123],
-    [3082, 6007, 13085],
+    [3111, 3781, 4681],
+    [3490, 5084, 7690],
+    [3132, 6342, 14111],
   ]);
 });
 
 test('Die Mischung verliert im schlechten Verlauf am wenigsten', () => {
   const { einsatz, reihen } = risikovergleich();
-  assert.deepEqual(reihen.map(r => r.p10 - einsatz), [-823, -474, -780]);
-  assert.deepEqual(reihen.map(r => r.p50 - einsatz), [-242, 944, 2145]);
+  assert.deepEqual(reihen.map(r => r.p10 - einsatz), [-751, -372, -730]);
+  assert.deepEqual(reihen.map(r => r.p50 - einsatz), [-81, 1222, 2480]);
 });
 
 test('Das Diagramm zeigt Jahreswerte für alle Aktienquoten', () => {

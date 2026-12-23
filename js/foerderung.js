@@ -1,4 +1,5 @@
-// Förderregeln laut BMF-FAQ, Stand 21.12.2026
+// §§ 84–86 EStG ab 2027
+// https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=4
 // https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html
 export const FOERDERUNG = {
   mindest: 120,

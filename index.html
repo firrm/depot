@@ -6,23 +6,23 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=21">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314214a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffb817'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffde88'/%3E%3C/svg%3E">
 <script type="importmap">
 {
   "imports": {
-    "./js/rechner.js": "./js/rechner.js?v=7",
-    "./js/zulage.js": "./js/zulage.js?v=4",
+    "./js/rechner.js": "./js/rechner.js?v=8",
+    "./js/zulage.js": "./js/zulage.js?v=5",
     "./js/phasen.js": "./js/phasen.js?v=3",
     "./js/grafik.js": "./js/grafik.js?v=5",
     "./js/risiko.js": "./js/risiko.js?v=2",
     "./js/konsum.js": "./js/konsum.js?v=7",
-    "./js/modell.js": "./js/modell.js?v=4",
-    "./js/anbieter.js": "./js/anbieter.js?v=2"
+    "./js/modell.js": "./js/modell.js?v=5",
+    "./js/anbieter.js": "./js/anbieter.js?v=3"
   }
 }
 </script>
-<script type="module" src="js/app.js?v=17"></script>
+<script type="module" src="js/app.js?v=18"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -350,9 +350,9 @@
       <table class="buchung ergebnistabelle">
         <thead><tr><th scope="col">Anlage</th><th scope="col"><svg class="stimmung" aria-hidden="true"><use href="#schlecht"/></svg>Schlecht</th><th scope="col"><svg class="stimmung" aria-hidden="true"><use href="#mittel"/></svg>Mittel</th><th scope="col"><svg class="stimmung" aria-hidden="true"><use href="#gut"/></svg>Gut</th></tr></thead>
         <tbody>
-          <tr><th scope="row">nur Anleihen</th><td class="rot">3.039<small>Verlust</small></td><td class="rot">3.620<small>Verlust</small></td><td>4.399</td></tr>
-          <tr><th scope="row">halb, halb</th><td class="rot">3.388<small>Verlust</small></td><td>4.806</td><td>7.123</td></tr>
-          <tr><th scope="row">nur Aktien</th><td class="rot">3.082<small>Verlust</small></td><td>6.007</td><td>13.085</td></tr>
+          <tr><th scope="row">nur Anleihen</th><td class="rot">3.111<small>Verlust</small></td><td class="rot">3.781<small>Verlust</small></td><td>4.681</td></tr>
+          <tr><th scope="row">halb, halb</th><td class="rot">3.490<small>Verlust</small></td><td>5.084</td><td>7.690</td></tr>
+          <tr><th scope="row">nur Aktien</th><td class="rot">3.132<small>Verlust</small></td><td>6.342</td><td>14.111</td></tr>
         </tbody>
       </table>
       <p class="anm">„Verlust“ bedeutet weniger Kaufkraft als eingezahlt. 10 % der Ergebnisse liegen unter dem schlechten Verlauf. Weitere 10 % liegen über dem guten.</p>
@@ -393,7 +393,8 @@
         <p>Mit Aktienquote <var>w</var>, Erwartungswerten <var>μ</var><sub>A</sub> = 7 %, <var>μ</var><sub>B</sub> = 3 %, Volatilitäten <var>σ</var><sub>A</sub> = 17 %, <var>σ</var><sub>B</sub> = 5 % und Korrelation <var>ρ</var> = 0,1:</p>
         <p class="formel"><var>μ</var><sub>P</sub> = <var>w</var><var>μ</var><sub>A</sub> + (1 − <var>w</var>)<var>μ</var><sub>B</sub></p>
         <p class="formel"><var>σ</var><sub>P</sub><sup>2</sup> = <var>w</var><sup>2</sup><var>σ</var><sub>A</sub><sup>2</sup> + (1 − <var>w</var>)<sup>2</sup><var>σ</var><sub>B</sub><sup>2</sup> + 2<var>w</var>(1 − <var>w</var>)<var>ρ</var><var>σ</var><sub>A</sub><var>σ</var><sub>B</sub></p>
-        <p>Die Annahmen sind runde Langfristwerte, keine Prognose. Die Mischung wird jährlich als ein lognormal verteiltes Portfolio simuliert, ohne Umschichtungseffekte.</p>
+        <p>Das sind vorsichtige Modellannahmen für die Zukunft, keine historischen Mittelwerte. Wir setzen für Aktien eine höhere Rendite an, weil Anleger das größere Kursrisiko tragen. Mit 17 % Schwankung statt 5 % bei Anleihen zeigen wir, wie unterschiedlich breit die Ergebnisse streuen. Die geringe positive Korrelation von 0,1 erlaubt teilweise unabhängige Bewegungen. Die Inflation von 2,5 % lässt bei Anleihen vor Kosten und Steuern nur einen kleinen realen Ertrag. So wird sichtbar, wann Kaufkraft verloren geht.</p>
+        <p>Dieses Lehrbeispiel hält die Mischung konstant. Wir rechnen mit 15 % Steuersatz im Alter. Im Rechner kannst du auch Geldmarkt und eine Umschichtung wählen.</p>
         <p class="vorlesung">Vorlesung: Digital Finance (BSc), Portfolio und CAPM.</p>
       </div>
     </div>
@@ -415,7 +416,7 @@
       <dl>
         <div>
           <dt>Sparplan ohne Zulage</dt>
-          <dd id="zins-ohne">3,13 %</dd>
+          <dd id="zins-ohne">2,93 %</dd>
           <dd class="zinslinie" aria-hidden="true"><span></span></dd>
         </div>
         <div>
@@ -435,7 +436,7 @@
         <p id="gebuehren-tipp" class="feldhilfe">Dieser Regler ändert auch die Kosten im <a href="#rechner">Rechner</a>. <span class="plan-ersatz" hidden>Verschieben ersetzt den Kostenplan durch einen festen Satz.</span></p>
       </div>
       <noscript><p class="anm">Das Depot kostet hier 0,20 % im Jahr.</p></noscript>
-      <p class="zinsvorteil" aria-live="polite" aria-atomic="true">Du brauchst <b id="zins-differenz">1,00 Prozentpunkt</b> weniger Rendite pro Jahr.</p>
+      <p class="zinsvorteil" aria-live="polite" aria-atomic="true">Du brauchst <b id="zins-differenz">0,80 Prozentpunkte</b> <span id="zins-richtung">weniger</span> Rendite pro Jahr.</p>
       <p class="anm">Der Sparplan kostet immer 0,20 % im Jahr. Wir rechnen mit 2,5 % Inflation und 15 % Steuer auf die spätere Depotauszahlung.</p>
     </figure>
     <figure class="gebuehrenbild">
@@ -450,13 +451,14 @@
         <p>Von 10 € Zulagenwert bleiben rechnerisch <b id="zulage-rest">8,28 €</b></p>
       </div>
       <p class="anm">Bis zur Rente sind die Zulagen samt Erträgen <b id="zulage-pizzen">2.035</b> Pizzen wert. Gebühren auf das gesamte Depot und entgangene Erträge kosten dich <b id="kosten-pizzen">351 Pizzen</b>, also <b id="kosten-anteil">17 %</b> davon. Alle Werte in heutiger Kaufkraft vor Steuer.</p>
+      <p class="anm">Wir vergleichen hier mit demselben Depot ohne Gebühren. Der freie Sparplan im Rechner kostet selbst 0,20 % jährlich.</p>
     </figure>
   </div>
   <div class="lesespalte">
     <p><b>Warum reicht weniger Rendite?</b> Du zahlst im Beispiel 1.800 € im Jahr ein. Dazu kommen <b class="marker">540 € vom Staat</b>. Diesen Teil müssen deine Anlagen nicht erwirtschaften. Du kannst deshalb eine Mischung wählen, die weniger schwankt. Bei gleicher Mischung schwanken die Kurse wie zuvor.</p>
     <p><b>Warum zählen die Kosten?</b> Jährlich zieht der Anbieter Gebühren vom gesamten Depot ab. Auf dieses Geld bekommst du keine Erträge mehr. Höhere Gebühren verlangen mehr Rendite.</p>
     <p>Die Kosten hängen vom Anbieter ab. Der <a href="#anbieter">Vergleich</a> zeigt dir die Gebühren in Pizzen.</p>
-    <details class="einstellung">
+    <details class="einstellung" id="anspruch">
       <summary>Wer bekommt wie viel Zulage?</summary>
       <p>Wer bisher Riester-Förderung bekommen konnte, bleibt förderberechtigt. Dazu zählen vor allem rentenversicherte Beschäftigte und Beamte. Neu sind viele Selbstständige und Mitglieder berufsständischer Versorgungswerke dabei.</p>
       <dl class="konditionen">
@@ -466,7 +468,7 @@
         <div><dt>Berufseinsteiger</dt><dd>einmalig 200 €, wenn du zu Beginn des Jahres jünger als 25 bist</dd></div>
         <div><dt>Einzahlung</dt><dd>bis 6.840 € im Jahr, gefördert werden 1.800 €</dd></div>
         <div><dt>Kostendeckel</dt><dd>höchstens 1,0 % Effektivkosten im Jahr im Standarddepot</dd></div>
-        <div><dt>Auszahlung</dt><dd>Beginn zwischen 65 und 70 Jahren, als Auszahlplan bis mindestens 85 oder als lebenslange Rente</dd></div>
+        <div><dt>Auszahlung</dt><dd>In der Regel ab 65 bis 70. Vereinbaren kannst du einen Auszahlplan bis mindestens 85 oder lebenslange Zahlungen. Bei der Leibrente können 20 % variabel angelegt bleiben. Zu Beginn sind bis zu 30 % als Teilzahlung möglich. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=11">§ 1 AltZertG</a></dd></div>
         <div><dt>Steuer</dt><dd>Einzahlungen sind gefördert, die Auszahlungen werden im Alter versteuert</dd></div>
       </dl>
       <p>Ab 2027 kannst du keinen neuen Riester-Vertrag abschließen. Im Depot kannst du etwa börsengehandelte Fonds (ETFs) wählen. Das Standarddepot garantiert dir deine Einzahlungen nicht. Daneben gibt es weiterhin Produkte mit Garantie.</p>
@@ -484,7 +486,7 @@
             <tr><td>2028</td><td>176</td><td class="gelb">+51</td><td>476</td></tr>
             <tr><td>2029</td><td>171</td><td class="gelb">+50</td><td>713</td></tr>
             <tr class="luecke"><td colspan="4">…</td></tr>
-            <tr class="summe"><td>2056</td><td>88</td><td class="gelb">+26</td><td>≈ 7.912</td></tr>
+            <tr class="summe"><td>2056</td><td>88</td><td class="gelb">+26</td><td>≈ 7.620</td></tr>
           </tbody>
         </table>
         <p class="anm">* Alle Spalten zeigen heutige Kaufkraft vor Steuer.</p>
@@ -496,7 +498,7 @@
     <div>
       <p><b>Kaufkraft halten.</b> Wir suchen für beide Sparpläne die jährliche Bruttorendite, bei der der reale Endwert nach Steuer den realen Eigenbeiträgen entspricht. Beispiel und Rechner teilen sich Aktienquote und Kostenplan. Die übrigen Annahmen des Beispiels bleiben fest. Beim freien Sparplan besteuern wir die Gewinne wie im <a href="#rechner">Rechner</a>. Die Differenz enthält also auch den Effekt der unterschiedlichen Besteuerung.</p>
       <p><b>Kosten vergleichen.</b> Die Aktienquote bestimmt die erwartete Rendite und je nach Anbieter die Gebühren. Bei dieser Rendite vergleichen wir den Depotwert vor Steuer mit und ohne Gebühren. Als Bezugsgröße dient der Endwert der Zulagen ohne Gebühren. Die Kosten fallen auf das gesamte Guthaben an.</p>
-      <p><b>Die Zulage als Rendite.</b> Wie viel mehr Rendite braucht ein Sparplan ohne Zulage für denselben Endwert wie ein geförderter Sparplan mit <var>r</var> = 5 %? Hier lassen wir Kosten und Steuern weg. Für den Beitrag <var>b</var> zu Jahresbeginn und die Zulage <var>z</var> am Jahresende gilt</p>
+      <p id="aufschlag-formel"><b>Die Zulage als Rendite.</b> Wie viel mehr Rendite braucht ein Sparplan ohne Zulage für denselben Endwert wie ein geförderter Sparplan mit <var>r</var> = 5 %? Hier lassen wir Kosten und Steuern weg. Für den Beitrag <var>b</var> zu Jahresbeginn und die Zulage <var>z</var> am Jahresende gilt</p>
       <p class="formel"><var>V</var><sub>t</sub> = (<var>V</var><sub>t−1</sub> + <var>b</var>)(1 + <var>r</var>) + <var>z</var></p>
       <p>Die gesuchte Rendite ohne Zulage nennen wir <var>r</var>′. Die Differenz <var>r</var>′ − <var>r</var> ist der Renditeaufschlag. Er wird per Intervallhalbierung gelöst, wie ein interner Zinsfuß. Über 30 Jahre ergibt das etwa 1,4 Prozentpunkte, über 10 Jahre etwa 4,4, weil die Zulage bei kurzer Laufzeit einen größeren Teil des Endwerts ausmacht.</p>
       <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc), Investitionsrechnung (interner Zinsfuß).</p>
@@ -520,6 +522,7 @@
           </div>
           <div class="foerderung">
             <p class="feld-kopf" id="grund-info">Zulage im ersten Jahr <strong id="grundbetrag">45 € monatlich</strong></p>
+            <p class="feldhilfe">Vorausgesetzt, du bist <a href="#anspruch">förderberechtigt</a>.</p>
             <p id="zusatzfoerderung" hidden></p>
           </div>
           <div class="ratenskala">
@@ -540,7 +543,7 @@
       </div>
       <div class="parameter">
         <div class="monatsblick" aria-hidden="true">
-          <p>Netto im Monat · Mittel <b data-e="rente">–</b></p>
+          <p><span>Netto bis <span data-e="ende">85</span> · Mittel</span> <b data-e="rente">–</b></p>
           <p>Mittlere 80 % <span><b data-e="unten">–</b> bis <b data-e="oben">–</b></span></p>
         </div>
         <div class="feld aktienrisiko">
@@ -551,6 +554,16 @@
           <input type="range" id="e-aktienquote" name="aktienquote" min="0" max="1" step="0.25" value="0.75" aria-describedby="risiko-info monatsband">
           <div class="risiko-skala" aria-hidden="true"><span>Weniger Risiko</span><span>Mehr Risiko</span></div>
           <p class="feldhilfe" id="risiko-info">75 % Aktien · 25 % Anleihen</p>
+          <label class="haken"><input type="checkbox" name="umschichten" checked aria-describedby="pfad"> Vor der Rente umschichten</label>
+          <p class="feldhilfe" id="pfad"></p>
+          <div class="feld zeile">
+            <label for="e-ruhig">Defensiver Anteil</label>
+            <select id="e-ruhig" name="ruhig"><option value="anleihen">Anleihen</option><option value="geldmarkt">Geldmarkt</option></select>
+          </div>
+          <div class="feld zeile">
+            <label for="e-ende">Auszahlung ab 67</label>
+            <select id="e-ende" name="ende"><option value="85">bis 85</option><option value="90">bis 90</option><option value="95">bis 95</option></select>
+          </div>
         </div>
         <details class="einstellung" id="annahmen" open>
           <summary>Kosten, Steuern und Inflation<small id="annahmen-kurz"></small></summary>
@@ -561,13 +574,20 @@
             <p class="feldhilfe" id="kostenhilfe"><span id="plan-wahl">Wähle im <a href="#anbieter">Vergleich</a> einen Anbieter.</span><span class="plan-ersatz" hidden>Verschieben ersetzt den Kostenplan durch einen festen Satz.</span> Änderungen gelten auch im <a href="#zulage">Zulagenbeispiel</a>.</p>
           </div>
           <div class="feld">
+            <div class="feld-kopf"><label for="e-heute">Grenzsteuersatz heute</label><span data-zeige="heute">30 %</span></div>
+            <input type="range" id="e-heute" name="heute" min="0" max="45" value="30" aria-describedby="heute-hilfe">
+            <p class="feldhilfe" id="heute-hilfe">Wie viel Steuer sparst du beim letzten absetzbaren Euro? Daraus schätzen wir die zusätzliche Erstattung.</p>
+          </div>
+          <div class="feld">
             <div class="feld-kopf"><label for="e-steuer">Steuersatz im Alter</label><span data-zeige="steuer">15 %</span></div>
             <input type="range" id="e-steuer" name="steuer" min="0" max="42" step="1" value="15" aria-describedby="steuerhilfe">
-            <p class="feldhilfe" id="steuerhilfe">Schätze den Steuersatz auf die zusätzliche Auszahlung im Alter. Steuererstattungen beim Einzahlen bleiben außen vor.</p>
+            <p class="feldhilfe" id="steuerhilfe">Schätze den Steuersatz auf die zusätzliche Auszahlung im Alter. Für den freien Sparplan nutzen wir den günstigeren Steuersatz.</p>
           </div>
           <div class="feld">
             <div class="feld-kopf"><label for="e-inflation">Erwartete Inflation pro Jahr</label><span data-zeige="inflation">2,5 %</span></div>
             <input type="range" id="e-inflation" name="inflation" min="0" max="6" step="0.5" value="2.5">
+            <label class="haken"><input type="checkbox" name="dynamik" aria-describedby="dynamik-info"> Sparrate jährlich an Inflation anpassen</label>
+            <p class="feldhilfe" id="dynamik-info"></p>
           </div>
         </details>
         <details class="einstellung">
@@ -592,21 +612,25 @@
 
     <div class="ergebnis" id="ergebnis">
       <div class="netto-kurz" aria-hidden="true" hidden>
-        <p>Netto im Monat · Mittel <b data-e="rente">–</b></p>
+        <p><span>Netto bis <span data-e="ende">85</span> · Mittel</span> <b data-e="rente">–</b></p>
       </div>
       <div class="bilanz">
-        <p class="auszahlung"><strong data-e="rente">–</strong> im Monat</p>
+        <p class="auszahlung"><strong data-e="rente">–</strong> <span>im Monat bis <b data-e="ende">85</b></span></p>
         <p class="auszahlplan">Mittlerer Verlauf · netto in heutiger Kaufkraft</p>
         <p id="monatsband">In 8 von 10 Simulationen <span><b data-e="unten">–</b> bis <b data-e="oben">–</b></span></p>
         <p class="kapital">Kapital nach Steuer <b data-e="kapital">–</b></p>
         <p id="nettovergleich"></p>
-        <p class="einheit">Auszahlplan von 67 bis 85 Jahren</p>
+        <p class="einheit">Sparplan ohne Zulage · 0,20 % Kosten pro Jahr</p>
+        <p class="erstattung"><b>Zusätzlich aufs Konto</b> <strong data-e="erstattung">–</strong></p>
+        <p class="einheit">Geschätzte Steuererstattung über die Sparzeit in heutiger Kaufkraft. Sie ist im Kapitalvergleich nicht enthalten.</p>
+        <p class="feldhilfe">Über den freien Sparplan kannst du jederzeit verfügen. Das Depot bleibt in der Regel <a href="#bindung">bis zur Rente gebunden</a>.</p>
         <p id="kostenquelle" hidden></p>
         <figure class="grafik">
           <figcaption>Depot vor Steuer <span>in heutigen Euro</span></figcaption>
           <p class="einheit" id="jahreswechsel"></p>
           <svg id="grafik" role="img" aria-labelledby="grafik-text" viewBox="0 0 640 306" preserveAspectRatio="xMidYMid meet"></svg>
           <p id="grafik-text" class="unsichtbar"></p>
+          <p id="gleichlauf" class="anm" hidden>Beide Sparpläne verlaufen vor Steuer gleich.</p>
           <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">Sparplan ohne Zulage</span> <span class="l-ein">Eingezahlt</span></p>
           <p class="anm">Blau und Violett zeigen den mittleren Verlauf. Die Flächen umfassen jährlich die mittleren 80 % der 2.000 Simulationen. Je 10 % liegen darunter und darüber.</p>
         </figure>
@@ -640,7 +664,7 @@
           <text class="phase" x="240" y="426">Konsum</text>
           <text class="summe" x="387" y="428" id="morgen-summe"></text>
         </svg>
-        <p class="fazit">Du sparst <span data-e="spardauer">–</span> lang <b data-e="verzicht">–</b>. Danach bekommst du 18 Jahre lang <b data-e="ausgabe">–</b> aus dem Depot. Das ist der mittlere Verlauf nach Steuer.</p>
+        <p class="fazit">Du sparst anfangs <b data-e="verzicht">–</b>. Nach <span data-e="spardauer">–</span> bekommst du <span data-e="dauer">18</span> Jahre lang <b data-e="ausgabe">–</b> aus dem Depot. Danach ist das Depot aufgebraucht. Das ist der mittlere Verlauf nach Steuer.</p>
         <p class="tagesannahme">Wie in <a href="#verschieben">Kapitel 1</a> reicht das Gehalt für zwei Pizzen am Tag, die Rente für eine halbe. Wir rechnen mit 30 Tagen pro Monat.</p>
       </figure>
     </div>
@@ -689,7 +713,7 @@
             <div><dt>Rendite zum Kaufkrafterhalt</dt><dd data-e="huerde">–</dd></div>
             <div><dt>Zulage wirkt wie</dt><dd data-e="zulagerendite">–</dd></div>
           </dl>
-          <p class="feldhilfe">Beim Depot zählt dein Steuersatz im Alter. Beim Sparplan ohne Zulage besteuern wir die Gewinne. <a href="#rechner-details">Weitere Details zur Berechnung</a></p>
+          <p class="feldhilfe">Beim Depot zählt dein Steuersatz im Alter. Beim Sparplan ohne Zulage besteuern wir die Gewinne. <a href="#aufschlag-formel">Renditeaufschlag bei 5 % Referenzrendite</a></p>
         </details>
       </div>
     </section>
@@ -698,17 +722,19 @@
   <details class="studi" id="rechner-details">
     <summary>Weitere Details · So rechnen wir</summary>
     <div>
-      <p><b>Sparplan.</b> Jahresbeitrag <var>b</var> = 12 · Sparrate, eingezahlt am Jahresanfang; Zulage <var>z</var> fließt zum Jahresende ein (in der Praxis kommt sie später über die Zulagenstelle). Ohne Schwankung ergibt sich der Endwert eines vorschüssigen Sparplans:</p>
+      <p><b>Sparplan.</b> Jahresbeitrag <var>b</var> = 12 · Sparrate, eingezahlt am Jahresanfang; Zulage <var>z</var> fließt zum Jahresende ein (in der Praxis kommt sie später über die Zulagenstelle). Bei fester Sparrate und ohne Schwankung ergibt sich der Endwert eines vorschüssigen Sparplans:</p>
       <p class="formel"><var>EW</var> = <var>b</var> · (1 + <var>r</var>) · ((1 + <var>r</var>)<sup><var>T</var></sup> − 1) / <var>r</var></p>
       <p><b>Monatliche Zulage.</b> Wir teilen die Grund- und Kinderzulage des ersten Jahres durch zwölf. Den einmaligen Bonus zeigen wir separat. Die Kinderzulage entfällt, wenn der Kindergeldanspruch endet.</p>
-      <p><b>Aktienanteil.</b> Den übrigen Anteil legen wir in Anleihen an. Der Farbverlauf zeigt, wie das Schwankungsrisiko im Modell zunimmt. Die Auszahlungsspanne reicht vom 10. bis zum 90. Perzentil.</p>
+      <p><b>Umschichtung.</b> Im Standarddepot sinkt der Anteil des riskanteren Fonds vor der Rente. Wir begrenzen die Aktienquote in den letzten fünf Jahren auf 50 %, in den letzten zwei auf 30 %. Du kannst andere Quoten vereinbaren. Der freie Sparplan behält seine Ausgangsmischung. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=13">§ 1 Abs. 1c AltZertG</a></p>
+      <p><b>Defensiver Anteil.</b> Kapitel 3 nutzt Anleihen. Für kurzfristige Anlagen kannst du stattdessen Geldmarkt wählen. Bei 2,5 % Inflation nehmen wir dafür 2 % Jahresrendite und 1 % Schwankung an. Die kürzere Zinsbindung dämpft Kursschwankungen, die Kaufkraft kann dennoch sinken. Beide Sparpläne verwenden denselben Baustein.</p>
+      <p><b>Inflation.</b> Wir halten die reale Renditeverteilung konstant. Die nominalen Wachstumsfaktoren skalieren mit (1 + Inflation) / 1,025. Eine feste Euro-Sparrate verliert bei höheren Preisen mehr Kaufkraft. Alternativ steigt sie mit der Inflation bis 6.840 € jährlich. Die Fördergrenzen bleiben fest. Beim freien Sparplan zählen nominale Gewinne.</p>
       <p><b>Deine Mischung.</b> <span id="marktwerte"></span> <a href="#risiko-details">Herleitung in Kapitel 3</a></p>
       <p><b>Simulation.</b> Die Jahresrendite ist lognormal: ln(1 + <var>R</var>) ~ N(<var>m</var>, <var>s</var><sup>2</sup>) mit <var>s</var><sup>2</sup> = ln(1 + <var>σ</var><sup>2</sup>/(1 + <var>μ</var>)<sup>2</sup>) und <var>m</var> = ln(1 + <var>μ</var>) − <var>s</var><sup>2</sup>/2. 2.000 Pfade mit festem Startwert des Zufallsgenerators, damit gleiche Eingaben gleiche Bilder liefern. Angezeigt werden das 10-%-, 50-%- und 90-%-Quantil.</p>
       <p><b>Kosten</b> mindern die Rendite jährlich: (1 + <var>R</var>)(1 − <var>k</var>). Der Sparplan ohne Zulage hat 0,2 % Kosten.</p>
       <p><b>Steuer im Vorsorgedepot.</b> Dein Steuersatz im Alter gilt für den geförderten Teil. Dieser umfasst Beiträge bis 1.800 € jährlich, Zulagen und Erträge. Bei höheren Beiträgen besteuert das Modell zusätzlich die Mehrerträge. Ab zwölf Vertragsjahren zählt davon die Hälfte.</p>
-      <p><b>Steuer im Sparplan ohne Zulage.</b> Wir modellieren einen einzelnen Fonds mit fester Aktienquote. Ab 25 % Aktien gelten 15 % Teilfreistellung. Erst über 50 % gelten 30 %. Maßgeblich sind die Anlagebedingungen des jeweiligen Fonds. Auf den verbleibenden Gewinn entfallen 26,375 % Abgeltungsteuer einschließlich Solidaritätszuschlag.</p>
-      <p>Wir lassen den Sparerpauschbetrag im Sparplan ohne Zulage außen vor. Auch zusätzliche Steuererstattungen durch die Günstigerprüfung bleiben unberücksichtigt.</p>
-      <p><b>Auszahlung.</b> <var>K</var> ist dein Kapital nach Steuer bei Rentenbeginn. Von 67 bis 85 sind es 18 Jahre. Das ergibt <var>n</var> = 18 × 12 = 216 Monatszahlungen.</p>
+      <p><b>Steuer im Sparplan ohne Zulage.</b> Wir modellieren einen einzelnen Fonds mit fester Aktienquote. Ab 25 % Aktien gelten 15 % Teilfreistellung. Erst über 50 % gelten 30 %. Maßgeblich sind die Anlagebedingungen des jeweiligen Fonds. Wir unterstellen einen Verkauf bei Rentenbeginn. Für den steuerpflichtigen Gewinn nehmen wir den niedrigeren Satz aus 26,375 % inklusive Solidaritätszuschlag und deinem Steuersatz im Alter. Das vereinfacht die <a href="https://www.gesetze-im-internet.de/estg/__32d.html">Günstigerprüfung auf Antrag (§ 32d Abs. 6 EStG)</a>. Sparerpauschbetrag und Vorabpauschale bleiben außen vor.</p>
+      <p><b>Steuererstattung beim Sparen.</b> Wir multiplizieren bis zu 1.800 € Eigenbeitrag plus Zulagenanspruch mit deinem heutigen Grenzsteuersatz. Übersteigt das Ergebnis die Zulage, zeigen wir den Unterschied als mögliche Erstattung. Wir unterstellen Förderberechtigung und einen gleichbleibenden Grenzsteuersatz. Wir rechnen jede Erstattung zum Jahresende in heutige Euro um und legen sie nicht wieder an. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=2">§ 10a EStG</a></p>
+      <p><b>Auszahlung.</b> <var>K</var> ist dein Kapital nach Steuer bei Rentenbeginn. Von 67 bis <span data-e="ende">85</span> sind es <span data-e="dauer">18</span> Jahre. Das ergibt <var>n</var> = <span data-e="monate">216</span> Monatszahlungen. Im Modell bleibt die Kaufkraft der Rate konstant. Tatsächlich legt der Anbieter die Zahlung spätestens alle drei Jahre neu fest. Die monatliche Untergrenze beträgt dann 80 % des Restkapitals geteilt durch die Restmonate. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=11">§ 1 Abs. 1 AltZertG</a></p>
       <p>Wir rechnen mit 1 % realer Verzinsung pro Jahr. Der entsprechende Monatszins ist <var>i</var> = 1,01<sup>1/12</sup> − 1 ≈ 0,083 %. Daraus ergibt sich die monatliche Auszahlung.</p>
       <p class="formel"><var>R</var><sub>Monat</sub> = <var>K</var> · <var>i</var> / (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>).</p>
       <p class="vorlesung">Vorlesungen: Investition und Finanzierung (BSc), Finanzmathematik; Digital Finance (BSc), Zufallszahlen und Value at Risk.</p>
@@ -741,7 +767,10 @@
       <li><b>Kosten nach der Aktion.</b> Viele Anbieter werben mit „0 %“, aber nur für ein, zwei Jahre oder bis zu einem Betrag. Entscheidend sind die Kosten danach – über 30 Jahre zählen sie fast allein.</li>
       <li><b>Bedingungen im Kleingedruckten.</b> Manche Preise gelten nur, wenn du in Werbung einwilligst oder ein Konto beim Anbieter führst.</li>
       <li><b>Alle laufenden Kosten zusammen.</b> Servicegebühr und Fondskosten addieren sich. Der Deckel von 1 % gilt für das Standardprodukt, nicht für frei gewählte Anlagen.</li>
-      <li><b>Wechseln ist möglich.</b> Du kannst dein Vorsorgevermögen zu einem anderen Anbieter übertragen. Ein teurer Start ist also kein Urteil für 30 Jahre, kostet aber, solange er läuft.</li>
+      <li id="bindung"><b>Bindung bis zur Rente.</b> Die Auszahlung beginnt in der Regel frühestens mit 65. Bei einer förderschädlichen Entnahme zahlst du Zulagen und Steuervorteile zurück. Eine Ausnahme kann selbst genutztes Wohneigentum sein. <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF zur Verwendung des Guthabens</a> · §§ 92a, 93 EStG</li>
+      <li><b>Wechselkosten.</b> Beim Anbieterwechsel darf der bisherige Anbieter in den ersten fünf Jahren bis zu 150 € verlangen, danach nichts. Bei einer Kostenänderung nach § 7c ist der Wechsel dort kostenlos. Der neue Anbieter darf einmalig bis zu 150 € Verwaltungspauschale berechnen. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=12">§ 1 Abs. 1 AltZertG</a></li>
+      <li><b>Höchstens zwei geförderte Neuverträge.</b> Ab dem dritten nach 2026 abgeschlossenen Vertrag entfällt die Förderung für diesen und weitere Verträge. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=4">§ 82 Abs. 5 EStG</a></li>
+      <li><b>Wenn du länger lebst.</b> Mit dem Auszahlplan endet auch die Depotzahlung. Eine Leibrente zahlt lebenslang. <a href="#anspruch">Auszahlungsoptionen vergleichen</a></li>
     </ol>
   </div>
 </section>

@@ -7,6 +7,7 @@ export const KINDERJAHRE_VORGABE = 18;
 export const MARKT = {
   aktien: { mu: 0.07, sigma: 0.17 },
   anleihen: { mu: 0.03, sigma: 0.05 },
+  geldmarkt: { mu: 0.02, sigma: 0.01 },
   korrelation: 0.1,
 };
 const ABGELTUNG = 0.26375;
@@ -14,16 +15,36 @@ const ABGELTUNG = 0.26375;
 export const VORGABEN = {
   sparrateMonat: 150, jahre: 30, inflation: 0.025, aktienquote: 0.75,
   kinder: 0, unter25: false, steuerAlter: 0.15, kosten: 0.002,
-  pfade: 2000, seed: 42,
+  pfade: 2000, seed: 42, steuerHeute: 0.30, bisAlter: 85,
+  umschichten: false, geldmarkt: false, dynamik: false,
 };
 
 // Erwartung und Schwankung der Mischung
-export function portfolio(aktienquote) {
-  const w = aktienquote, { aktien: a, anleihen: b, korrelation: k } = MARKT;
+export function portfolio(aktienquote, e = VORGABEN) {
+  const w = aktienquote, { aktien: a, korrelation: k } = MARKT;
+  const b = e.geldmarkt ? MARKT.geldmarkt : MARKT.anleihen;
   const mu = w * a.mu + (1 - w) * b.mu;
   const varianz = w * w * a.sigma ** 2 + (1 - w) ** 2 * b.sigma ** 2
     + 2 * w * (1 - w) * k * a.sigma * b.sigma;
-  return { mu, sigma: Math.sqrt(varianz) };
+  // Reale Verteilung bleibt bei Inflation gleich
+  const faktor = (1 + (e.inflation ?? VORGABEN.inflation)) / (1 + VORGABEN.inflation);
+  return { mu: faktor === 1 ? mu : (1 + mu) * faktor - 1, sigma: Math.sqrt(varianz) * faktor };
+}
+
+export function aktienImJahr(e, t) {
+  const rest = e.jahre - t + 1;
+  if (!e.umschichten || rest > 5) return e.aktienquote;
+  return Math.min(e.aktienquote, rest <= 2 ? 0.3 : 0.5);
+}
+
+export function erwarteteRendite(e, t) {
+  return portfolio(aktienImJahr(e, t), e).mu;
+}
+
+export function erstattung(beitrag, foerderung, satz) {
+  if (beitrag < FOERDERUNG.mindest) return 0;
+  const abzug = Math.min(beitrag, FOERDERUNG.gefoerdertBis) + foerderung;
+  return Math.max(0, abzug * satz - foerderung);
 }
 
 export function teilfreistellung(aktienquote) {
@@ -31,9 +52,9 @@ export function teilfreistellung(aktienquote) {
 }
 
 // Abgeltungsteuer auf Gewinne im freien Sparplan
-export function steuerOhne(endwert, eingezahlt, aktienquote) {
+export function steuerOhne(endwert, eingezahlt, aktienquote, steuerAlter = ABGELTUNG) {
   const gewinn = Math.max(0, endwert - eingezahlt);
-  return gewinn * ABGELTUNG * (1 - teilfreistellung(aktienquote));
+  return gewinn * Math.min(steuerAlter, ABGELTUNG) * (1 - teilfreistellung(aktienquote));
 }
 
 // Nachgelagerte Steuer im Vorsorgedepot
@@ -47,14 +68,15 @@ export function lognormal(mu, sigma) {
   return { m: Math.log(1 + mu) - s2 / 2, s: Math.sqrt(s2) };
 }
 
-export function jahresBeitraege(e) {
-  const beitrag = 12 * e.sparrateMonat;
+export function jahresBeitraege(e, t = 1) {
+  const faktor = e.dynamik ? (1 + e.inflation) ** (t - 1) : 1;
+  const beitrag = Math.min(FOERDERUNG.hoechstEinzahlung, 12 * e.sparrateMonat * faktor);
   const gefoerdert = Math.min(beitrag, FOERDERUNG.gefoerdertBis);
   return { beitrag, gefoerdert, frei: beitrag - gefoerdert };
 }
 
 export function zulageImJahr(e, t) {
-  const { beitrag } = jahresBeitraege(e);
+  const { beitrag } = jahresBeitraege(e, t);
   let kinder = 0;
   for (let i = 0; i < e.kinder; i++) {
     if (t <= (e.kinderJahre?.[i] ?? KINDERJAHRE_VORGABE)) kinder++;
@@ -73,16 +95,25 @@ function quantile(sortiert) {
 // Monte-Carlo über alle Pfade
 export function simuliere(eingabe) {
   const e = { ...VORGABEN, ...eingabe };
-  const { mu, sigma: sigmaMix } = portfolio(e.aktienquote);
-  const sigma = e.sigmaOverride ?? sigmaMix;
-  const { m, s } = lognormal(mu, sigma);
-  const { beitrag, gefoerdert: beitragG, frei: beitragF } = jahresBeitraege(e);
+  function verteilung(quote) {
+    const { mu, sigma } = portfolio(quote, e);
+    return lognormal(mu, e.sigmaOverride ?? sigma);
+  }
+  const vergleich = verteilung(e.aktienquote);
   const T = e.jahre, n = e.pfade, r = zufall(e.seed);
   const deflator = (t) => (1 + e.inflation) ** t;
   const jahreswerte = Array.from({ length: T }, (_, i) => {
-    const zulage = zulageImJahr(e, i + 1);
-    return { zulage, beitragReal: beitrag / deflator(i), zulageReal: zulage / deflator(i + 1) };
+    const t = i + 1;
+    const zulage = zulageImJahr(e, t);
+    const beitraege = jahresBeitraege(e, t);
+    const steuerplus = erstattung(beitraege.beitrag, zulage, e.steuerHeute);
+    const quote = aktienImJahr(e, t);
+    return { ...beitraege, ...verteilung(quote), quote, zulage, steuerplus,
+      steuerplusReal: steuerplus / deflator(t), beitragReal: beitraege.beitrag / deflator(i),
+      zulageReal: zulage / deflator(t) };
   });
+  const gesamt = feld => jahreswerte.reduce((summe, jahr) => summe + jahr[feld], 0);
+  const freiEingezahlt = gesamt('frei'), eingezahlt = gesamt('beitrag');
 
   const bandMit = Array.from({ length: T + 1 }, () => new Float64Array(n));
   const bandOhne = Array.from({ length: T + 1 }, () => new Float64Array(n));
@@ -92,17 +123,20 @@ export function simuliere(eingabe) {
   for (let p = 0; p < n; p++) {
     let g = 0, f = 0, o = 0;
     for (let t = 1; t <= T; t++) {
-      const brutto = Math.exp(m + s * r.normal());
-      const netto = brutto * (1 - kostenSatz(t, g + f + beitrag)), nettoFrei = brutto * (1 - KOSTEN_FREI);
-      g = (g + beitragG) * netto + jahreswerte[t - 1].zulage;
-      f = (f + beitragF) * netto;
-      o = (o + beitrag) * nettoFrei;
+      const j = jahreswerte[t - 1];
+      const z = r.normal();
+      const brutto = Math.exp(j.m + j.s * z);
+      const netto = brutto * (1 - kostenSatz(t, g + f + j.beitrag, j.quote));
+      const nettoFrei = Math.exp(vergleich.m + vergleich.s * z) * (1 - KOSTEN_FREI);
+      g = (g + j.gefoerdert) * netto + j.zulage;
+      f = (f + j.frei) * netto;
+      o = (o + j.beitrag) * nettoFrei;
       bandMit[t][p] = (g + f) / deflator(t);
       bandOhne[t][p] = o / deflator(t);
     }
-    const steuer = steuerMit({ gefoerdert: g, frei: f, freiEingezahlt: beitragF * T }, e.steuerAlter, T);
+    const steuer = steuerMit({ gefoerdert: g, frei: f, freiEingezahlt }, e.steuerAlter, T);
     endeMit[p] = (g + f - steuer) / deflator(T);
-    endeOhne[p] = (o - steuerOhne(o, beitrag * T, e.aktienquote)) / deflator(T);
+    endeOhne[p] = (o - steuerOhne(o, eingezahlt, e.aktienquote, e.steuerAlter)) / deflator(T);
   }
 
   const band = { mit: { p10: [], p50: [], p90: [] }, ohne: { p10: [], p50: [], p90: [] } };
@@ -113,28 +147,27 @@ export function simuliere(eingabe) {
     }
   }
 
-  let zulageSumme = 0, zulageReal = 0, eingezahltReal = 0;
-  for (const jahr of jahreswerte) {
-    zulageSumme += jahr.zulage;
-    zulageReal += jahr.zulageReal;
-    eingezahltReal += jahr.beitragReal;
-  }
+  const zulageSumme = gesamt('zulage'), zulageReal = gesamt('zulageReal');
+  const eingezahltReal = gesamt('beitragReal'), erstattungReal = gesamt('steuerplusReal');
   endeMit.sort();
   return { band, sortiertMit: endeMit, ende: { mit: quantile(endeMit), ohne: quantile(endeOhne.sort()) },
-    jahreswerte, eingezahltReal, zulageSumme, zulageReal };
+    jahreswerte, eingezahltReal, zulageSumme, zulageReal, erstattungReal, bisAlter: e.bisAlter };
 }
 
 // Sparplan mit fester Rendite, nominal
 function sparplan(e, r, { zulagen, kostenSatz }) {
-  const { gefoerdert: bg, frei: bf } = jahresBeitraege(e);
-  let g = 0, f = 0;
+  let g = 0, f = 0, freiEingezahlt = 0, eingezahlt = 0;
   for (let t = 1; t <= e.jahre; t++) {
-    const k = kostenSatz(t, g + f + bg + bf);
-    const faktor = (1 + r) * (1 - k);
+    const { gefoerdert: bg, frei: bf } = jahresBeitraege(e, t);
+    freiEingezahlt += bf;
+    eingezahlt += bg + bf;
+    const k = kostenSatz(t, g + f + bg + bf, aktienImJahr(e, t));
+    const rendite = typeof r === 'function' ? r(e, t) : r;
+    const faktor = (1 + rendite) * (1 - k);
     g = (g + bg) * faktor + (zulagen ? zulageImJahr(e, t) : 0);
     f = (f + bf) * faktor;
   }
-  return { g, f, freiEingezahlt: bf * e.jahre };
+  return { g, f, freiEingezahlt, eingezahlt };
 }
 
 // Endwert nach Kosten und Steuer, nominal
@@ -145,9 +178,8 @@ export function deterministisch(eingabe, r, mitZulage) {
     const { g, f, freiEingezahlt } = sparplan(e, r, { zulagen: true, kostenSatz });
     return g + f - steuerMit({ gefoerdert: g, frei: f, freiEingezahlt }, e.steuerAlter, e.jahre);
   }
-  const { g, f } = sparplan(e, r, { zulagen: false, kostenSatz: () => KOSTEN_FREI });
-  const beitrag = jahresBeitraege(e).beitrag;
-  return g + f - steuerOhne(g + f, beitrag * e.jahre, e.aktienquote);
+  const { g, f, eingezahlt } = sparplan(e, r, { zulagen: false, kostenSatz: () => KOSTEN_FREI });
+  return g + f - steuerOhne(g + f, eingezahlt, e.aktienquote, e.steuerAlter);
 }
 
 // Nullstelle oder null ohne Vorzeichenwechsel
@@ -163,9 +195,8 @@ function bisektion(f, lo = -0.95, hi = 3) {
 // Rendite, die die Kaufkraft hält
 export function noetigeRendite(eingabe) {
   const e = { ...VORGABEN, ...eingabe };
-  const { beitrag } = jahresBeitraege(e);
   let ziel = 0;
-  for (let t = 1; t <= e.jahre; t++) ziel += beitrag / (1 + e.inflation) ** (t - 1);
+  for (let t = 1; t <= e.jahre; t++) ziel += jahresBeitraege(e, t).beitrag / (1 + e.inflation) ** (t - 1);
   const real = (r, mit) => deterministisch(e, r, mit) / (1 + e.inflation) ** e.jahre - ziel;
   return { ohne: bisektion((r) => real(r, false)), mit: bisektion((r) => real(r, true)) };
 }
@@ -183,7 +214,7 @@ export function zulageAlsRendite(eingabe, r = 0.05) {
 // Wert aller Zulagen bei Rentenbeginn, real
 export function zulageWertReal(eingabe) {
   const e = { ...VORGABEN, ...eingabe };
-  const r = portfolio(e.aktienquote).mu, ohneKosten = () => 0;
+  const r = erwarteteRendite, ohneKosten = () => 0;
   const mit = sparplan(e, r, { zulagen: true, kostenSatz: ohneKosten });
   const ohne = sparplan(e, r, { zulagen: false, kostenSatz: ohneKosten });
   return (mit.g + mit.f - ohne.g - ohne.f) / (1 + e.inflation) ** e.jahre;

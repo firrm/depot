@@ -25,7 +25,8 @@ export function zeigeZulage({ kosten, aktienquote }, anbieter) {
   const { ohne, mit, zulagePizzen, kostenPizzen, kostenanteil } = foerdervergleich(kosten, anbieter?.aktion, aktienquote);
   text('beispiel-quote', zahl.format(aktienquote * 100) + ' % Aktien');
   text('beispiel-rendite', prozent(portfolio(aktienquote).mu) + ' erwartete Jahresrendite vor Kosten und Steuern');
-  const vorteil = dezimal.format((ohne - mit) * 100);
+  const vorteil = dezimal.format(Math.abs(ohne - mit) * 100);
+  text('zins-richtung', ohne < mit ? 'mehr' : 'weniger');
   regler.style.setProperty('--fuell', regler.valueAsNumber / regler.max * 100 + '%');
   regler.setAttribute('aria-valuetext', anzeige);
   text('gebuehren-satz', anzeige);

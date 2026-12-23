@@ -48,7 +48,7 @@ test('Quantile sind geordnet und das Band hat jahre+1 Punkte', () => {
 test('ohne Schwankung rechnet ein Jahr exakt', () => {
   const r = simuliere({ ...VORGABEN, aktienquote: 0, sigmaOverride: 0, inflation: 0,
     kosten: 0, steuerAlter: 0, jahre: 1, pfade: 10 });
-  nah(r.ende.mit.p50, 1800 * 1.03 + 540, 1e-6);
+  nah(r.ende.mit.p50, 1800 * (1.03 / 1.025) + 540, 1e-6);
 });
 
 test('Sparrate unter Mindestbeitrag bekommt keine Zulage', () => {
@@ -73,7 +73,7 @@ test('nicht geförderter Teil wird milder besteuert', () => {
 test('simuliere nutzt einen Kostenplan je Jahr', () => {
   const basis = { ...VORGABEN, aktienquote: 0, sigmaOverride: 0, inflation: 0, steuerAlter: 0, jahre: 2, pfade: 10 };
   const r = simuliere({ ...basis, kostenJahr: (t) => (t === 1 ? 0 : 0.5) });
-  nah(r.ende.mit.p50, ((1800 * 1.03 + 540) + 1800) * 1.03 * 0.5 + 540, 1e-6);
+  nah(r.ende.mit.p50, ((1800 * (1.03 / 1.025) + 540) + 1800) * (1.03 / 1.025) * 0.5 + 540, 1e-6);
 });
 
 test('genau 50 Prozent gelten als Mischfonds', () => {
@@ -113,7 +113,7 @@ test('statische Beispiele entsprechen der Simulation', async () => {
       .filter(zeile => zeile.length > 1);
   }
   const auszug = html.split('id="auszug">')[1].split('</table>')[0];
-  const r = simuliere(VORGABEN);
+  const r = simuliere({ ...VORGABEN, umschichten: true });
   assert.deepEqual(zellen(auszug), [1, 2, 3, 30].map(t => {
     const j = r.jahreswerte[t - 1];
     return [String(2026 + t), pizzen(j.beitragReal), '+' + pizzen(j.zulageReal),

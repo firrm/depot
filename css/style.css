@@ -624,7 +624,7 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   .monatsblick p { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .1rem .5rem; }
   .monatsblick p:first-child b { font-size: 1.25rem; color: var(--gelb); }
   .monatsblick p:last-child { font-size: .875rem; }
-  .monatsblick span { margin-left: auto; }
+  .monatsblick p:last-child span { margin-left: auto; }
   .parameter :is(input, select, button, summary, a) { scroll-margin-block: 7rem 2rem; }
 }
 .ratenskala { position: relative; padding-block: 2.75rem; margin-block: .35rem; container-type: inline-size; }
@@ -682,7 +682,7 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   justify-content: space-between;
   font-size: .875rem;
   color: var(--sekundaer);
-  margin-top: -.25rem;
+  margin-top: .5rem;
 }
 #risiko-info { margin-top: .65rem; font-weight: 650; color: var(--tinte); }
 #monatsband, .kapital {
@@ -710,6 +710,10 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .einstellung summary small { display: block; font-size: .92rem; color: var(--sekundaer); font-weight: 470; }
 .einstellung .feldhilfe { text-wrap: pretty; }
 .auszahlung { font-size: 1.25rem; font-weight: 650; line-height: 1.1; }
+.auszahlung > span { white-space: nowrap; font-size: 1.05rem; }
+.erstattung { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; margin-top: .75rem; }
+.bilanz .feldhilfe { margin-top: .5rem; }
+.haken input { flex-shrink: 0; }
 .auszahlung strong { font-size: 2.75rem; letter-spacing: -.035em; font-weight: 800; }
 .auszahlplan { font-weight: 560; line-height: 1.35; margin-top: .4rem; text-wrap: balance; }
 .bilanz .einheit { text-wrap: balance; }

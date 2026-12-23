@@ -19,7 +19,7 @@ test('Beispiel und Vergleich nutzen dieselbe Aktienquote', () => {
 
 test('Bei gleichen Kosten sinkt die erforderliche Rendite', () => {
   const beispiel = foerdervergleich(0.002);
-  assert.equal((beispiel.ohne * 100).toFixed(2), '3.13');
+  assert.equal((beispiel.ohne * 100).toFixed(2), '2.93');
   assert.equal((beispiel.mit * 100).toFixed(2), '2.13');
   assert.equal(Math.round(beispiel.zulagePizzen), 2035);
   assert.equal(Math.round(beispiel.kostenPizzen), 351);
