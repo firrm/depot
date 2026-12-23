@@ -329,11 +329,15 @@ function zeigeSzenario(r, ansagen = false) {
 
 const vorgabe = leseEingaben();
 let statistikTimer;
+const freigabe = $('#rechnungen-freigeben');
+freigabe.addEventListener('change', () => clearTimeout(statistikTimer));
+window.addEventListener('pagehide', () => clearTimeout(statistikTimer));
 
 function planeAuswertung() {
   clearTimeout(statistikTimer);
+  if (!freigabe.checked || freigabe.disabled) return;
   statistikTimer = setTimeout(() => {
-    if (!window.umami?.track || $('#rechner').hidden || document.hidden) return;
+    if (!freigabe.checked || !window.umami?.track || $('#rechner').hidden || document.hidden) return;
     const e = leseEingaben();
     const monat = renteEuroProMonat(letzteSimulation.ende.mit.p50, e.bisAlter);
     const detail = rechenklassen(e, vorgabe, monat, gewaehlt?.name);

@@ -6,7 +6,7 @@
 <title>Das Vorsorgedepot – erklärt, gerechnet, verglichen</title>
 <meta name="description" content="Das neue Altersvorsorgedepot ab 2027. Berechne deine Zulagen und die monatliche Auszahlung nach Steuer. Vergleiche die Kosten der Anbieter. Vom Lehrstuhl FiRRM, TU Dortmund.">
 <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=24">
 <link rel="icon" href="marke/FiRRM-A2-07M-Symbol-Hell.svg">
 <script type="importmap">
 {
@@ -23,8 +23,8 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=22"></script>
-<script type="module" src="js/statistik.js?v=2"></script>
+<script type="module" src="js/app.js?v=23"></script>
+<script type="module" src="js/statistik.js?v=3"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -519,11 +519,19 @@
     <button type="button" id="beispiel-reset" hidden>Zurücksetzen</button>
   </div>
   <noscript><p class="hinweis">Der Rechner braucht JavaScript. Die Erklärungen funktionieren auch ohne.</p></noscript>
-  <details class="anm" id="rechner-statistik">
-    <summary>Wir werten geänderte Beispielrechnungen mit Umami aus.</summary>
-    <p>Nach fünf Sekunden ohne Änderung übermitteln wir deine Modellannahmen. Sparrate, Laufzeit, Kinderzahl, Steuersätze und Nettoauszahlung fassen wir in Gruppen zusammen. Aktienquote, Inflation, Kosten und Anbieterwahl erfassen wir wie eingestellt. Wir kennzeichnen Abweichungen von den Vorgaben.</p>
-    <p>Umami kann die Rechnung deinem Besuch zuordnen. Wir verwenden dafür keine Cookies. Mit „Do Not Track“ oder Global Privacy Control deaktivierst du die Statistik.</p>
-  </details>
+  <div class="statistik anm" id="rechner-statistik">
+    <label class="haken">
+      <input type="checkbox" id="rechnungen-freigeben" autocomplete="off" disabled>
+      Meine Beispielrechnungen freiwillig zur Auswertung freigeben
+    </label>
+    <details>
+      <summary>Welche Daten teilen wir?</summary>
+      <p>Der Lehrstuhl FiRRM untersucht, welche Vorsorgeszenarien du ausprobierst. So können wir die Lehrseite verbessern. Der Rechner funktioniert auch ohne Freigabe.</p>
+      <p>Erst nach deiner nächsten Änderung senden wir die Beispielrechnung an Umami auf stats.pnp.tf. Wir warten fünf Sekunden nach der letzten Änderung. Sparrate, Laufzeit, Kinderzahl, Steuersätze und monatliche Nettoauszahlung gruppieren wir vorab. Aktienquote, Inflation, reguläre Kosten und Anbieterwahl übermitteln wir wie eingestellt. Wir kennzeichnen Abweichungen von den Vorgaben.</p>
+      <p>Umami ordnet Rechnungen deinem Besuch zu, ohne Cookies zu setzen. Entferne den Haken, um die Freigabe jederzeit zu widerrufen. Beim Neuladen endet sie automatisch.</p>
+    </details>
+    <span role="status"></span>
+  </div>
   <form id="eingaben" class="rechner" aria-label="Vorsorge berechnen">
     <div class="eingaben">
       <div class="basis">
@@ -813,7 +821,19 @@
         <a href="https://www.tu-dortmund.de/datenschutz/" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">Datenschutz</a>
       </nav>
       <p>Diese Seite erklärt und rechnet mit vereinfachten Annahmen. Sie ist keine Anlageberatung.</p>
-      <p>Wir nutzen Umami auf stats.pnp.tf ohne Cookies. Wir zählen Kapitelaufrufe und werten <a href="#rechner-statistik">geänderte Beispielrechnungen</a> aus. Wir berücksichtigen „Do Not Track“ und Global Privacy Control.</p>
+      <div class="statistik">
+        <label class="haken">
+          <input type="checkbox" id="kapitel-freigeben" autocomplete="off" disabled>
+          Meine Kapitelaufrufe freiwillig zählen lassen
+        </label>
+        <details>
+          <summary>Wie funktioniert die Statistik?</summary>
+          <p>Wir möchten wissen, welche Kapitel du nutzt. So können wir die Lehrseite verbessern. Umami auf stats.pnp.tf erfasst ab deiner Freigabe die aktuelle Seite und weitere Kapitelwechsel. Es ordnet sie deinem Besuch zu, ohne Cookies zu setzen.</p>
+          <p>Entferne den Haken, um die Freigabe jederzeit zu widerrufen. Beim Neuladen endet sie automatisch.</p>
+        </details>
+        <span role="status"></span>
+      </div>
+      <p><a href="#rechner-statistik">Freigabe für Beispielrechnungen ändern</a></p>
     </div>
     <div>
       <p><b>Quellen</b> · <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">BMF zur Reform der privaten Altersvorsorge</a> · Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156 · <a href="https://www.gesetze-im-internet.de/invstg_2018/__2.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 2</a> und <a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 20 InvStG</a> · <a href="#quellen">Quellen im Anbietervergleich</a></p>

@@ -16,7 +16,12 @@ Die Projektgeschichte stammt aus [firrm/firrm.github.io bis PR 19](https://githu
 
 ## Besucherstatistik
 
-`js/statistik.js` lädt das selbst gehostete Umami nur auf der veröffentlichten Depotseite. Es zählt die Startseite und jeden Wechsel des sichtbaren Kapitels. Sprünge innerhalb eines Kapitels erzeugen keine Aufrufe. Als erste Verweisquelle übermitteln wir höchstens den Ursprung der verweisenden Seite. Browser mit aktiviertem „Do Not Track“ oder Global Privacy Control und lokale Vorschauen bleiben aus der Statistik. Bei blockiertem Umami funktioniert der Rechner unabhängig davon.
+`js/statistik.js` lädt das selbst gehostete Umami auf stats.pnp.tf erst nach einer aktiven Freigabe auf der veröffentlichten Depotseite. Es gibt zwei unabhängige, anfangs ausgeschaltete Optionen.
+
+- Im Rechner erlaubt die Freigabe die Auswertung künftiger Änderungen. Das Setzen des Hakens löst keine Meldung der bereits angezeigten Rechnung aus.
+- Im Footer erlaubt die Freigabe das Zählen der aktuell sichtbaren Seite und künftiger Kapitelwechsel. Als Verweisquelle zählt nur das zuvor mit Freigabe erfasste Kapitel. Sprünge innerhalb eines Kapitels erzeugen keine weiteren Aufrufe.
+
+Entfernen des jeweiligen Hakens stoppt die betreffende Auswertung. Der Widerruf im Rechner verwirft auch die noch ausstehende Meldung. Die Freigaben gelten bis zum Verlassen oder Neuladen der Seite. Wir speichern sie weder in Cookies noch im Web Storage. „Do Not Track“, Global Privacy Control und lokale Vorschauen deaktivieren beide Optionen. Bei blockiertem Umami funktioniert der Rechner weiterhin.
 
 ### Beispielrechnungen auswerten
 
