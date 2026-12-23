@@ -36,7 +36,7 @@ Aufruf auf dem Handy (Link aus Vorlesung/Moodle, aus Gesprächen) und am Laptop.
 
 ## Brand Commitments
 
-Eigener, neutraler Auftritt (kein TU-/FiRRM-Corporate-Design); Lehrstuhl erscheint nur im Fuß als Verantwortlicher. Keine Logos von Anbietern.
+FiRRM Design Guide 1.0 mit Marke 07M auf Weiß, eigenem Linienplan und Pizzabeispiel. Der Lehrstuhl steht im Fuß als Verantwortlicher. Keine Logos von Anbietern.
 
 ## Evidence on Hand
 

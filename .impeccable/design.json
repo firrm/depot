@@ -1,142 +1,142 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T14:24:52+00:00",
+  "generatedAt": "2026-12-23T11:39:35+00:00",
   "title": "Design System: Das Vorsorgedepot",
   "extensions": {
     "colorMeta": {
       "tinte": {
         "role": "primary",
         "displayName": "Tinte",
-        "canonical": "#14214a",
+        "canonical": "#073c46",
         "tonalRamp": [
-          "#070b16",
-          "#1b2339",
-          "#344164",
-          "#4d5f8d",
-          "#7182ad",
-          "#97a4c4",
-          "#c2cadd",
-          "#eceef4"
+          "#010c0e",
+          "#031b1f",
+          "#052d34",
+          "#073c46",
+          "#456d74",
+          "#839ea2",
+          "#c1ced1",
+          "#e6ecec"
         ]
       },
       "blau": {
         "role": "primary",
-        "displayName": "Kobaltblau",
-        "canonical": "#254ddd",
+        "displayName": "Blau",
+        "canonical": "#106f87",
         "tonalRamp": [
-          "#020728",
-          "#081a5d",
-          "#16339e",
-          "#244cdc",
-          "#4b79f5",
-          "#7ba1fb",
-          "#b2caff",
-          "#e7efff"
+          "#03161b",
+          "#07323d",
+          "#0c5365",
+          "#106f87",
+          "#4c93a5",
+          "#88b7c3",
+          "#c3dbe1",
+          "#e7f1f3"
         ]
       },
       "gelb": {
         "role": "secondary",
         "displayName": "Gelb",
-        "canonical": "#ffb817",
+        "canonical": "#f5b928",
         "tonalRamp": [
-          "#160700",
-          "#3a1c00",
-          "#663500",
-          "#904f00",
-          "#b07600",
-          "#c79d54",
-          "#dfc79f",
-          "#f5ede1"
+          "#312508",
+          "#6e5312",
+          "#b88b1e",
+          "#f5b928",
+          "#f8ca5e",
+          "#fadc94",
+          "#fceec9",
+          "#fef8ea"
         ]
       },
-      "violett": {
+      "gruen": {
         "role": "secondary",
-        "displayName": "Violett",
-        "canonical": "#9045c0",
+        "displayName": "Grün",
+        "canonical": "#329e65",
         "tonalRamp": [
-          "#13031d",
-          "#330f48",
-          "#5a217d",
-          "#8034af",
-          "#a162cc",
-          "#bb8fdc",
-          "#d8bfec",
-          "#f3ebf9"
+          "#0a2014",
+          "#16472d",
+          "#26764c",
+          "#329e65",
+          "#65b68c",
+          "#98ceb2",
+          "#cce7d8",
+          "#eaf5f0"
         ]
       },
       "papier": {
         "role": "neutral",
         "displayName": "Papier",
-        "canonical": "#fffaf0",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#0c0b09",
-          "#262420",
-          "#45423c",
-          "#646057",
-          "#87837b",
-          "#a7a49e",
-          "#cccac7",
-          "#efeeed"
+          "#333333",
+          "#737373",
+          "#bfbfbf",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
         ]
       },
       "sekundaer": {
         "role": "neutral",
         "displayName": "Schiefer",
-        "canonical": "#4a506a",
+        "canonical": "#32636d",
         "tonalRamp": [
-          "#090b11",
-          "#202330",
-          "#3d4155",
-          "#595f7a",
-          "#7c829a",
-          "#9fa4b6",
-          "#c7cad5",
-          "#edeef2"
+          "#0a1416",
+          "#162d31",
+          "#264a52",
+          "#32636d",
+          "#658a92",
+          "#98b1b6",
+          "#ccd8da",
+          "#eaeff0"
         ]
       },
       "linie": {
         "role": "neutral",
         "displayName": "Sand",
-        "canonical": "#cfc7bc",
+        "canonical": "#c7ddda",
         "tonalRamp": [
-          "#0c0b09",
-          "#27231f",
-          "#47413a",
-          "#665f56",
-          "#898279",
-          "#a9a49d",
-          "#cdcac6",
-          "#efeeed"
+          "#282c2c",
+          "#5a6362",
+          "#95a6a4",
+          "#c7ddda",
+          "#d5e6e3",
+          "#e3eeec",
+          "#f1f6f6",
+          "#f9fcfb"
         ]
       },
       "hell": {
         "role": "neutral",
-        "displayName": "Hellblau",
-        "canonical": "#edf0fc",
+        "displayName": "Mint",
+        "canonical": "#dbf2e6",
         "tonalRamp": [
-          "#0a0b0d",
-          "#232428",
-          "#404249",
-          "#5d606a",
-          "#80838c",
-          "#a2a4ab",
-          "#c9cace",
-          "#eeeef0"
+          "#2c302e",
+          "#636d67",
+          "#a4b6ac",
+          "#dbf2e6",
+          "#e4f5ec",
+          "#edf8f2",
+          "#f6fcf9",
+          "#fbfefc"
         ]
       },
       "marker": {
         "role": "neutral",
         "displayName": "Hellgelb",
-        "canonical": "#ffe4a2",
+        "canonical": "#ffedba",
         "tonalRamp": [
-          "#100a01",
-          "#2e2204",
-          "#52400d",
-          "#755d1a",
-          "#96814b",
-          "#b3a37d",
-          "#d3cab4",
-          "#f1eee7"
+          "#332f25",
+          "#736b54",
+          "#bfb28c",
+          "#ffedba",
+          "#fff2cb",
+          "#fff6dc",
+          "#fffaee",
+          "#fffdf8"
         ]
       },
       "verlust": {
@@ -285,8 +285,8 @@
       "kind": "nav",
       "refersTo": "linienplan",
       "description": "Drei gleichrangige Ziele am Pizzaknoten.",
-      "html": "<div class=\"ds-demo\"><nav class=\"ds-linienplan\" aria-label=\"Einstiege\"><svg viewBox=\"0 0 390 156\" aria-hidden=\"true\"><g fill=\"none\" stroke-width=\"10\" stroke-linejoin=\"round\"><path stroke=\"var(--blau)\" d=\"M0 33H92L137 78H225L275 28H390\"/><path stroke=\"var(--gelb)\" d=\"M0 53H82L127 98H228Q245 98 245 112T228 126H83L56 153V156\"/><path stroke=\"var(--papier)\" stroke-width=\"18\" d=\"M139 118L158 137\"/><path stroke=\"var(--violett)\" d=\"M0 73H72L117 118H139L158 137L152 143H87L76 154V156\"/></g><g fill=\"var(--papier)\" stroke=\"currentColor\" stroke-width=\"4\"><circle cx=\"130\" cy=\"98\" r=\"8\"/><circle cx=\"325\" cy=\"28\" r=\"8\"/></g><g transform=\"translate(296 85) rotate(-17)\"><circle r=\"51\" fill=\"#ffbe40\" stroke=\"var(--tinte)\" stroke-width=\"4\"/><circle r=\"42\" fill=\"#ffde88\" stroke=\"#de7517\" stroke-width=\"3\"/><g fill=\"#a24d0a\"><circle r=\"8\" cx=\"-24\" cy=\"-13\"/><circle r=\"9\" cx=\"4\" cy=\"-24\"/><circle r=\"8\" cx=\"23\" cy=\"-3\"/><circle r=\"8\" cx=\"-13\" cy=\"18\"/><circle r=\"7\" cx=\"15\" cy=\"22\"/></g><path d=\"M-50 0H50M0 -50V50\" stroke=\"var(--tinte)\" stroke-width=\"2.5\"/><path fill=\"var(--tinte)\" d=\"M-23 -29Q-9 -34 -13 -14Q-23 -16 -23 -29M4 10Q-4 -1 9 -10Q15 -4 4 10\"/></g></svg><a href=\"#verschieben\"><svg class=\"ds-strecke\" viewBox=\"0 0 93 90\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path stroke=\"var(--gelb)\" d=\"M56 0V90\"/><path stroke=\"var(--violett)\" d=\"M76 0V90\"/><path stroke=\"var(--blau)\" d=\"M0 89L56 45\"/></svg><span>Erklärung<small>Schritt für Schritt verstehen</small></span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></a><a href=\"#rechner\"><svg class=\"ds-strecke\" viewBox=\"0 0 93 90\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path stroke=\"var(--gelb)\" d=\"M56 0V45H0\"/><path stroke=\"var(--violett)\" d=\"M76 0V90\"/></svg><span>Rechner<small>Deine Kaufkraft im Alter</small></span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></a><a href=\"#anbieter\"><svg class=\"ds-strecke\" viewBox=\"0 0 93 90\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path stroke=\"var(--violett)\" d=\"M76 0V11L42 45H0\"/></svg><span>Vergleich<small>Was kosten die Anbieter?</small></span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></a></nav></div>",
-      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--violett:#9045c0;--linie:#cfc7bc;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-linienplan { --halt: 14.359%; position: relative; isolation: isolate; } .ds-linienplan > svg { display: block; width: 100%; } .ds-linienplan a { display: flex; align-items: center; justify-content: space-between; position: relative; min-height: 5.7rem; color: inherit; text-decoration: none; padding: .8rem 5.65% .8rem 23.85%; background: linear-gradient(var(--linie) 0 0) 81% 100% / 70.5% 1px no-repeat; font-size: 1.7rem; line-height: 1.18; font-weight: 750; letter-spacing: -.025em; } .ds-linienplan a svg:last-child, .ds-weiter svg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; } .ds-linienplan small { display: block; font-size: .9375rem; line-height: 1.55; font-weight: 450; letter-spacing: 0; } .ds-linienplan a:first-of-type, .ds-bereiche a:first-child, .ds-kapitel li { --farbe: var(--blau); } .ds-linienplan a:nth-of-type(2), .ds-bereiche a:nth-child(2), .ds-kapitel li:nth-child(5) { --farbe: var(--gelb); } .ds-linienplan a:last-child, .ds-bereiche a:last-child, .ds-kapitel li:nth-child(n+6) { --farbe: var(--violett); } .ds-linienplan a::before { content: \"\"; position: absolute; top: 50%; left: var(--halt); transform: translate(-50%, -50%); z-index: 1; width: 9.5%; aspect-ratio: 1; background: radial-gradient(closest-side, var(--papier) 50%, var(--farbe) 54% 96%, transparent); } .ds-linienplan a:is(:hover, :focus-visible)::before { border-radius: 50%; background: var(--farbe); } .ds-linienplan a:is(:hover, :focus-visible) span { text-decoration: underline; } .ds-linienplan a:last-child { --halt: 10.77%; } .ds-strecke { position: absolute; inset: -0.5px auto auto 0; width: 23.85%; height: calc(100% + 1px); fill: none; stroke-width: 10; } .ds-linienplan{max-width:34rem}.ds-linienplan a{box-sizing:border-box}.ds-linienplan a:active span{text-decoration:underline}"
+      "html": "<div class=\"ds-demo\"><nav class=\"ds-linienplan\" aria-label=\"Einstiege\"><svg viewBox=\"0 0 390 156\" aria-hidden=\"true\"><g fill=\"none\" stroke-width=\"10\" stroke-linejoin=\"round\"><path stroke=\"var(--blau)\" d=\"M0 33H92L137 78H225L275 28H390\"/><path stroke=\"var(--gelb)\" d=\"M0 53H82L127 98H228Q245 98 245 112T228 126H83L56 153V156\"/><path stroke=\"var(--papier)\" stroke-width=\"18\" d=\"M139 118L158 137\"/><path stroke=\"var(--gruen)\" d=\"M0 73H72L117 118H139L158 137L152 143H87L76 154V156\"/></g><g fill=\"var(--papier)\" stroke=\"currentColor\" stroke-width=\"4\"><circle cx=\"130\" cy=\"98\" r=\"8\"/><circle cx=\"325\" cy=\"28\" r=\"8\"/></g><g transform=\"translate(296 85) rotate(-17)\"><circle r=\"51\" fill=\"#ffbe40\" stroke=\"var(--tinte)\" stroke-width=\"4\"/><circle r=\"42\" fill=\"#ffde88\" stroke=\"#de7517\" stroke-width=\"3\"/><g fill=\"#a24d0a\"><circle r=\"8\" cx=\"-24\" cy=\"-13\"/><circle r=\"9\" cx=\"4\" cy=\"-24\"/><circle r=\"8\" cx=\"23\" cy=\"-3\"/><circle r=\"8\" cx=\"-13\" cy=\"18\"/><circle r=\"7\" cx=\"15\" cy=\"22\"/></g><path d=\"M-50 0H50M0 -50V50\" stroke=\"var(--tinte)\" stroke-width=\"2.5\"/><path fill=\"var(--tinte)\" d=\"M-23 -29Q-9 -34 -13 -14Q-23 -16 -23 -29M4 10Q-4 -1 9 -10Q15 -4 4 10\"/></g></svg><a href=\"#verschieben\"><svg class=\"ds-strecke\" viewBox=\"0 0 93 90\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path stroke=\"var(--gelb)\" d=\"M56 0V90\"/><path stroke=\"var(--gruen)\" d=\"M76 0V90\"/><path stroke=\"var(--blau)\" d=\"M0 89L56 45\"/></svg><span>Erklärung<small>Schritt für Schritt verstehen</small></span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></a><a href=\"#rechner\"><svg class=\"ds-strecke\" viewBox=\"0 0 93 90\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path stroke=\"var(--gelb)\" d=\"M56 0V45H0\"/><path stroke=\"var(--gruen)\" d=\"M76 0V90\"/></svg><span>Rechner<small>Deine Kaufkraft im Alter</small></span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></a><a href=\"#anbieter\"><svg class=\"ds-strecke\" viewBox=\"0 0 93 90\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path stroke=\"var(--gruen)\" d=\"M76 0V11L42 45H0\"/></svg><span>Vergleich<small>Was kosten die Anbieter?</small></span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></a></nav></div>",
+      "css": ".ds-demo{--papier:#ffffff;--tinte:#073c46;--blau:#106f87;--gelb:#f5b928;--gruen:#329e65;--linie:#c7ddda;--schrift:Inter, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-linienplan { --halt: 14.359%; position: relative; isolation: isolate; } .ds-linienplan > svg { display: block; width: 100%; } .ds-linienplan a { display: flex; align-items: center; justify-content: space-between; position: relative; min-height: 5.7rem; color: inherit; text-decoration: none; padding: .8rem 5.65% .8rem 23.85%; background: linear-gradient(var(--linie) 0 0) 81% 100% / 70.5% 1px no-repeat; font-size: 1.7rem; line-height: 1.18; font-weight: 750; letter-spacing: -.025em; } .ds-linienplan a svg:last-child, .ds-weiter svg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; } .ds-linienplan small { display: block; font-size: .9375rem; line-height: 1.55; font-weight: 450; letter-spacing: 0; } .ds-linienplan a:first-of-type, .ds-bereiche a:first-child, .ds-kapitel li { --farbe: var(--blau); } .ds-linienplan a:nth-of-type(2), .ds-bereiche a:nth-child(2), .ds-kapitel li:nth-child(5) { --farbe: var(--gelb); } .ds-linienplan a:last-child, .ds-bereiche a:last-child, .ds-kapitel li:nth-child(n+6) { --farbe: var(--gruen); } .ds-linienplan a::before { content: \"\"; position: absolute; top: 50%; left: var(--halt); transform: translate(-50%, -50%); z-index: 1; width: 9.5%; aspect-ratio: 1; background: radial-gradient(closest-side, var(--papier) 50%, var(--farbe) 54% 96%, transparent); } .ds-linienplan a:is(:hover, :focus-visible)::before { border-radius: 50%; background: var(--farbe); } .ds-linienplan a:is(:hover, :focus-visible) span { text-decoration: underline; } .ds-linienplan a:last-child { --halt: 10.77%; } .ds-strecke { position: absolute; inset: -0.5px auto auto 0; width: 23.85%; height: calc(100% + 1px); fill: none; stroke-width: 10; } .ds-linienplan{max-width:34rem}.ds-linienplan a{box-sizing:border-box}.ds-linienplan a:active span{text-decoration:underline}"
     },
     {
       "name": "Kapitel und Standort",
@@ -294,7 +294,7 @@
       "refersTo": "halt",
       "description": "Der fünfte Halt zeigt den Rechner. Mobil öffnet „Alle Kapitel“ die Übersicht.",
       "html": "<div class=\"ds-demo\"><div class=\"ds-weg\"><nav aria-label=\"Bereiche\" class=\"ds-bereiche\"><a href=\"#verschieben\">Erklärung</a><a aria-current=\"location\" href=\"#rechner\">Rechner</a><a href=\"#anbieter\">Vergleich</a></nav><nav aria-label=\"Kapitel\" class=\"ds-kapitel\"><ol><li><a href=\"#verschieben\"><b>1</b> <span>Warum investieren?</span></a></li><li><a href=\"#inflation\"><b>2</b> <span>Inflation</span></a></li><li><a href=\"#risiko\"><b>3</b> <span>Risiko</span></a></li><li><a href=\"#zulage\"><b>4</b> <span>Depot &amp; Zulage</span></a></li><li><a aria-current=\"step\" href=\"#rechner\"><b>5</b> <span>Rechner</span></a></li><li><a href=\"#anbieter\"><b>6</b> <span>Anbieter</span></a></li><li><a href=\"#achten\"><b>7</b> <span>Worauf achten?</span></a></li></ol></nav></div></div>",
-      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--violett:#9045c0;--linie:#cfc7bc;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-linienplan a:first-of-type, .ds-bereiche a:first-child, .ds-kapitel li { --farbe: var(--blau); } .ds-linienplan a:nth-of-type(2), .ds-bereiche a:nth-child(2), .ds-kapitel li:nth-child(5) { --farbe: var(--gelb); } .ds-linienplan a:last-child, .ds-bereiche a:last-child, .ds-kapitel li:nth-child(n+6) { --farbe: var(--violett); } .ds-bereiche, .ds-kapitel ol, .ds-weiter { display: flex; align-items: center; justify-content: space-between; } .ds-bereiche { border-bottom: 1px solid var(--linie); } .ds-bereiche a, .ds-kapitel a, .ds-weiter a { color: inherit; text-decoration: none; font-weight: 670; } .ds-bereiche a { padding-block: .85rem .55rem; border-bottom: .35rem solid transparent; } .ds-bereiche a:is([aria-current], :hover) { border-color: var(--farbe); } .ds-kapitel ol { padding: 1rem 0 0; list-style: none; } .ds-kapitel li { flex: 1; position: relative; } .ds-kapitel li:not(:last-child)::before { content: \"\"; position: absolute; top: 1.25rem; left: 50%; height: .35rem; background: var(--farbe); width: 100%; } .ds-kapitel a { position: relative; display: grid; justify-items: center; padding-block: .3rem; gap: .35rem; } .ds-kapitel b { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: .22rem solid var(--farbe); background: var(--papier); line-height: 1; } .ds-kapitel a:is([aria-current], :hover) b { color: var(--papier); background: var(--tinte); } .ds-kapitel [aria-current] b { outline: 2px solid var(--tinte); outline-offset: 2px; } .ds-kapitel [aria-current] span { font-weight: 800; } @media (max-width: 28rem) { .ds-stufenwahl { font-size: .875rem; } .ds-kapitel b { width: 2rem; height: 2rem; } .ds-kapitel li:not(:last-child)::before { top: 1.13rem; } } .ds-kapitel ol{margin:0}.ds-kapitel b{box-sizing:border-box}.ds-kapitel span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden;white-space:nowrap}.ds-kapitel a:active b{background:var(--tinte);color:var(--papier)}"
+      "css": ".ds-demo{--papier:#ffffff;--tinte:#073c46;--blau:#106f87;--gelb:#f5b928;--gruen:#329e65;--linie:#c7ddda;--schrift:Inter, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-linienplan a:first-of-type, .ds-bereiche a:first-child, .ds-kapitel li { --farbe: var(--blau); } .ds-linienplan a:nth-of-type(2), .ds-bereiche a:nth-child(2), .ds-kapitel li:nth-child(5) { --farbe: var(--gelb); } .ds-linienplan a:last-child, .ds-bereiche a:last-child, .ds-kapitel li:nth-child(n+6) { --farbe: var(--gruen); } .ds-bereiche, .ds-kapitel ol, .ds-weiter { display: flex; align-items: center; justify-content: space-between; } .ds-bereiche { border-bottom: 1px solid var(--linie); } .ds-bereiche a, .ds-kapitel a, .ds-weiter a { color: inherit; text-decoration: none; font-weight: 670; } .ds-bereiche a { padding-block: .85rem .55rem; border-bottom: .35rem solid transparent; } .ds-bereiche a:is([aria-current], :hover) { border-color: var(--farbe); } .ds-kapitel ol { padding: 1rem 0 0; list-style: none; } .ds-kapitel li { flex: 1; position: relative; } .ds-kapitel li:not(:last-child)::before { content: \"\"; position: absolute; top: 1.25rem; left: 50%; height: .35rem; background: var(--farbe); width: 100%; } .ds-kapitel a { position: relative; display: grid; justify-items: center; padding-block: .3rem; gap: .35rem; } .ds-kapitel b { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: .22rem solid var(--farbe); background: var(--papier); line-height: 1; } .ds-kapitel a:is([aria-current], :hover) b { color: var(--papier); background: var(--tinte); } .ds-kapitel [aria-current] b { outline: 2px solid var(--tinte); outline-offset: 2px; } .ds-kapitel [aria-current] span { font-weight: 800; } @media (max-width: 28rem) { .ds-stufenwahl { font-size: .875rem; } .ds-kapitel b { width: 2rem; height: 2rem; } .ds-kapitel li:not(:last-child)::before { top: 1.13rem; } } .ds-kapitel ol{margin:0}.ds-kapitel b{box-sizing:border-box}.ds-kapitel span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden;white-space:nowrap}.ds-kapitel a:active b{background:var(--tinte);color:var(--papier)}"
     },
     {
       "name": "Selbst rechnen",
@@ -302,7 +302,7 @@
       "refersTo": "knopf",
       "description": "Direkter Weg zum Rechner.",
       "html": "<div class=\"ds-demo\"><a class=\"ds-knopf\" href=\"#rechner\">Selbst rechnen</a></div>",
-      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-weiter a, .ds-knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; gap: .35rem; line-height: 1.25; } #vor, .ds-knopf { background: var(--tinte); color: var(--papier); padding: .8rem 1rem; font-weight: 700; text-decoration: none; } #vor:hover, .ds-knopf:hover { background: var(--blau); } .ds-knopf{box-sizing:border-box}.ds-knopf:active{background:var(--blau)}"
+      "css": ".ds-demo{--papier:#ffffff;--tinte:#073c46;--blau:#106f87;--gelb:#f5b928;--schrift:Inter, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-weiter a, .ds-knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; gap: .35rem; line-height: 1.25; } #vor, .ds-knopf { background: var(--tinte); color: var(--papier); padding: .8rem 1rem; font-weight: 700; text-decoration: none; } #vor:hover, .ds-knopf:hover { background: var(--blau); } .ds-knopf{box-sizing:border-box}.ds-knopf:active{background:var(--blau)}"
     },
     {
       "name": "Rückweg",
@@ -310,7 +310,7 @@
       "refersTo": "zurueck",
       "description": "Link zum vorigen Kapitel.",
       "html": "<div class=\"ds-demo\"><div class=\"ds-weiter\"><a id=\"zurueck\" href=\"#zulage\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M8 5L15 12L8 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg><span>Zulage</span></a></div></div>",
-      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--gelb:#ffb817;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-linienplan a svg:last-child, .ds-weiter svg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; } .ds-bereiche a, .ds-kapitel a, .ds-weiter a { color: inherit; text-decoration: none; font-weight: 670; } .ds-weiter a, .ds-knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; gap: .35rem; line-height: 1.25; } #zurueck svg { transform: rotate(180deg); } #zurueck:hover { text-decoration: underline; } #zurueck:active{text-decoration:underline}"
+      "css": ".ds-demo{--papier:#ffffff;--tinte:#073c46;--gelb:#f5b928;--schrift:Inter, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-linienplan a svg:last-child, .ds-weiter svg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; } .ds-bereiche a, .ds-kapitel a, .ds-weiter a { color: inherit; text-decoration: none; font-weight: 670; } .ds-weiter a, .ds-knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; gap: .35rem; line-height: 1.25; } #zurueck svg { transform: rotate(180deg); } #zurueck:hover { text-decoration: underline; } #zurueck:active{text-decoration:underline}"
     },
     {
       "name": "Regler",
@@ -318,7 +318,7 @@
       "refersTo": "regler",
       "description": "Beispiel mit 2,5 % Inflation.",
       "html": "<div class=\"ds-demo\"><div class=\"ds-feld\"><div class=\"ds-feld-kopf\"><label for=\"e-inflation\">Erwartete Inflation</label> <output data-zeige=\"inflation\" for=\"e-inflation\">2,5 %</output></div><input id=\"e-inflation\" max=\"6\" min=\"0\" name=\"inflation\" step=\"0.5\" style=\"--fuell:41.6667%\" type=\"range\" value=\"2.5\"/></div></div>",
-      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--linie:#cfc7bc;--schrift:Archivo, Arial, sans-serif;--zahl:\"JetBrains Mono\", monospace;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-konditionen > div, .ds-huerde > div, .ds-kennzahlen > div, .ds-feld-kopf, .ds-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; } .ds-feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; } output { color: var(--blau); font: 700 1rem var(--zahl); white-space: nowrap; } input[type=range] { --spur: linear-gradient(to right, var(--blau) var(--fuell, 0%), var(--linie) 0); display: block; appearance: none; background: var(--spur) center / 100% .4rem no-repeat; height: 2.75rem; width: 100%; margin: 0; } input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: .35rem solid var(--tinte); background: var(--gelb); } input[type=range]::-moz-range-thumb { width: .9rem; height: .9rem; border-radius: 50%; border: .35rem solid var(--tinte); background: var(--gelb); } .ds-feld input:is(:hover,:active){cursor:pointer}"
+      "css": ".ds-demo{--papier:#ffffff;--tinte:#073c46;--blau:#106f87;--gelb:#f5b928;--linie:#c7ddda;--schrift:Inter, Arial, sans-serif;--zahl:Inter, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-konditionen > div, .ds-huerde > div, .ds-kennzahlen > div, .ds-feld-kopf, .ds-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; } .ds-feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; } output { color: var(--blau); font: 700 1rem var(--zahl); white-space: nowrap; } input[type=range] { --spur: linear-gradient(to right, var(--blau) var(--fuell, 0%), var(--linie) 0); display: block; appearance: none; background: var(--spur) center / 100% .4rem no-repeat; height: 2.75rem; width: 100%; margin: 0; } input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: .35rem solid var(--tinte); background: var(--gelb); } input[type=range]::-moz-range-thumb { width: .9rem; height: .9rem; border-radius: 50%; border: .35rem solid var(--tinte); background: var(--gelb); } .ds-feld input:is(:hover,:active){cursor:pointer}"
     },
     {
       "name": "Stufenwahl",
@@ -326,7 +326,7 @@
       "refersTo": "stufenwahl",
       "description": "Die Aktienquote hat fünf Stufen.",
       "html": "<div class=\"ds-demo\"><fieldset class=\"ds-feld ds-stufen\"><legend>Aktienanteil</legend><div class=\"ds-stufenwahl\"><label><input name=\"aktienquote\" type=\"radio\" value=\"0\"/><span>0 %</span></label><label><input name=\"aktienquote\" type=\"radio\" value=\"0.25\"/><span>25 %</span></label><label><input name=\"aktienquote\" type=\"radio\" value=\"0.5\"/><span>50 %</span></label><label><input checked=\"\" name=\"aktienquote\" type=\"radio\" value=\"0.75\"/><span>75 %</span></label><label><input name=\"aktienquote\" type=\"radio\" value=\"1\"/><span>100 %</span></label></div></fieldset></div>",
-      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--gelb:#ffb817;--hell:#edf0fc;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-unsichtbar, .ds-sprung:not(:focus), .ds-stufenwahl input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .ds-feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; } legend { padding: 0; margin-bottom: .45rem; } .ds-stufenwahl { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; border: 1px solid; } .ds-stufenwahl span { display: grid; place-items: center; text-align: center; min-height: 2.85rem; height: 100%; line-height: 1.2; padding: .5rem .1rem; cursor: pointer; } .ds-stufenwahl label + label { border-left: 1px solid; } .ds-stufenwahl label:hover { background: var(--hell); } .ds-stufenwahl input:checked + span { background: var(--tinte); color: var(--papier); font-weight: 720; } .ds-stufenwahl input:focus-visible + span { position: relative; } @media (max-width: 28rem) { .ds-stufenwahl { font-size: .875rem; } .ds-kapitel b { width: 2rem; height: 2rem; } .ds-kapitel li:not(:last-child)::before { top: 1.13rem; } } .ds-feld{margin:0}.ds-stufenwahl span{box-sizing:border-box}.ds-stufenwahl label:active{background:var(--hell)}"
+      "css": ".ds-demo{--papier:#ffffff;--tinte:#073c46;--gelb:#f5b928;--hell:#dbf2e6;--schrift:Inter, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-unsichtbar, .ds-sprung:not(:focus), .ds-stufenwahl input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .ds-feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; } legend { padding: 0; margin-bottom: .45rem; } .ds-stufenwahl { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; border: 1px solid; } .ds-stufenwahl span { display: grid; place-items: center; text-align: center; min-height: 2.85rem; height: 100%; line-height: 1.2; padding: .5rem .1rem; cursor: pointer; } .ds-stufenwahl label + label { border-left: 1px solid; } .ds-stufenwahl label:hover { background: var(--hell); } .ds-stufenwahl input:checked + span { background: var(--tinte); color: var(--papier); font-weight: 720; } .ds-stufenwahl input:focus-visible + span { position: relative; } @media (max-width: 28rem) { .ds-stufenwahl { font-size: .875rem; } .ds-kapitel b { width: 2rem; height: 2rem; } .ds-kapitel li:not(:last-child)::before { top: 1.13rem; } } .ds-feld{margin:0}.ds-stufenwahl span{box-sizing:border-box}.ds-stufenwahl label:active{background:var(--hell)}"
     },
     {
       "name": "Kinder mit Kindergeld",
@@ -334,7 +334,7 @@
       "refersTo": "auswahl",
       "description": "Eine native Liste legt die Anzahl fest.",
       "html": "<div class=\"ds-demo\"><div class=\"ds-feld ds-zeile\"><label for=\"e-kinder\">Kinder mit Kindergeld</label><select id=\"e-kinder\" name=\"kinder\"><option value=\"0\">keine</option><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"4\">4</option></select></div></div>",
-      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--gelb:#ffb817;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-konditionen > div, .ds-huerde > div, .ds-kennzahlen > div, .ds-feld-kopf, .ds-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; } .ds-feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; } .ds-zeile { align-items: center; } select { border: 1px solid; padding: .55rem; background: var(--papier); min-width: 5rem; } .ds-zeile select:is(:hover,:active){cursor:pointer}"
+      "css": ".ds-demo{--papier:#ffffff;--tinte:#073c46;--gelb:#f5b928;--schrift:Inter, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-konditionen > div, .ds-huerde > div, .ds-kennzahlen > div, .ds-feld-kopf, .ds-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; } .ds-feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; } .ds-zeile { align-items: center; } select { border: 1px solid; padding: .55rem; background: var(--papier); min-width: 5rem; } .ds-zeile select:is(:hover,:active){cursor:pointer}"
     },
     {
       "name": "Depotentwicklung",
@@ -342,7 +342,7 @@
       "refersTo": "buchung",
       "description": "Zulagen und letzte Zeile im Depotauszug.",
       "html": "<div class=\"ds-demo\"><figure aria-labelledby=\"auszug-titel\" class=\"ds-auszug\"><figcaption id=\"auszug-titel\">Auszug: 150 € im Monat, 75 % Aktien, mittlerer Verlauf, in Pizzen</figcaption><table class=\"ds-buchung\" id=\"auszug\"><thead><tr><th scope=\"col\">Jahr</th><th scope=\"col\">Einzahlung</th><th scope=\"col\">Zulage</th><th scope=\"col\">Stand real*</th></tr></thead><tbody><tr><td>2027</td><td>180</td><td class=\"ds-gelb\">+53</td><td>237</td></tr><tr><td>2028</td><td>176</td><td class=\"ds-gelb\">+51</td><td>476</td></tr><tr><td>2029</td><td>171</td><td class=\"ds-gelb\">+50</td><td>713</td></tr><tr class=\"ds-luecke\"><td colspan=\"4\">…</td></tr><tr class=\"ds-summe\"><td>2056</td><td>88</td><td class=\"ds-gelb\">+26</td><td>≈ 7.912</td></tr></tbody></table><p class=\"ds-anm\">* Alle Spalten zeigen heutige Kaufkraft vor Steuer.</p><p class=\"ds-anm\">Berechnet am 21.12.2026</p></figure></div>",
-      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--linie:#cfc7bc;--sekundaer:#4a506a;--hell:#edf0fc;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} .ds-vorlesung, .ds-quelle, .ds-stand, .ds-anm, .ds-feldhilfe, .ds-einheit, figcaption span, .ds-legende { color: var(--sekundaer); font-size: .9375rem; line-height: 1.45; font-weight: 450; } figcaption { font-size: 1.125rem; font-weight: 700; line-height: 1.35; margin-bottom: 1rem; } figure .ds-anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; } .ds-buchung { width: 100%; border-spacing: 0; text-align: right; font-size: 1rem; line-height: 1.35; } .ds-buchung :is(td, th) { padding: .8rem .35rem; border-bottom: 1px solid var(--linie); } .ds-buchung th { font-weight: 585; } .ds-buchung thead th { border-bottom: 2px solid; } .ds-vergleichstabelle td, #auszug td { white-space: nowrap; } .ds-buchung :is(td, th):first-child { text-align: left; } .ds-buchung .ds-luecke td { padding: .2rem; text-align: center; } .ds-buchung .ds-summe, .ds-mitzeile { background: var(--hell); font-weight: 780; } .ds-gelb, .ds-marker { background: #ffe4a2; } @media (max-width: 34rem) { .ds-konditionen > div { display: block; } .ds-buchung { font-size: .875rem; } .ds-buchung :is(td, th) { padding-inline: .2rem; } .ds-ergebnistabelle tr { display: grid; grid-template-columns: repeat(3, 1fr); } .ds-ergebnistabelle th:first-child { grid-column: 1 / -1; } .ds-ergebnistabelle thead th:first-child { display: none; } .ds-ergebnistabelle tbody th { border: 0; padding-bottom: 0; font-weight: 700; } .ds-ergebnistabelle td { font-size: 1.125rem; } } .ds-auszug,.ds-anm{margin:0}.ds-auszug .ds-anm{margin-top:.8rem}"
+      "css": ".ds-demo{--papier:#ffffff;--tinte:#073c46;--linie:#c7ddda;--sekundaer:#32636d;--hell:#dbf2e6;--schrift:Inter, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} .ds-vorlesung, .ds-quelle, .ds-stand, .ds-anm, .ds-feldhilfe, .ds-einheit, figcaption span, .ds-legende { color: var(--sekundaer); font-size: .9375rem; line-height: 1.45; font-weight: 450; } figcaption { font-size: 1.125rem; font-weight: 700; line-height: 1.35; margin-bottom: 1rem; } figure .ds-anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; } .ds-buchung { width: 100%; border-spacing: 0; text-align: right; font-size: 1rem; line-height: 1.35; } .ds-buchung :is(td, th) { padding: .8rem .35rem; border-bottom: 1px solid var(--linie); } .ds-buchung th { font-weight: 585; } .ds-buchung thead th { border-bottom: 2px solid; } .ds-vergleichstabelle td, #auszug td { white-space: nowrap; } .ds-buchung :is(td, th):first-child { text-align: left; } .ds-buchung .ds-luecke td { padding: .2rem; text-align: center; } .ds-buchung .ds-summe, .ds-mitzeile { background: var(--hell); font-weight: 780; } .ds-gelb, .ds-marker { background: #ffedba; } @media (max-width: 34rem) { .ds-konditionen > div { display: block; } .ds-buchung { font-size: .875rem; } .ds-buchung :is(td, th) { padding-inline: .2rem; } .ds-ergebnistabelle tr { display: grid; grid-template-columns: repeat(3, 1fr); } .ds-ergebnistabelle th:first-child { grid-column: 1 / -1; } .ds-ergebnistabelle thead th:first-child { display: none; } .ds-ergebnistabelle tbody th { border: 0; padding-bottom: 0; font-weight: 700; } .ds-ergebnistabelle td { font-size: 1.125rem; } } .ds-auszug,.ds-anm{margin:0}.ds-auszug .ds-anm{margin-top:.8rem}"
     },
     {
       "name": "Anbieter wählen",
@@ -350,7 +350,7 @@
       "refersTo": "anbieter-wahl",
       "description": "Ein unterstrichener Name übernimmt den Kostenplan mit Aktionszeitraum und Folgesatz. Erneutes Wählen stellt den eigenen Satz wieder her.",
       "html": "<div class=\"ds-demo\"><button type=\"button\" class=\"ds-anbieter-wahl\" aria-pressed=\"false\">flatex</button></div>",
-      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--schrift:Archivo, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-anbieter-wahl { border: 0; padding: .55rem 0; text-align: left; text-decoration: underline; text-underline-offset: .22em; background: transparent; color: var(--blau); font-weight: 730; } .ds-anbieter-wahl:hover, .ds-anbieter-wahl[aria-pressed=true] { color: var(--tinte); text-decoration-thickness: .16em; } .ds-anbieter-wahl:active{color:var(--tinte);text-decoration-thickness:.16em}"
+      "css": ".ds-demo{--papier:#ffffff;--tinte:#073c46;--blau:#106f87;--gelb:#f5b928;--schrift:Inter, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} button, select, input { font: inherit; color: inherit; cursor: pointer; } a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-anbieter-wahl { border: 0; padding: .55rem 0; text-align: left; text-decoration: underline; text-underline-offset: .22em; background: transparent; color: var(--blau); font-weight: 730; } .ds-anbieter-wahl:hover, .ds-anbieter-wahl[aria-pressed=true] { color: var(--tinte); text-decoration-thickness: .16em; } .ds-anbieter-wahl:active{color:var(--tinte);text-decoration-thickness:.16em}"
     },
     {
       "name": "Weitere Details",
@@ -358,21 +358,21 @@
       "refersTo": "studi",
       "description": "Formeln und Vorlesung beim Beispiel.",
       "html": "<div class=\"ds-demo\"><details class=\"ds-studi\"><summary>Weitere Details · Konsum und Rendite</summary><div><p>Deine Anfangsausstattung (englisch <em>endowment</em>) beträgt in heutigen Pizzen <var>Y₀</var> = 2 und <var>Y₁</var> = 0,5. Du sparst <var>S</var> und konsumierst den Rest. Im Ruhestand verbrauchst du die Rente und die gesamte Anlage.</p><p class=\"ds-formel\"><var>C₀</var> = <var>Y₀</var> − <var>S</var><br/><var>C₁</var> = <var>Y₁</var> + <var>S</var> · ((1 + <var>r</var>) / (1 + <var>π</var>))<sup><var>T</var></sup></p><p>Für <var>S</var> = 0,5 und <var>C₀</var> = <var>C₁</var> = 1,5 muss die Anlage nach <var>T</var> Jahren eine ganze Pizza finanzieren. Damit gilt für die jährliche Realrendite und die nominale Nettorendite bei Inflation <var>π</var>:</p><p class=\"ds-formel\"><var>r</var><sub>real</sub> = 2<sup>1/<var>T</var></sup> − 1<br/><var>r</var> = (1 + <var>π</var>) · 2<sup>1/<var>T</var></sup> − 1</p><p>Entspricht die Nettorendite der Inflation, behält die Anlage ihre Kaufkraft. Dann brauchst du für gleichmäßigen Konsum 7,50 € Ersparnis. Du konsumierst jeweils 1,25 Pizzen.</p><p class=\"ds-vorlesung\">Vorlesung: Investition und Finanzierung (BSc).</p></div></details></div>",
-      "css": ".ds-demo{--papier:#fffaf0;--tinte:#14214a;--blau:#254ddd;--gelb:#ffb817;--linie:#cfc7bc;--sekundaer:#4a506a;--schrift:Archivo, Arial, sans-serif;--zahl:\"JetBrains Mono\", monospace;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-lesespalte, .ds-studi > div { max-width: 68ch; } .ds-lesespalte p, .ds-studi p + p { margin-top: 1em; } .ds-studi { border-block: 1px solid var(--linie); } .ds-studi summary { cursor: pointer; font-weight: 680; padding-block: 1rem; } .ds-studi summary:hover { color: var(--blau); } .ds-studi > div { margin-bottom: 1.5rem; } .ds-formel { font: 1rem/1.7 var(--zahl); color: var(--blau); } .ds-vorlesung, .ds-quelle, .ds-stand, .ds-anm, .ds-feldhilfe, .ds-einheit, figcaption span, .ds-legende { color: var(--sekundaer); font-size: .9375rem; line-height: 1.45; font-weight: 450; } .ds-studi{font-size:1.125rem;overflow-wrap:anywhere}.ds-studi p{margin:0}.ds-studi summary:active{color:var(--blau)}"
+      "css": ".ds-demo{--papier:#ffffff;--tinte:#073c46;--blau:#106f87;--gelb:#f5b928;--linie:#c7ddda;--sekundaer:#32636d;--schrift:Inter, Arial, sans-serif;--zahl:Inter, Arial, sans-serif;display:block;background:var(--papier);color:var(--tinte);font:100%/1.55 var(--schrift);font-variant-numeric:tabular-nums} a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .ds-stufenwahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gelb); } .ds-lesespalte, .ds-studi > div { max-width: 68ch; } .ds-lesespalte p, .ds-studi p + p { margin-top: 1em; } .ds-studi { border-block: 1px solid var(--linie); } .ds-studi summary { cursor: pointer; font-weight: 680; padding-block: 1rem; } .ds-studi summary:hover { color: var(--blau); } .ds-studi > div { margin-bottom: 1.5rem; } .ds-formel { font: 1rem/1.7 var(--zahl); color: var(--blau); } .ds-vorlesung, .ds-quelle, .ds-stand, .ds-anm, .ds-feldhilfe, .ds-einheit, figcaption span, .ds-legende { color: var(--sekundaer); font-size: .9375rem; line-height: 1.45; font-weight: 450; } .ds-studi{font-size:1.125rem;overflow-wrap:anywhere}.ds-studi p{margin:0}.ds-studi summary:active{color:var(--blau)}"
     }
   ],
   "narrative": {
     "northStar": "Der Linienplan",
-    "overview": "Auf warmem Papier treffen drei Linien an einer Pizza zusammen. Jede führt direkt zu einem Ziel. Wer ein Kapitel öffnet, sieht dieselben Strecken als Reihe nummerierter Haltestellen. Der gefüllte Kreis zeigt den Standort.\n\nIm Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich zeigt die Pizza, wie viel Kaufkraft die Kosten aufzehren. Im Rechner zeigen Pizzen, wie viel Konsum du von der Ansparphase in die Auszahlungsphase verschiebst.",
+    "overview": "Auf Weiß treffen drei Linien an einer Pizza zusammen. Jede führt direkt zu einem Ziel. Wer ein Kapitel öffnet, sieht dieselben Strecken als Reihe nummerierter Haltestellen. Der gefüllte Kreis zeigt den Standort.\n\nIm Sparbeispiel wandert ein Teil des heutigen Konsums ins Alter. Im Vergleich zeigt die Pizza, wie viel Kaufkraft die Kosten aufzehren. Im Rechner zeigen Pizzen, wie viel Konsum du von der Ansparphase in die Auszahlungsphase verschiebst.",
     "keyCharacteristics": [
       "Drei gleichrangige Einstiege, sieben direkt verlinkte Haltestellen.",
-      "Kräftige Archivo, dunkle Tinte und offene Flächen.",
+      "Inter Display Bold, dunkle Tinte und offene Flächen.",
       "Eine Pizza entspricht 10 € heutiger Kaufkraft. Im Rechner zeigt sie den Konsum pro Tag oder Woche. Im Vergleich erscheinen Kosten unter einer Pizza in Euro und Cent."
     ],
     "rules": [
       {
         "name": "Die Regel für Portfoliodaten",
-        "body": "Rot und Grün bleiben ausschließlich Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. Beim Aktienanteil verläuft die Risikoskala von Grün über Gelb zu Rot. „Weniger Risiko“ und „Mehr Risiko“ benennen die Richtung auch ohne Farbe.",
+        "body": "Verlustrot und dunkles Gewinngrün bleiben den Portfoliodaten vorbehalten. Verlustrot (#a62232) markiert Werte unter der Kaufkraft der eigenen Einzahlungen. Gewinngrün (#006746) zeigt im Risikovergleich den Zuwachs an Kaufkraft. Beim Aktienanteil verläuft die Risikoskala von Grün über Gelb zu Rot. „Weniger Risiko“ und „Mehr Risiko“ benennen die Richtung auch ohne Farbe.",
         "section": "colors"
       },
       {
@@ -392,7 +392,7 @@
       "**Do** unterscheide die drei Verläufe auch durch ihre Strichart."
     ],
     "donts": [
-      "**Don't** verwende Rot oder Grün für Navigation, Kosten, Status oder Fehlermeldungen.",
+      "**Don't** verwende Verlustrot oder Gewinngrün für Navigation, Kosten, Status oder Fehlermeldungen.",
       "**Don't** trenne zusammengehörige Werte durch schwebende Karten.",
       "**Don't** kennzeichne Anbieter mit Logos, Siegeln oder Siegerplätzen."
     ]

@@ -7,17 +7,17 @@ related_targets: ["css/style.css","js/app.js","js/grafik.js"]
 
 # Vorsorgedepot
 
-Web, Read, code-led. Deutsch, mobil ab 360 px, lokale Schriften und ES-Module. Zielgruppe, Zahlen und Modell wie in PRODUCT.md. Rot und Grün bleiben ausschließlich für Portfoliodaten frei.
+Web, Read, code-led. Deutsch, mobil ab 360 px, lokale Schriften und ES-Module. Zielgruppe, Zahlen und Modell wie in PRODUCT.md. Verlustrot und dunkles Gewinngrün bleiben für Portfoliodaten reserviert.
 
 ## Direction contract
 
 **THESIS:** Im Linienplan führt jede Strecke von der Frage nach dem Konsum im Alter zu einer konkreten Handlung. Die Pizza misst, was vom Geld bleibt.
 
-**OWN-WORLD:** Ein heller, am Handy auf dem Weg zur Vorlesung lesbarer Plan. Fette Archivo, klare Strecken, offene Haltestellen und gefüllte Standortmarken. Tinte auf warmem Weiß, Kobaltblau für die Erklärung, Gelb für den Rechner und Violett für den Vergleich. Dieselben Formen führen durch Regler, Tabellen und Diagramme.
+**OWN-WORLD:** Ein heller, am Handy auf dem Weg zur Vorlesung lesbarer Plan. Inter Display Bold, klare Strecken, offene Haltestellen und gefüllte Standortmarken. Tinte auf Weiß, Blau für die Erklärung, Gelb für den Rechner und Grün für den Vergleich. Dieselben Formen führen durch Regler, Tabellen und Diagramme.
 
-**STORY:** Erklärung, Rechner und Vergleich sind sofort erreichbar. Acht einzeln verlinkbare Kapitel mit Vor- und Rückweg führen von zwei Pizzen heute über Kaufkraft und Zulage bis zum Anbietervergleich. Rechnerwerte bleiben beim Wechsel erhalten.
+**STORY:** Erklärung, Rechner und Vergleich sind sofort erreichbar. Sieben einzeln verlinkbare Kapitel mit Vor- und Rückweg führen von zwei Pizzen heute über Kaufkraft und Zulage bis zum Anbietervergleich. Rechnerwerte bleiben beim Wechsel erhalten.
 
-**FIRST VIEWPORT:** Dunkler Kopf mit Seitentitel und Monat. „Heute sparen. Morgen Pizza?“ auf zwei Zeilen, kurzer Einstieg, dann ein Linienknoten mit Pizza und drei gleichrangige Ziele untereinander. Auf dem Handy rund 49 px Titel und 90 px pro Ziel. Auf breiten Bildschirmen steht die Frage links vom Plan. Der Umrechnungssatz steht beim Einstieg.
+**FIRST VIEWPORT:** Weißer Kopf mit FiRRM-Marke 07M und Seitentitel. In den Kapiteln steht das Symbol. „Heute sparen. Morgen Pizza?“ auf zwei Zeilen, kurzer Einstieg, dann ein Linienknoten mit Pizza und drei gleichrangige Ziele untereinander. Auf dem Handy rund 49 px Titel und 90 px pro Ziel. Auf breiten Bildschirmen steht die Frage links vom Plan. Der Umrechnungssatz steht beim Einstieg.
 
 **FORM:** Der Linienplan, Position 7 von 7, seed:8529d0e1e5af072e. Aus den Alternativen bleiben ein tragendes Beispiel pro Kapitel, markierter Standort, Rückweg und Direktlinks sowie gekoppelte Zeitkurve und Regler. Beim Sparen zeichnet sich der Weg vom heutigen Verzicht zum späteren Konsum.
 
