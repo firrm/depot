@@ -23,7 +23,7 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=20"></script>
+<script type="module" src="js/app.js?v=21"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -57,6 +57,7 @@
   </defs>
 </svg>
 
+<span hidden id="extern-hinweis">Öffnet in einem neuen Tab oder Fenster.</span>
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf">
   <div>
@@ -473,11 +474,11 @@
         <div><dt>Berufseinsteiger</dt><dd>einmalig 200 €, wenn du zu Beginn des Jahres jünger als 25 bist</dd></div>
         <div><dt>Einzahlung</dt><dd>bis 6.840 € im Jahr, gefördert werden 1.800 €</dd></div>
         <div><dt>Kostendeckel</dt><dd>höchstens 1,0 % Effektivkosten im Jahr im Standarddepot</dd></div>
-        <div><dt>Auszahlung</dt><dd>In der Regel ab 65 bis 70. Vereinbaren kannst du einen Auszahlplan bis mindestens 85 oder lebenslange Zahlungen. Bei der Leibrente können 20 % variabel angelegt bleiben. Zu Beginn sind bis zu 30 % als Teilzahlung möglich. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=11">§ 1 AltZertG</a></dd></div>
+        <div><dt>Auszahlung</dt><dd>In der Regel ab 65 bis 70. Vereinbaren kannst du einen Auszahlplan bis mindestens 85 oder lebenslange Zahlungen. Bei der Leibrente können 20 % variabel angelegt bleiben. Zu Beginn sind bis zu 30 % als Teilzahlung möglich. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=11" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 1 AltZertG</a></dd></div>
         <div><dt>Steuer</dt><dd>Einzahlungen sind gefördert, die Auszahlungen werden im Alter versteuert</dd></div>
       </dl>
       <p>Ab 2027 kannst du keinen neuen Riester-Vertrag abschließen. Im Depot kannst du etwa börsengehandelte Fonds (ETFs) wählen. Das Standarddepot garantiert dir deine Einzahlungen nicht. Daneben gibt es weiterhin Produkte mit Garantie.</p>
-      <p class="quelle"><a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">Bundesfinanzministerium zur Reform der privaten Altersvorsorge</a></p>
+      <p class="quelle"><a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">Bundesfinanzministerium zur Reform der privaten Altersvorsorge</a></p>
     </details>
     <details class="einstellung">
       <summary>Dein Depotauszug in Pizzen</summary>
@@ -602,7 +603,7 @@
               <label for="e-kinder">Kinder mit Kindergeld</label>
               <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
             </div>
-            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Kindergeldjahre bleiben ab 2027? Gib alle Restjahre an. Wir zählen nur Jahre innerhalb deiner Sparzeit. Über 25 Jahre kommen nur in Sonderfällen infrage. <a href="https://www.arbeitsagentur.de/familie-und-kinder/kindergeld-fuer-kinder-mit-behinderung">Hinweise der Familienkasse</a></p>
+            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Kindergeldjahre bleiben ab 2027? Gib alle Restjahre an. Wir zählen nur Jahre innerhalb deiner Sparzeit. Über 25 Jahre kommen nur in Sonderfällen infrage. <a href="https://www.arbeitsagentur.de/familie-und-kinder/kindergeld-fuer-kinder-mit-behinderung" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">Hinweise der Familienkasse</a></p>
           </div>
           <div class="feld">
             <label class="haken"><input type="checkbox" id="e-unter25" name="unter25" aria-describedby="bonus-hilfe"> Anfang 2027 bin ich unter 25.</label>
@@ -734,16 +735,16 @@
       <p><b>Sparplan.</b> Jahresbeitrag <var>b</var> = 12 · Sparrate, eingezahlt am Jahresanfang; Zulage <var>z</var> fließt zum Jahresende ein (in der Praxis kommt sie später über die Zulagenstelle). Bei fester Sparrate und ohne Schwankung ergibt sich der Endwert eines vorschüssigen Sparplans:</p>
       <p class="formel"><var>EW</var> = <var>b</var> · (1 + <var>r</var>) · ((1 + <var>r</var>)<sup><var>T</var></sup> − 1) / <var>r</var></p>
       <p><b>Monatliche Zulage.</b> Wir teilen die Grund- und Kinderzulage des ersten Jahres durch zwölf. Den einmaligen Bonus zeigen wir separat. Die Kinderzulage entfällt, wenn der Kindergeldanspruch endet.</p>
-      <p><b>Umschichtung.</b> Im Standarddepot sinkt der Anteil des riskanteren Fonds vor der Rente. Wir begrenzen die Aktienquote in den letzten fünf Jahren auf 50 %, in den letzten zwei auf 30 %. Du kannst andere Quoten vereinbaren. Der freie Sparplan behält seine Ausgangsmischung. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=13">§ 1 Abs. 1c AltZertG</a></p>
+      <p><b>Umschichtung.</b> Im Standarddepot sinkt der Anteil des riskanteren Fonds vor der Rente. Wir begrenzen die Aktienquote in den letzten fünf Jahren auf 50 %, in den letzten zwei auf 30 %. Du kannst andere Quoten vereinbaren. Der freie Sparplan behält seine Ausgangsmischung. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=13" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 1 Abs. 1c AltZertG</a></p>
       <p><b>Defensiver Anteil.</b> Kapitel 3 nutzt Anleihen. Für kurzfristige Anlagen kannst du stattdessen Geldmarkt wählen. Bei 2,5 % Inflation nehmen wir dafür 2 % Jahresrendite und 1 % Schwankung an. Die kürzere Zinsbindung dämpft Kursschwankungen, die Kaufkraft kann dennoch sinken. Beide Sparpläne verwenden denselben Baustein.</p>
       <p><b>Inflation.</b> Wir halten die reale Renditeverteilung konstant. Die nominalen Wachstumsfaktoren skalieren mit (1 + Inflation) / 1,025. Eine feste Euro-Sparrate verliert bei höheren Preisen mehr Kaufkraft. Alternativ steigt sie mit der Inflation bis 6.840 € jährlich. Die Fördergrenzen bleiben fest. Beim freien Sparplan zählen nominale Gewinne.</p>
       <p><b>Deine Mischung.</b> <span id="marktwerte"></span> <a href="#risiko-details">Herleitung in Kapitel 3</a></p>
       <p><b>Simulation.</b> Die Jahresrendite ist lognormal: ln(1 + <var>R</var>) ~ N(<var>m</var>, <var>s</var><sup>2</sup>) mit <var>s</var><sup>2</sup> = ln(1 + <var>σ</var><sup>2</sup>/(1 + <var>μ</var>)<sup>2</sup>) und <var>m</var> = ln(1 + <var>μ</var>) − <var>s</var><sup>2</sup>/2. 2.000 Pfade mit festem Startwert des Zufallsgenerators, damit gleiche Eingaben gleiche Bilder liefern. Angezeigt werden das 10-%-, 50-%- und 90-%-Quantil.</p>
       <p><b>Kosten</b> mindern die Rendite jährlich: (1 + <var>R</var>)(1 − <var>k</var>). Der Sparplan ohne Zulage hat 0,2 % Kosten.</p>
       <p><b>Steuer im Vorsorgedepot.</b> Dein Steuersatz im Alter gilt für den geförderten Teil. Dieser umfasst Beiträge bis 1.800 € jährlich, Zulagen und Erträge. Bei höheren Beiträgen besteuert das Modell zusätzlich die Mehrerträge. Ab zwölf Vertragsjahren zählt davon die Hälfte.</p>
-      <p><b>Steuer im Sparplan ohne Zulage.</b> Wir modellieren einen einzelnen Fonds mit fester Aktienquote. Ab 25 % Aktien gelten 15 % Teilfreistellung. Erst über 50 % gelten 30 %. Maßgeblich sind die Anlagebedingungen des jeweiligen Fonds. Wir unterstellen einen Verkauf bei Rentenbeginn. Für den steuerpflichtigen Gewinn nehmen wir den niedrigeren Satz aus 26,375 % inklusive Solidaritätszuschlag und deinem Steuersatz im Alter. Das vereinfacht die <a href="https://www.gesetze-im-internet.de/estg/__32d.html">Günstigerprüfung auf Antrag (§ 32d Abs. 6 EStG)</a>. Sparerpauschbetrag und Vorabpauschale bleiben außen vor.</p>
-      <p><b>Steuererstattung beim Sparen.</b> Wir multiplizieren bis zu 1.800 € Eigenbeitrag plus Zulagenanspruch mit deinem heutigen Grenzsteuersatz. Übersteigt das Ergebnis die Zulage, zeigen wir den Unterschied als mögliche Erstattung. Wir unterstellen Förderberechtigung und einen gleichbleibenden Grenzsteuersatz. Wir rechnen jede Erstattung zum Jahresende in heutige Euro um und legen sie nicht wieder an. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=2">§ 10a EStG</a></p>
-      <p><b>Auszahlung.</b> <var>K</var> ist dein Kapital nach Steuer bei Rentenbeginn. Von 67 bis <span data-e="ende">85</span> sind es <span data-e="dauer">18</span> Jahre. Das ergibt <var>n</var> = <span data-e="monate">216</span> Monatszahlungen. Im Modell bleibt die Kaufkraft der Rate konstant. Tatsächlich legt der Anbieter die Zahlung spätestens alle drei Jahre neu fest. Die monatliche Untergrenze beträgt dann 80 % des Restkapitals geteilt durch die Restmonate. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=11">§ 1 Abs. 1 AltZertG</a></p>
+      <p><b>Steuer im Sparplan ohne Zulage.</b> Wir modellieren einen einzelnen Fonds mit fester Aktienquote. Ab 25 % Aktien gelten 15 % Teilfreistellung. Erst über 50 % gelten 30 %. Maßgeblich sind die Anlagebedingungen des jeweiligen Fonds. Wir unterstellen einen Verkauf bei Rentenbeginn. Für den steuerpflichtigen Gewinn nehmen wir den niedrigeren Satz aus 26,375 % inklusive Solidaritätszuschlag und deinem Steuersatz im Alter. Das vereinfacht die <a href="https://www.gesetze-im-internet.de/estg/__32d.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">Günstigerprüfung auf Antrag (§ 32d Abs. 6 EStG)</a>. Sparerpauschbetrag und Vorabpauschale bleiben außen vor.</p>
+      <p><b>Steuererstattung beim Sparen.</b> Wir multiplizieren bis zu 1.800 € Eigenbeitrag plus Zulagenanspruch mit deinem heutigen Grenzsteuersatz. Übersteigt das Ergebnis die Zulage, zeigen wir den Unterschied als mögliche Erstattung. Wir unterstellen Förderberechtigung und einen gleichbleibenden Grenzsteuersatz. Wir rechnen jede Erstattung zum Jahresende in heutige Euro um und legen sie nicht wieder an. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=2" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 10a EStG</a></p>
+      <p><b>Auszahlung.</b> <var>K</var> ist dein Kapital nach Steuer bei Rentenbeginn. Von 67 bis <span data-e="ende">85</span> sind es <span data-e="dauer">18</span> Jahre. Das ergibt <var>n</var> = <span data-e="monate">216</span> Monatszahlungen. Im Modell bleibt die Kaufkraft der Rate konstant. Tatsächlich legt der Anbieter die Zahlung spätestens alle drei Jahre neu fest. Die monatliche Untergrenze beträgt dann 80 % des Restkapitals geteilt durch die Restmonate. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=11" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 1 Abs. 1 AltZertG</a></p>
       <p>Wir rechnen mit 1 % realer Verzinsung pro Jahr. Der entsprechende Monatszins ist <var>i</var> = 1,01<sup>1/12</sup> − 1 ≈ 0,083 %. Daraus ergibt sich die monatliche Auszahlung.</p>
       <p class="formel"><var>R</var><sub>Monat</sub> = <var>K</var> · <var>i</var> / (1 − (1 + <var>i</var>)<sup>−<var>n</var></sup>).</p>
       <p class="vorlesung">Vorlesungen: Investition und Finanzierung (BSc), Finanzmathematik; Digital Finance (BSc), Zufallszahlen und Value at Risk.</p>
@@ -758,7 +759,7 @@
     <p class="anm">Die Kostenarten unterscheiden sich. Keine Anlageberatung oder Empfehlung.</p>
     <details class="studi">
       <summary>Welche Angebote vergleichen wir?</summary>
-      <div><p>Wir zeigen eine Auswahl öffentlich beschriebener Depotangebote von Banken, Brokern, Fondsgesellschaften, Vermögensverwaltern und Versicherern. Wir rechnen nur mit zugeordnetem <a href="https://www.bzst.de/DE/Unternehmen/RenteVorsorge/ZertifizierungAltersvorsorgeprodukte/ListeZertifikate/listezertifikate_node.html">BZSt-Zertifikat</a> und veröffentlichten regulären Kosten des Anbieters.</p>
+      <div><p>Wir zeigen eine Auswahl öffentlich beschriebener Depotangebote von Banken, Brokern, Fondsgesellschaften, Vermögensverwaltern und Versicherern. Wir rechnen nur mit zugeordnetem <a href="https://www.bzst.de/DE/Unternehmen/RenteVorsorge/ZertifizierungAltersvorsorgeprodukte/ListeZertifikate/listezertifikate_node.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">BZSt-Zertifikat</a> und veröffentlichten regulären Kosten des Anbieters.</p>
       <p>Vergleiche vor allem die Effektivkosten im Produktinformationsblatt. Prüfe vor dem Abschluss die aktuellen Konditionen beim Anbieter.</p></div>
     </details>
     <div class="vergleichsbasis" hidden><div id="vergleichswerte"></div><a href="#rechner">Annahmen ändern</a></div>
@@ -781,9 +782,9 @@
       <li><b>Kosten nach der Aktion.</b> Viele Anbieter werben mit „0 %“, aber nur für ein, zwei Jahre oder bis zu einem Betrag. Entscheidend sind die Kosten danach – über 30 Jahre zählen sie fast allein.</li>
       <li><b>Bedingungen im Kleingedruckten.</b> Manche Preise gelten nur, wenn du in Werbung einwilligst oder ein Konto beim Anbieter führst.</li>
       <li><b>Alle laufenden Kosten zusammen.</b> Servicegebühr und Fondskosten addieren sich. Der Deckel von 1 % gilt für das Standardprodukt, nicht für frei gewählte Anlagen.</li>
-      <li id="bindung"><b>Bindung bis zur Rente.</b> Die Auszahlung beginnt in der Regel frühestens mit 65. Bei einer förderschädlichen Entnahme zahlst du Zulagen und Steuervorteile zurück. Eine Ausnahme kann selbst genutztes Wohneigentum sein. <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF zur Verwendung des Guthabens</a> · §§ 92a, 93 EStG</li>
-      <li><b>Wechselkosten.</b> Beim Anbieterwechsel darf der bisherige Anbieter in den ersten fünf Jahren bis zu 150 € verlangen, danach nichts. Bei einer Kostenänderung nach § 7c ist der Wechsel dort kostenlos. Der neue Anbieter darf einmalig bis zu 150 € Verwaltungspauschale berechnen. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=12">§ 1 Abs. 1 AltZertG</a></li>
-      <li><b>Höchstens zwei geförderte Neuverträge.</b> Ab dem dritten nach 2026 abgeschlossenen Vertrag entfällt die Förderung für diesen und weitere Verträge. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=4">§ 82 Abs. 5 EStG</a></li>
+      <li id="bindung"><b>Bindung bis zur Rente.</b> Die Auszahlung beginnt in der Regel frühestens mit 65. Bei einer förderschädlichen Entnahme zahlst du Zulagen und Steuervorteile zurück. Eine Ausnahme kann selbst genutztes Wohneigentum sein. <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">BMF zur Verwendung des Guthabens</a> · §§ 92a, 93 EStG</li>
+      <li><b>Wechselkosten.</b> Beim Anbieterwechsel darf der bisherige Anbieter in den ersten fünf Jahren bis zu 150 € verlangen, danach nichts. Bei einer Kostenänderung nach § 7c ist der Wechsel dort kostenlos. Der neue Anbieter darf einmalig bis zu 150 € Verwaltungspauschale berechnen. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=12" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 1 Abs. 1 AltZertG</a></li>
+      <li><b>Höchstens zwei geförderte Neuverträge.</b> Ab dem dritten nach 2026 abgeschlossenen Vertrag entfällt die Förderung für diesen und weitere Verträge. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=4" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 82 Abs. 5 EStG</a></li>
       <li><b>Wenn du länger lebst.</b> Mit dem Auszahlplan endet auch die Depotzahlung. Eine Leibrente zahlt lebenslang. <a href="#anspruch">Auszahlungsoptionen vergleichen</a></li>
     </ol>
   </div>
@@ -801,15 +802,15 @@
       <p><b>Gilt ab 1. Januar 2027</b></p>
       <p>Lehrstuhl FiRRM, Fakultät Wirtschaftswissenschaften, TU Dortmund</p>
       <nav class="fusslinks" aria-label="Kontakt und Rechtliches">
-        <a href="https://www.wiwi.tu-dortmund.de/">Kontakt</a>
-        <a href="https://finance.wiwi.tu-dortmund.de/impressum/">Impressum</a>
-        <a href="https://www.tu-dortmund.de/datenschutz/">Datenschutz</a>
+        <a href="https://www.wiwi.tu-dortmund.de/" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">Kontakt</a>
+        <a href="https://finance.wiwi.tu-dortmund.de/impressum/" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">Impressum</a>
+        <a href="https://www.tu-dortmund.de/datenschutz/" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">Datenschutz</a>
       </nav>
       <p>Diese Seite erklärt und rechnet mit vereinfachten Annahmen. Sie ist keine Anlageberatung. Sie setzt keine Cookies und speichert keine Eingaben.</p>
     </div>
     <div>
-      <p><b>Quellen</b> · <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">BMF zur Reform der privaten Altersvorsorge</a> · Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156 · <a href="https://www.gesetze-im-internet.de/invstg_2018/__2.html">§ 2</a> und <a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html">§ 20 InvStG</a> · <a href="#quellen">Quellen im Anbietervergleich</a></p>
-      <p>Texte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> · Code und Anbieterdaten unter <a href="LICENSE.txt">MIT-Lizenz</a></p>
+      <p><b>Quellen</b> · <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">BMF zur Reform der privaten Altersvorsorge</a> · Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156 · <a href="https://www.gesetze-im-internet.de/invstg_2018/__2.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 2</a> und <a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 20 InvStG</a> · <a href="#quellen">Quellen im Anbietervergleich</a></p>
+      <p>Texte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">CC BY 4.0</a> · Code und Anbieterdaten unter <a href="LICENSE.txt">MIT-Lizenz</a></p>
     </div>
   </div>
 </footer>

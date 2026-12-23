@@ -33,3 +33,17 @@ test('Risiko und Rechner zeigen dieselben Szenarien und Gesichter', () => {
     for (const [, symbol, text] of symbole) assert.equal(symbol, text.toLowerCase());
   }
 });
+
+test('Nur externe Links öffnen ein neues Fenster', () => {
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  for (const [, tag, ziel] of (html + app).matchAll(/(<a\b[^>]*\bhref="([^"]+)"[^>]*>)/g)) {
+    if (/^https?:\/\//.test(ziel) || ziel.startsWith('${maskiere(')) {
+      assert.match(tag, /target="_blank"/, ziel);
+      assert.match(tag, /rel="[^"]*\bnoopener\b[^"]*"/, ziel);
+      assert.match(tag, /aria-describedby="extern-hinweis"/, ziel);
+    } else {
+      assert.doesNotMatch(tag, /target="_blank"/, ziel);
+    }
+  }
+  assert.match(html, /id="extern-hinweis"/);
+});
