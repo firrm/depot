@@ -407,7 +407,7 @@ function zeigeVergleich(e) {
       ? `Die gelbe Marke zeigt den Wert deiner Zulagen bei Rentenbeginn (<b>${zahl.format(zulagePizzen)} Pizzen</b>). ` : '';
     const einheit = best.some(({ k }) => k.euroReal < PIZZA)
       ? 'Beträge unter einer Pizza zeigen wir in Euro. ' : '';
-    legende.innerHTML = `<b>1 Pizza = ${euro(PIZZA)}</b> in heutiger Kaufkraft. <b>Violett</b> zeigt Gebühren und entgangene Erträge vor Steuer. `
+    legende.innerHTML = `<b>1 Pizza = ${euro(PIZZA)}</b> in heutiger Kaufkraft. <b>Der grüne Balken</b> zeigt Gebühren und entgangene Erträge vor Steuer. `
       + einheit + marke + 'Übernimm nur die Kosten. Deine Modellmischung bleibt gleich und kann vom Produkt abweichen.';
     ziel.append(legende);
   } else {

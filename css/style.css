@@ -1,20 +1,22 @@
-@import url("fonts.css");
+@import url("fonts.css?v=2");
 
 :root {
-  --papier: #fffaf0;
-  --tinte: #14214a;
-  --blau: #254ddd;
-  --gelb: #ffb817;
-  --violett: #9045c0;
-  --linie: #cfc7bc;
-  --sekundaer: #4a506a;
-  --hell: #edf0fc;
+  --papier: #ffffff;
+  --tinte: #073c46;
+  --blau: #106f87;
+  --gelb: #f5b928;
+  --gruen: #329e65;
+  --linie: #c7ddda;
+  --sekundaer: #32636d;
+  --hell: #dbf2e6;
   --verlust: #a62232;
   --gewinn: #006746;
   --rand: clamp(1rem, 5.65vw, 4rem);
   --breite: 72rem;
-  --schrift: Archivo, Arial, sans-serif;
-  --zahl: "JetBrains Mono", monospace;
+  --marker: #ffedba;
+  --schrift: Inter, Arial, sans-serif;
+  --zahl: var(--schrift);
+  --titel: "Inter Display", var(--schrift);
   color: var(--tinte);
   background: var(--papier);
   font: 100%/1.55 var(--schrift);
@@ -47,16 +49,27 @@ summary:focus-visible, .stufenwahl input:focus-visible + span {
   white-space: nowrap;
 }
 .sprung:focus { position: absolute; z-index: 1; background: var(--papier); padding: 1rem; }
-.kopf, .fuss { color: var(--papier); background: var(--tinte); }
+.kopf { border-bottom: 1px solid var(--linie); }
+.fuss { color: var(--papier); background: var(--tinte); }
+.fuss a:focus-visible { outline-color: var(--papier); }
 .kopf a, .fuss a { color: inherit; }
 .kopf > div, .fuss-innen, .seite, .weg, .weiter {
   width: min(100% - var(--rand) * 2, var(--breite));
   margin-inline: auto;
 }
 .kopf > div { display: flex; align-items: center; justify-content: space-between; min-height: 3.75rem; gap: .5rem; }
-.kopf a { font-size: 1.15rem; font-weight: 780; text-decoration: none; }
+.kopf a { display: flex; align-items: center; gap: 1rem; font: 700 1.15rem var(--titel); text-decoration: none; }
+.kopf img { width: clamp(9rem, 13vw, 10.5rem); height: auto; margin-block: .8rem; }
+.kopf .symbol { display: none; width: 2.5rem; }
+body:has(#start[hidden]) .wortmarke { display: none; }
+body:has(#start[hidden]) .symbol { display: block; }
+@media (max-width: 32rem) {
+  .kopf a { font-size: 1.0625rem; gap: .75rem; }
+  .kopf img { width: clamp(7rem, 34vw, 9rem); }
+  .kopf span { display: none; }
+}
 .kopf a:hover { text-decoration: underline; }
-.kopf span { font-size: .9375rem; }
+.kopf span { font-size: .9375rem; color: var(--sekundaer); }
 .fuss-innen { display: grid; gap: .75rem; padding-block: 2rem; font-size: .9375rem; }
 .fuss p { max-width: 76ch; }
 .fusslinks { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
@@ -74,7 +87,7 @@ summary:focus-visible, .stufenwahl input:focus-visible + span {
   gap: 1rem;
 }
 .einstieg, .kurs { padding-inline: var(--rand); }
-h1, h2, h3 { font-weight: 800; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--titel); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
 h1 { font-size: clamp(2.35rem, 12.5vw, 4rem); line-height: .99; letter-spacing: -.04em; }
 .einstieg p { margin-top: 1.15rem; font-size: 1.1875rem; line-height: 1.42; max-width: 35ch; }
 .kurs { margin-top: 1rem; font-size: .94rem; word-spacing: .1em; }
@@ -86,6 +99,7 @@ h1 { font-size: clamp(2.35rem, 12.5vw, 4rem); line-height: .99; letter-spacing: 
 }
 .linienplan > svg { display: block; width: 100%; }
 .linienplan a {
+  font-family: var(--titel);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -97,14 +111,14 @@ h1 { font-size: clamp(2.35rem, 12.5vw, 4rem); line-height: .99; letter-spacing: 
   background: linear-gradient(var(--linie) 0 0) 81% 100% / 70.5% 1px no-repeat;
   font-size: 1.7rem;
   line-height: 1.18;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: -.025em;
 }
 .linienplan a svg:last-child, .weiter svg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; }
-.linienplan small { display: block; font-size: .9375rem; line-height: 1.55; font-weight: 450; letter-spacing: 0; }
+.linienplan small { font-family: var(--schrift); display: block; font-size: .9375rem; line-height: 1.55; font-weight: 400; letter-spacing: 0; }
 .linienplan a:first-of-type, .bereiche a:first-child, .kapitel li { --farbe: var(--blau); }
 .linienplan a:nth-of-type(2), .bereiche a:nth-child(2), .kapitel li:nth-child(5) { --farbe: var(--gelb); }
-.linienplan a:last-child, .bereiche a:last-child, .kapitel li:nth-child(n+6) { --farbe: var(--violett); }
+.linienplan a:last-child, .bereiche a:last-child, .kapitel li:nth-child(n+6) { --farbe: var(--gruen); }
 .linienplan a::before {
   content: "";
   position: absolute;
@@ -154,9 +168,9 @@ h1 { font-size: clamp(2.35rem, 12.5vw, 4rem); line-height: .99; letter-spacing: 
 /* Kapitel und Standort */
 .bereiche, .kapitel ol, .weiter { display: flex; align-items: center; justify-content: space-between; }
 .bereiche { border-bottom: 1px solid var(--linie); }
-.bereiche a, .kapitel a, .weiter a { color: inherit; text-decoration: none; font-weight: 670; }
+.bereiche a, .kapitel a, .weiter a { color: inherit; text-decoration: none; font-weight: 700; }
 .bereiche a { padding-block: .85rem .55rem; border-bottom: .35rem solid transparent; }
-.bereiche a:is([aria-current], :hover) { border-color: var(--farbe); }
+.bereiche a:is([aria-current], :hover) { border-color: var(--farbe); text-decoration: underline; text-underline-offset: .2em; }
 .kapitel ol { padding: 1rem 0 0; list-style: none; }
 .kapitel li { flex: 1; position: relative; }
 .kapitel li:not(:last-child)::before {
@@ -181,7 +195,7 @@ h1 { font-size: clamp(2.35rem, 12.5vw, 4rem); line-height: .99; letter-spacing: 
 }
 .kapitel a:is([aria-current], :hover) b { color: var(--papier); background: var(--tinte); }
 .kapitel [aria-current] b { outline: 2px solid var(--tinte); outline-offset: 2px; }
-.kapitel [aria-current] span { font-weight: 800; }
+.kapitel [aria-current] span { font-weight: 700; }
 .kapitelwahl { display: none; }
 @media (max-width: 64rem) {
   .kapitelwahl {
@@ -195,7 +209,7 @@ h1 { font-size: clamp(2.35rem, 12.5vw, 4rem); line-height: .99; letter-spacing: 
     background: transparent;
     border: 0;
     font-size: .9375rem;
-    font-weight: 690;
+    font-weight: 700;
     text-align: left;
   }
   #kapitelaktion { color: var(--blau); white-space: nowrap; text-decoration: underline; text-underline-offset: .2em; }
@@ -207,10 +221,10 @@ h1 { font-size: clamp(2.35rem, 12.5vw, 4rem); line-height: .99; letter-spacing: 
 }
 @media (min-width: 64.01rem) {
   .bereiche { justify-content: start; gap: 3rem; font-size: 1.125rem; }
-  .kapitel a { font-size: .9375rem; font-weight: 510; }
+  .kapitel a { font-size: .9375rem; font-weight: 400; }
   .kapitel li:first-child { flex: 1.25; }
 }
-.weiter { border-top: 2px solid; padding-block: 1.5rem 3rem; gap: 1rem; }
+.weiter { border-top: 2px solid var(--tinte); padding-block: 1.5rem 3rem; gap: 1rem; }
 .weiter a, .knopf {
   display: inline-flex;
   align-items: center;
@@ -244,21 +258,21 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.625rem); }
 .lesespalte p:first-child { margin: 0; }
 .vorspann { font-size: 1.25rem; line-height: 1.42; }
 .aktionen { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 1rem; }
-.zeitvergleich { display: grid; gap: 1.5rem; padding-top: 2.25rem; border-top: 2px solid; }
+.zeitvergleich { display: grid; gap: 1.5rem; padding-top: 2.25rem; border-top: 2px solid var(--tinte); }
 .studi { border-block: 1px solid var(--linie); }
-.studi summary { cursor: pointer; font-weight: 680; padding-block: 1rem; }
+.studi summary { cursor: pointer; font-weight: 700; padding-block: 1rem; }
 .studi summary:hover { color: var(--blau); }
 .studi > div { margin-bottom: 1.5rem; }
-.formel { font: 1rem/1.7 var(--zahl); color: var(--blau); }
+.formel { font: 1rem/1.7 math, serif; color: var(--blau); }
 .vorlesung, .quelle, .stand, .anm, .feldhilfe, .einheit, figcaption span, .legende {
   color: var(--sekundaer);
   font-size: .9375rem;
   line-height: 1.45;
-  font-weight: 450;
+  font-weight: 400;
 }
 .merkposten { margin: 1.5rem 0 0; padding-left: 1.6rem; }
 .merkposten li { padding: .9rem 0 .9rem .5rem; border-top: 1px solid var(--linie); }
-.merkposten li::marker { color: var(--violett); font-weight: 780; }
+.merkposten li::marker { color: var(--blau); font-weight: 700; }
 figcaption { font-size: 1.125rem; font-weight: 700; line-height: 1.35; margin-bottom: 1rem; }
 figcaption span { display: block; margin-top: .2rem; }
 figure > svg { width: 100%; display: block; }
@@ -284,7 +298,7 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 
 /* Kaufkraft */
 .konsum-bild { margin: .75rem 0; }
-.konsum-bild text, .laufzeit text { fill: var(--tinte); font-weight: 680; font-size: 17px; }
+.konsum-bild text, .laufzeit text { fill: var(--tinte); font-weight: 700; font-size: 17px; }
 .konsum-bild text, .laufzeit .jahre text { text-anchor: middle; }
 .skala path, .raster path, .achse line { stroke: var(--linie); stroke-dasharray: 4 4; }
 .skala text, .konsum-bild .null, .konsum-bild .konsum-label text, .laufzeit text { font-size: 15px; fill: var(--sekundaer); }
@@ -294,14 +308,14 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 .konsum-bild .kompakt { font-size: 14px; }
 .einkommen .aussen { fill: var(--tinte); }
 .gespart { fill: var(--papier); stroke: var(--tinte); stroke-dasharray: 5 3; stroke-width: 2; }
-.angelegt { fill: var(--gelb); }
+.angelegt { fill: var(--gelb); stroke: var(--tinte); stroke-width: 1; }
 #transfer path, #zinskurve { fill: none; stroke: var(--blau); stroke-width: 3.5; stroke-linecap: round; }
 #transfer text { fill: var(--blau); font-size: 16px; }
 .konsum-bild .summe { font-size: 23px; }
 .laufzeit .raster text { text-anchor: end; }
 #zeit-marke path { stroke: var(--blau); stroke-dasharray: 4 3; }
 #zeit-marke circle { fill: var(--gelb); stroke: var(--tinte); stroke-width: 2; }
-#zeit-marke text { font-weight: 780; font-size: 17px; fill: var(--blau); paint-order: stroke; stroke: var(--papier); stroke-width: 5px; }
+#zeit-marke text { font-weight: 700; font-size: 17px; fill: var(--blau); paint-order: stroke; stroke: var(--papier); stroke-width: 5px; }
 #zeit-wahl, #konsum-wahl { margin-top: 1rem; }
 #doppel-hilfe, #bonus-hilfe:not(:empty) { margin-top: .5rem; }
 @media (prefers-reduced-motion: no-preference) {
@@ -355,8 +369,8 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
   transform: translateX(-50%);
   white-space: nowrap;
   font-size: .9375rem;
-  font-weight: 680;
-  background: #ffe4a2;
+  font-weight: 700;
+  background: var(--marker);
   padding-inline: .4rem;
 }
 .risiko-zeile {
@@ -367,9 +381,9 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
   padding-block: .7rem 1rem;
   line-height: 1.2;
 }
-.risiko-zeile .anlage { position: relative; justify-self: start; padding-right: .25rem; background: var(--papier); font-weight: 680; }
+.risiko-zeile .anlage { position: relative; justify-self: start; padding-right: .25rem; background: var(--papier); font-weight: 700; }
 .risiko-wert { text-align: right; }
-.risiko-wert small { display: block; font-size: .9375rem; font-weight: 650; margin-top: .2rem; }
+.risiko-wert small { display: block; font-size: .9375rem; font-weight: 700; margin-top: .2rem; }
 .risiko-wert .plus { color: var(--gewinn); }
 .spanne { position: relative; grid-column: 1 / -1; height: 2px; background: var(--linie); }
 .spanne .bereich { position: absolute; background: var(--blau); height: 8px; top: -3px; }
@@ -406,9 +420,9 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 @media (max-width: 23rem) {
   .risiko-achse span:nth-child(even) { visibility: hidden; }
 }
-#risiko-fazit { font-weight: 650; line-height: 1.35; margin-block: 1rem .5rem; }
+#risiko-fazit { font-weight: 700; line-height: 1.35; margin-block: 1rem .5rem; }
 .vergleichstabelle { margin-top: 1rem; border-top: 1px solid var(--linie); }
-.vergleichstabelle summary { padding-block: .8rem; cursor: pointer; font-size: 1rem; font-weight: 680; }
+.vergleichstabelle summary { padding-block: .8rem; cursor: pointer; font-size: 1rem; font-weight: 700; }
 .vergleichstabelle summary:hover { color: var(--blau); }
 .vergleichstabelle .anm { margin-top: .8rem; }
 @media (max-width: 28rem) {
@@ -420,7 +434,7 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 }
 #mischung { margin-bottom: 1.5rem; }
 #mischung svg { max-width: 36rem; margin: 0 auto 1rem; }
-#mischung text { fill: var(--tinte); font-size: 15px; font-weight: 550; }
+#mischung text { fill: var(--tinte); font-size: 15px; font-weight: 700; }
 #mix-kurve, #mix-marken circle { stroke: var(--blau); stroke-width: 3; }
 #mix-marken circle { fill: var(--papier); }
 #mix-punkt { fill: var(--gelb); stroke: var(--tinte); stroke-width: 2.5; }
@@ -443,8 +457,8 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
   gap: .75rem;
   margin-top: 1rem;
 }
-.huerde dt { line-height: 1.2; font-weight: 640; }
-.huerde dd:first-of-type { font-size: 1.65rem; font-weight: 780; white-space: nowrap; line-height: 1; }
+.huerde dt { line-height: 1.2; font-weight: 700; }
+.huerde dd:first-of-type { font-size: 1.65rem; font-weight: 700; white-space: nowrap; line-height: 1; }
 .zinslinie {
   --ziel: var(--ohne);
   --farbe: var(--blau);
@@ -478,12 +492,12 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 .huerde dl > div:last-child .zinslinie span::after { background: var(--gelb); }
 .zinsskala { display: flex; justify-content: space-between; color: var(--sekundaer); font-size: .875rem; margin-block: .75rem 1.75rem; }
 .zinsvorteil { margin-top: .9rem; line-height: 1.4; }
-.zinsvorteil b { background: #ffe4a2; white-space: nowrap; }
+.zinsvorteil b { background: var(--marker); white-space: nowrap; }
 .gebuehrenbild { margin-top: 1.5rem; border-top: 1px solid var(--linie); padding-top: 1.5rem; }
 .gebuehrenanteil { display: flex; align-items: center; gap: 1.2rem; }
 .zulage-pizza { display: grid; place-items: center; flex: 0 0 auto; width: min(32%, 7rem); }
 .gebuehrenanteil p { line-height: 1.3; }
-.gebuehrenanteil b { display: block; font-size: 2rem; font-weight: 800; margin-top: .25rem; }
+.gebuehrenanteil b { display: block; font-size: 2rem; font-weight: 700; margin-top: .25rem; }
 @media (max-width: 28rem) {
   .huerde dt, .gebuehrenanteil p { font-size: 1rem; }
   .huerde dd:first-of-type { font-size: 1.375rem; }
@@ -498,13 +512,13 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
   line-height: 1.35;
 }
 .buchung :is(td, th) { padding: .8rem .35rem; border-bottom: 1px solid var(--linie); }
-.buchung th { font-weight: 585; }
-.buchung thead th { border-bottom: 2px solid; }
+.buchung th { font-weight: 700; }
+.buchung thead th { border-bottom: 2px solid var(--tinte); }
 .vergleichstabelle td, #auszug td { white-space: nowrap; }
 .buchung :is(td, th):first-child { text-align: left; }
 .buchung .luecke td { padding: .2rem; text-align: center; }
-.buchung .summe, .mitzeile { background: var(--hell); font-weight: 780; }
-.gelb, .marker { background: #ffe4a2; }
+.buchung .summe, .mitzeile { background: var(--hell); font-weight: 700; }
+.gelb, .marker { background: var(--marker); }
 .rot { color: var(--verlust); font-weight: 700; }
 .konditionen, .kennzahlen { font-size: 1rem; }
 .konditionen > div, .kennzahlen > div, .feld-kopf, .zeile {
@@ -528,9 +542,9 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 }
 
 /* Eingaben */
-.feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 620; }
+.feld { padding: 0; border: 0; min-width: 0; font-size: 1rem; font-weight: 700; }
 .feld + .feld { margin-top: 1.1rem; }
-.zeile { align-items: center; }
+.zeile { align-items: center; flex-wrap: wrap; }
 output { color: var(--blau); font: 700 1rem var(--zahl); white-space: nowrap; }
 input[type=range] {
   --spur: linear-gradient(to right, var(--blau) var(--fuell, 0%), var(--linie) 0);
@@ -557,7 +571,7 @@ input[type=range]::-moz-range-thumb {
   background: var(--gelb);
 }
 legend { padding: 0; margin-bottom: .45rem; }
-.stufenwahl { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; border: 1px solid; }
+.stufenwahl { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; border: 1px solid var(--tinte); }
 .stufenwahl span {
   display: grid;
   place-items: center;
@@ -568,13 +582,13 @@ legend { padding: 0; margin-bottom: .45rem; }
   padding: .5rem .1rem;
   cursor: pointer;
 }
-.stufenwahl label + label { border-left: 1px solid; }
+.stufenwahl label + label { border-left: 1px solid var(--tinte); }
 .stufenwahl label:hover { background: var(--hell); }
-.stufenwahl input:checked + span { background: var(--tinte); color: var(--papier); font-weight: 720; }
+.stufenwahl input:checked + span { background: var(--tinte); color: var(--papier); font-weight: 700; }
 .stufenwahl input:focus-visible + span { position: relative; }
 .haken { display: flex; align-items: center; gap: .65rem; cursor: pointer; min-height: 2.75rem; }
 .haken input { width: 1.4rem; height: 1.4rem; margin: 0; }
-select { border: 1px solid; padding: .55rem; background: var(--papier); min-width: 5rem; }
+select { border: 1px solid var(--tinte); padding: .55rem; background: var(--papier); min-width: 5rem; }
 @media (max-width: 28rem) {
   .stufenwahl { font-size: .875rem; }
   .kapitel b { width: 2rem; height: 2rem; }
@@ -595,7 +609,7 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   text-decoration: underline;
   text-underline-offset: .22em;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--blau);
 }
 #beispiel-reset:hover { color: var(--tinte); }
@@ -622,7 +636,7 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
     z-index: 3;
   }
   .monatsblick p { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .1rem .5rem; }
-  .monatsblick p:first-child b { font-size: 1.25rem; color: var(--gelb); }
+  .monatsblick p:first-child b { font-size: 1.25rem; color: #ffcb45; }
   .monatsblick p:last-child { font-size: .875rem; }
   .monatsblick p:last-child span { margin-left: auto; }
   .parameter :is(input, select, button, summary, a) { scroll-margin-block: 7rem 2rem; }
@@ -641,7 +655,7 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   background: transparent;
   white-space: nowrap;
   font-size: .875rem;
-  font-weight: 480;
+  font-weight: 400;
   color: var(--sekundaer);
   pointer-events: auto;
 }
@@ -670,8 +684,8 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .foerderung { margin-top: .2rem; }
 #grund-info { flex-wrap: wrap; gap: .15rem .5rem; }
 #grundbetrag { margin-left: auto; font-size: .9375rem; }
-.foerderung strong { font: 700 1rem var(--zahl); background: #ffe4a2; padding-inline: .35rem; }
-#zusatzfoerderung { margin-top: .25rem; font-size: .9375rem; font-weight: 500; }
+.foerderung strong { font: 700 1rem var(--zahl); background: var(--marker); padding-inline: .35rem; }
+#zusatzfoerderung { margin-top: .25rem; font-size: .9375rem; font-weight: 400; }
 .laufzeit-kopf { flex-wrap: wrap; row-gap: .1rem; }
 #e-aktienquote {
   --spur: linear-gradient(to right, var(--gewinn), var(--gelb) 50%, var(--verlust));
@@ -684,7 +698,7 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   color: var(--sekundaer);
   margin-top: .5rem;
 }
-#risiko-info { margin-top: .65rem; font-weight: 650; color: var(--tinte); }
+#risiko-info { margin-top: .65rem; font-weight: 700; color: var(--tinte); }
 #monatsband, .kapital {
   display: flex;
   justify-content: space-between;
@@ -705,20 +719,20 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .restjahre small { grid-column: 1; }
 .einstellung { border-top: 1px solid var(--linie); margin-top: 1.1rem; }
 .einstellung + .einstellung { margin-top: .25rem; }
-.einstellung summary { cursor: pointer; font-weight: 690; padding-block: .85rem; }
+.einstellung summary { cursor: pointer; font-weight: 700; padding-block: .85rem; }
 .einstellung summary:hover { color: var(--blau); }
-.einstellung summary small { display: block; font-size: .92rem; color: var(--sekundaer); font-weight: 470; }
+.einstellung summary small { display: block; font-size: .92rem; color: var(--sekundaer); font-weight: 400; }
 .einstellung .feldhilfe { text-wrap: pretty; }
-.auszahlung { font-size: 1.25rem; font-weight: 650; line-height: 1.1; }
+.auszahlung { font-size: 1.25rem; font-weight: 700; line-height: 1.1; }
 .auszahlung > span { white-space: nowrap; font-size: 1.05rem; }
 .erstattung { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; margin-top: .75rem; }
 .bilanz .feldhilfe { margin-top: .5rem; }
 .haken input { flex-shrink: 0; }
-.auszahlung strong { font-size: 2.75rem; letter-spacing: -.035em; font-weight: 800; }
-.auszahlplan { font-weight: 560; line-height: 1.35; margin-top: .4rem; text-wrap: balance; }
+.auszahlung strong { font-family: var(--titel); font-size: 2.75rem; letter-spacing: -.035em; font-weight: 700; }
+.auszahlplan { font-weight: 700; line-height: 1.35; margin-top: .4rem; text-wrap: balance; }
 .bilanz .einheit { text-wrap: balance; }
-#kostenquelle { margin-top: .5rem; font-weight: 700; color: var(--violett); }
-.szenarien { border-top: 2px solid; padding-top: 1.25rem; }
+#kostenquelle { margin-bottom: .8rem; font-weight: 700; color: var(--tinte); }
+.szenarien { border-top: 2px solid var(--tinte); padding-top: 1.25rem; }
 .szenarien h3 { font-size: 1.375rem; letter-spacing: -.02em; margin-bottom: .35rem; }
 .szenarien :is(.steuerbruecke, .differenz, .einheit) { margin-top: .8rem; }
 .szenariowahl { margin-block: 1rem; }
@@ -732,7 +746,7 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   stroke-linecap: round;
   color: var(--blau);
 }
-.szenariowahl input:checked + span .stimmung { color: var(--gelb); }
+.szenariowahl input:checked + span .stimmung { color: #ffcb45; }
 .ergebnistabelle .stimmung { margin-right: .32em; vertical-align: -.3em; }
 @media (max-width: 23rem) {
   .szenariowahl span { flex-direction: column; gap: .2rem; }
@@ -744,16 +758,16 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   position: relative;
   height: clamp(8.5rem, 27vw, 11rem);
   margin-top: .5rem;
-  border-bottom: 2px solid;
+  border-bottom: 2px solid var(--tinte);
 }
 #verteilung {
   position: absolute;
   bottom: 0;
   width: 100%;
   height: 75%;
-  background: linear-gradient(to right, #dce4ff var(--rang), var(--hell) 0);
+  background: linear-gradient(to right, var(--linie) var(--rang), var(--hell) 0);
 }
-#verteilung path { fill: #b7c5f8; }
+#verteilung path { fill: var(--gruen); }
 #verteilung path.darunter { fill: var(--blau); }
 #verteilung line { stroke: var(--papier); stroke-width: 3; }
 .ranglinie {
@@ -782,25 +796,25 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   left: var(--rang);
   transform: translateX(calc(0% - var(--rang)));
   padding-inline: .35rem;
-  background: #ffe4a2;
+  background: var(--marker);
   font-size: 1.2rem;
   white-space: nowrap;
 }
-.anteile { display: flex; justify-content: space-between; font-weight: 620; font-size: .9375rem; margin-block: .4rem .8rem; }
+.anteile { display: flex; justify-content: space-between; font-weight: 700; font-size: .9375rem; margin-block: .4rem .8rem; }
 #darunter { color: var(--blau); }
 #rangtext, .szenarien .differenz { text-wrap: pretty; }
 .ergebnistabelle { margin-top: .55rem; }
 .ergebnistabelle :is(td, thead th) { white-space: nowrap; }
-.ergebnistabelle .auswahl { background: #ffe4a2; font-weight: 740; }
+.ergebnistabelle .auswahl { background: var(--marker); font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) {
   .ranglinie, .rangbetrag { transition: left .32s ease-out, bottom .32s ease-out, transform .32s ease-out; }
   #verteilung path { transition: fill .25s ease-out; }
 }
-.ergebnistabelle .rot small { color: inherit; font-weight: 600; }
+.ergebnistabelle .rot small { color: inherit; font-weight: 700; }
 .kennzahlen { margin-bottom: 1.25rem; }
-.kennzahlen dd { font-size: 1.25rem; text-align: right; font-weight: 740; }
+.kennzahlen dd { font-size: 1.25rem; text-align: right; font-weight: 700; }
 .kennzahlen dt { flex: 0 0 43%; }
-.kennzahlen small, .buchung small, .a-typ, .a-hinweis { display: block; font-size: .92rem; color: var(--sekundaer); font-weight: 450; }
+.kennzahlen small, .buchung small, .a-typ, .a-hinweis { display: block; font-size: .92rem; color: var(--sekundaer); font-weight: 400; }
 .wort { font-size: 1rem; }
 .grafik { margin-top: 1.25rem; }
 .grafik figcaption { font-size: 1.0625rem; margin-bottom: .15rem; }
@@ -813,17 +827,17 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   container-type: inline-size;
 }
 .tagesbild .wahl { display: flex; justify-content: space-between; align-items: center; gap: .45rem; flex-wrap: wrap; margin: 0; }
-.tagesbild .titel { font-size: 1.22rem; font-weight: 750; }
-.tagesbild .stufenwahl span { color: inherit; margin: 0; font-weight: 620; padding-inline: 1rem; }
+.tagesbild .titel { font-size: 1.22rem; font-weight: 700; }
+.tagesbild .stufenwahl span { color: inherit; margin: 0; font-weight: 700; padding-inline: 1rem; }
 .tagesbild svg { margin-top: .62rem; }
-.tagesbild text { text-anchor: middle; fill: var(--tinte); font-size: 17px; font-weight: 620; }
-.tagesbild .wert { font-size: 22px; font-weight: 770; letter-spacing: -.4px; }
+.tagesbild text { text-anchor: middle; fill: var(--tinte); font-size: 17px; font-weight: 700; }
+.tagesbild .wert { font-size: 22px; font-weight: 700; letter-spacing: -.4px; }
 .tagesbild .kompakt { font-size: 18px; }
-.tagesbild .phase { font-size: 16px; fill: var(--sekundaer); font-weight: 495; }
+.tagesbild .phase { font-size: 16px; fill: var(--sekundaer); font-weight: 400; }
 .tagesbild .weiss { fill: var(--papier); }
-.tagesbild .pfeil { fill: var(--blau); font-weight: 690; }
-.tagesbild .heute { font-size: 19px; font-weight: 750; }
-.tagesbild .summe { font-size: 23px; fill: var(--blau); font-weight: 780; }
+.tagesbild .pfeil { fill: var(--blau); font-weight: 700; }
+.tagesbild .heute { font-size: 19px; font-weight: 700; }
+.tagesbild .summe { font-size: 23px; fill: var(--blau); font-weight: 700; }
 .tagesbild .fazit { font-size: 1.04rem; line-height: 1.4; margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--linie); text-wrap: pretty; }
 .tagesannahme { font-size: .94rem; margin-top: .5rem; color: var(--sekundaer); line-height: 1.45; text-wrap: pretty; }
 @container (max-width: 31.25rem) {
@@ -852,15 +866,15 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 }
 .achse text { fill: var(--sekundaer); font-size: 13px; }
 .band-mit { fill: var(--blau); opacity: .16; }
-.band-ohne { fill: var(--violett); opacity: .13; }
+.band-ohne { fill: var(--gruen); opacity: .13; }
 .linie-mit, .linie-ohne, .eingezahlt { fill: none; stroke-width: 3; }
 .linie-mit { stroke: var(--blau); }
-.linie-ohne { stroke: var(--violett); stroke-dasharray: 8 4; }
-.eingezahlt { stroke: var(--tinte); stroke-dasharray: 2 4; }
+.linie-ohne { stroke: var(--tinte); stroke-dasharray: 8 4; }
+.eingezahlt { stroke: var(--sekundaer); stroke-dasharray: 2 4; }
 .legende { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 .legende span::before { content: ""; display: inline-block; vertical-align: middle; width: 1.5rem; margin-right: .4rem; border-top: 3px solid var(--blau); }
-.legende .l-ohne::before { border-top: 3px dashed var(--violett); }
-.legende .l-ein::before { border-top: 3px dotted var(--tinte); }
+.legende .l-ohne::before { border-top: 3px dashed var(--tinte); }
+.legende .l-ein::before { border-top: 3px dotted var(--sekundaer); }
 @media (min-width: 58rem) {
   .rechner { grid-template-columns: 2fr 3fr; gap: 2rem 6%; }
   .eingaben, .ergebnis { display: block; min-width: 0; }
@@ -874,7 +888,8 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
     color: var(--papier);
     background: var(--tinte);
   }
-  .netto-kurz b { font-size: 1.25rem; color: var(--gelb); }
+  .netto-kurz b { font-size: 1.25rem; color: #ffcb45; }
+  .tagesbild svg { max-width: 30rem; margin-inline: auto; }
   .tagesbild, .tagesbild :is(input, a) { scroll-margin-top: 4rem; }
   .parameter { margin-top: .95rem; }
   .szenarien {
@@ -899,13 +914,17 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 
 /* Vergleich */
 .kostenplan { margin-bottom: .65rem; line-height: 1.45; }
-.kostenplan b { color: var(--violett); }
-.kostenplan span { display: block; font-size: .95rem; font-weight: 500; }
+.kostenplan b { color: var(--tinte); }
+.kostenplan span { display: block; font-size: .95rem; font-weight: 400; }
 .kostenplan + .feld-kopf { flex-wrap: wrap; row-gap: 0; }
-.abwahl { display: block; font-size: .9375rem; font-weight: 560; }
+.abwahl { display: block; font-size: .9375rem; font-weight: 700; }
 #erneut { display: block; margin-top: .6rem; border: 0; }
 .bonus-korrektur .knopf { margin-top: .6rem; border: 0; min-height: 2.75rem; }
-.vergleichsbasis { border-block: 1px solid var(--linie); padding: .8rem 0; font-size: 1rem; }
+.vergleichsbasis { border-bottom: 1px solid var(--linie); padding-top: .8rem; font-size: 1rem; }
+#vergleichswerte p { margin: 0 0 .25rem; }
+#vergleichswerte b { display: inline-block; min-width: 5rem; }
+#anbieter .studi { margin-top: 1rem; font-size: 1rem; }
+#anbieter .studi summary { padding-block: .75rem; }
 .vergleichsbasis a, #kostenquelle a, #abwahl { display: inline-block; padding-block: .6rem; }
 #abwahl { background: transparent; color: var(--blau); border: none; text-decoration: underline; margin-left: .6rem; }
 .anbieterpreise { overflow-wrap: anywhere; }
@@ -918,20 +937,20 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
 .vergleich .quellenliste { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: .25rem 0 0; padding: 0; font-size: 1rem; }
 .quellenliste a { display: inline-block; padding-block: .62rem; }
 
-.hinweis, .veraltet { background: #ffe4a2; padding: 1rem; color: var(--tinte); font-size: 1rem; }
+.hinweis, .veraltet { background: var(--marker); padding: 1rem; color: var(--tinte); font-size: 1rem; }
 .vergleich > * + * { margin-top: 1.5rem; }
 .zulage-legende { max-width: 68ch; }
 .anbieterpreise { table-layout: fixed; }
 .anbieterpreise :is(td, th) { padding: 1rem .5rem; vertical-align: top; }
 .anbieterpreise th:first-child { width: 35%; }
-.anbieterpreise .zwischenkopf th { text-align: left; font-weight: 750; }
+.anbieterpreise .zwischenkopf th { text-align: left; font-weight: 700; }
 .angekuendigt :is(th, td) { color: var(--sekundaer); text-align: left; }
-.anbieter-wahl { min-height: 2.75rem; min-width: 2.75rem; border: 0; padding: .55rem 0; text-align: left; text-decoration: underline; text-underline-offset: .22em; background: transparent; color: var(--blau); font-weight: 730; }
+.anbieter-wahl { min-height: 2.75rem; min-width: 2.75rem; border: 0; padding: .55rem 0; text-align: left; text-decoration: underline; text-underline-offset: .22em; background: transparent; color: var(--blau); font-weight: 700; }
 .gewaehlt { background: var(--hell); }
 .anbieter-wahl:hover, .anbieter-wahl[aria-pressed=true] { color: var(--tinte); text-decoration-thickness: .16em; }
-.a-wert { font-weight: 750; }
+.a-wert { font-weight: 700; }
 .a-skala { display: block; height: .75rem; position: relative; margin-top: .75rem; background: var(--hell); }
-.a-balken { display: block; background: var(--violett); height: 100%; }
+.a-balken { display: block; background: var(--gruen); height: 100%; }
 .a-zulage { position: absolute; background: var(--gelb); width: .3rem; top: -.25rem; bottom: -.25rem; outline: 1px solid var(--tinte); }
 @media (max-width: 48rem) {
   .anbieterpreise, .anbieterpreise tbody { display: block; }
@@ -940,7 +959,7 @@ select { border: 1px solid; padding: .55rem; background: var(--papier); min-widt
   .anbieterpreise.ohne-zulage tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .anbieterpreise th:first-child, .angekuendigt td { grid-column: 1 / -1; width: auto; }
   .anbieterpreise :is(td, th) { border: 0; padding: 0; font-size: 1rem; }
-  .anbieterpreise td::before { font-size: .875rem; font-weight: 500; display: block; margin-bottom: .4rem; }
+  .anbieterpreise td::before { font-size: .875rem; font-weight: 400; display: block; margin-bottom: .4rem; }
   .a-kosten::before { content: "Kosten/Jahr"; }
   .a-wert::before { content: "Kostet dich"; }
   .a-anteil::before { content: "Von Zulage"; }
