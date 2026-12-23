@@ -13,7 +13,7 @@ const fazit = {
 // Gleiches Beispiel wie in der Tabelle
 export function risikovergleich() {
   const pizzen = euro => Math.round(euro / PIZZA);
-  const ergebnisse = [0, 0.5, 1].map(aktienquote => simuliere({ aktienquote }));
+  const ergebnisse = [0, 0.5, 1].map(aktienquote => simuliere({ aktienquote, steuerHeute: 0, steuerAlter: 0 }));
   const reihen = ergebnisse.map(({ ende }) => {
     const { p10, p50, p90 } = ende.ohne;
     return { p10: pizzen(p10), p50: pizzen(p50), p90: pizzen(p90) };

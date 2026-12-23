@@ -117,8 +117,8 @@ h1 { font-size: clamp(2.35rem, 12.5vw, 4rem); line-height: .99; letter-spacing: 
 .linienplan a svg:last-child, .weiter svg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; }
 .linienplan small { font-family: var(--schrift); display: block; font-size: .9375rem; line-height: 1.55; font-weight: 400; letter-spacing: 0; }
 .linienplan a:first-of-type, .bereiche a:first-child, .kapitel li { --farbe: var(--blau); }
-.linienplan a:nth-of-type(2), .bereiche a:nth-child(2), .kapitel li:nth-child(5) { --farbe: var(--gelb); }
-.linienplan a:last-child, .bereiche a:last-child, .kapitel li:nth-child(n+6) { --farbe: var(--gruen); }
+.linienplan a:nth-of-type(2), .bereiche a:nth-child(2), .kapitel li:nth-child(6) { --farbe: var(--gelb); }
+.linienplan a:last-child, .bereiche a:last-child, .kapitel li:nth-child(n+7) { --farbe: var(--gruen); }
 .linienplan a::before {
   content: "";
   position: absolute;
@@ -286,7 +286,7 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
   .seite:has(.rechts) > .lesespalte { grid-column: 1; }
   .seite > .rechts { grid-column: 2; grid-row: 1 / 3; }
   #inflation .lesespalte { grid-row: 1 / 3; }
-  .auftakt, #risiko, #zulage { grid-template-rows: auto 1fr auto; }
+  .auftakt, #risiko, #steuern, #zulage { grid-template-rows: auto 1fr auto; }
   #risiko .studi > div:has(#mischung:not([hidden])) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -442,8 +442,8 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
 
 /* Zulage und Kosten */
 .foerdervergleich {
-  --ohne: 78.34%;
-  --mit: 53.36%;
+  --ohne: 73.3%;
+  --mit: 38.8%;
   --anteil: 82.75%;
   max-width: 40rem;
 }
@@ -539,6 +539,46 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
   .ergebnistabelle thead th:first-child { display: none; }
   .ergebnistabelle tbody th { border: 0; padding-bottom: 0; font-weight: 700; }
   .ergebnistabelle :is(td, th:not(:first-child)) { text-align: center; }
+}
+
+/* Steuern und Schnittpunkt */
+#steuern { --normal: #56636c; }
+.steuerwege {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+  font-size: 1rem;
+}
+.steuerwege svg { width: 100%; grid-column: 1 / -1; }
+.steuerwege h3 { font-size: clamp(1.125rem, 3.9vw, 1.5rem); letter-spacing: -.025em; }
+.steuerwege h3 span {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: .22rem solid var(--blau);
+  margin: 0 auto .65rem;
+  font: 700 1rem var(--zahl);
+}
+#normales-depot h3 span { border-color: var(--normal); }
+.steuerwege p { margin: .65rem .45rem 0; line-height: 1.45; }
+.steuerlegende { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9375rem; }
+.steuerlegende span { display: flex; align-items: center; gap: .4rem; }
+.steuerlegende span::before { content: ""; width: 1.5rem; border-top: 4px solid var(--blau); }
+.steuerlegende span + span::before { border-top: 3px dashed var(--normal); }
+#steuerkurven { margin-top: .75rem; }
+#steuerkurven text { text-anchor: middle; font-size: 16px; fill: var(--tinte); }
+#steuerkurven [text-anchor="end"] { text-anchor: end; }
+.steuerraster path { stroke: var(--linie); }
+#steuer-achse { text-align: center; font-size: .9375rem; color: var(--sekundaer); }
+#steuer-ergebnis { margin-block: 1rem 1.4rem; font-size: 1.0625rem; }
+#steuerbild .feld + .feld { margin-top: .45rem; }
+@media (max-width: 24rem) {
+  .steuerwege p, .steuerlegende { font-size: .875rem; }
+  .steuerlegende { column-gap: .6rem; }
+  .steuerlegende span::before { width: 1rem; }
 }
 
 /* Eingaben */
