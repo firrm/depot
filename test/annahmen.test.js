@@ -19,19 +19,20 @@ test('Sonderausgabenabzug verrechnet Zulagen und begrenzt Eigenbeiträge', () =>
   nah(a.jahreswerte[1].steuerplus, 162);
   const b = simuliere({ kinder: 1, kinderJahre: [1], steuerHeute: 0.42, pfade: 3 });
   assert.ok(b.erstattungReal > a.erstattungReal);
-  assert.deepEqual(a.ende, b.ende);
+  assert.deepEqual(a.ende.mit, b.ende.mit);
+  assert.ok(a.ende.ohne.p50 > b.ende.ohne.p50);
 });
 
 test('Freier Sparplan nutzt den günstigeren Satz', () => {
   nah(steuerOhne(15000, 10000, 0.75, 0.15), 525);
   nah(steuerOhne(15000, 10000, 0.75, 0.42), 5000 * 0.7 * 0.26375);
-  assert.equal(Math.round(simuliere({}).ende.ohne.p50), 57697);
+  assert.equal(Math.round(simuliere({}).ende.ohne.p50), 52504);
   assert.equal((noetigeRendite({}).ohne * 100).toFixed(2), '2.93');
 });
 
 test('Reale Erträge bleiben bei gleicher realer Sparrate konstant', () => {
   const lauf = inflation => simuliere({ inflation, jahre: 10, dynamik: true,
-    sparrateMonat: 150, steuerAlter: 0, pfade: 50 });
+    sparrateMonat: 150, steuerHeute: 0, steuerAlter: 0, pfade: 50 });
   const niedrig = lauf(0), hoch = lauf(0.06);
   nah(hoch.eingezahltReal, niedrig.eingezahltReal);
   for (const q of ['p10', 'p50', 'p90']) {

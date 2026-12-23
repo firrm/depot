@@ -42,7 +42,7 @@ test('Monatszulage wechselt nur innerhalb der Sparzeit', () => {
 test('Steuern können die Reihenfolge der Sparpläne umkehren', () => {
   const r = simuliere({ steuerAlter: 0.3, kosten: 0.008 });
   assert.ok(r.band.mit.p50.at(-1) > r.band.ohne.p50.at(-1));
-  assert.equal(Math.round(szenario(r, 'p50').differenz), -5317);
+  assert.equal(Math.round(szenario(r, 'p50').differenz), -380);
 });
 
 test('Monatliche Auszahlung verwendet vor der Umrechnung volle Präzision', () => {

@@ -6,7 +6,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
 test('Kapitel und Navigation folgen derselben Reihenfolge', () => {
   const seiten = [...html.matchAll(/<section class="seite\b[^"]*" id="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(seiten, ['verschieben', 'inflation', 'risiko', 'zulage', 'rechner', 'anbieter', 'achten']);
+  assert.deepEqual(seiten, ['verschieben', 'inflation', 'risiko', 'steuern', 'zulage', 'rechner', 'anbieter', 'achten']);
   const nav = html.match(/<nav class="kapitel"[^>]*>([\s\S]*?)<\/nav>/)[1];
   const links = [...nav.matchAll(/href="#([^"]+)"><b>(\d+)<\/b>/g)];
   assert.deepEqual(links.map(m => m[1]), seiten);

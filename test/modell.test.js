@@ -124,6 +124,6 @@ test('statische Beispiele entsprechen der Simulation', async () => {
   assert.ok(risiko.includes(pizzen(summe) + ' Pizzen'));
   assert.ok(risiko.includes(pizzen(r.eingezahltReal) + ' Pizzen'));
   assert.deepEqual(zellen(risiko), [0, 0.5, 1].map(aktienquote =>
-    Object.values(simuliere({ aktienquote }).ende.ohne).map(wert =>
+    Object.values(simuliere({ aktienquote, steuerHeute: 0, steuerAlter: 0 }).ende.ohne).map(wert =>
       pizzen(wert) + (wert < r.eingezahltReal ? '<small>Verlust</small>' : ''))));
 });

@@ -1,5 +1,5 @@
 import { satz } from './kostenanzeige.js';
-import { VORGABEN, PIZZA, noetigeRendite, portfolio, zulageWertReal } from './modell.js';
+import { VORGABEN, PIZZA, noetigeRendite, steuergrenze, portfolio, zulageWertReal } from './modell.js';
 import { kostenUeberLaufzeit, kostenplan } from './anbieter.js';
 
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
@@ -8,11 +8,12 @@ const prozent = wert => dezimal.format(wert * 100) + ' %';
 
 export function foerdervergleich(kosten, aktion = null, aktienquote = VORGABEN.aktienquote, monat_euro = 0) {
   const anbieter = { kosten_dauerhaft: kosten, aktion, monat_euro };
-  const beispiel = { ...VORGABEN, aktienquote };
-  const { ohne, mit } = noetigeRendite({ ...beispiel, kostenJahr: kostenplan(anbieter) });
+  const beispiel = { ...VORGABEN, aktienquote, kostenJahr: kostenplan(anbieter) };
+  const { ohne, mit } = noetigeRendite(beispiel);
+  const grenze = steuergrenze(beispiel, portfolio(aktienquote).mu);
   const zulagePizzen = zulageWertReal(beispiel) / PIZZA;
   const kostenPizzen = kostenUeberLaufzeit(anbieter, beispiel).pizzen;
-  return { ohne, mit, zulagePizzen, kostenPizzen, kostenanteil: kostenPizzen / zulagePizzen };
+  return { ohne, mit, grenze, zulagePizzen, kostenPizzen, kostenanteil: kostenPizzen / zulagePizzen };
 }
 
 export function zeigeZulage({ kosten, aktienquote }, anbieter) {
@@ -22,7 +23,11 @@ export function zeigeZulage({ kosten, aktienquote }, anbieter) {
 
   regler.value = String(kosten * 100);
   const anzeige = satz(kosten);
-  const { ohne, mit, zulagePizzen, kostenPizzen, kostenanteil } = foerdervergleich(kosten, anbieter?.aktion, aktienquote, anbieter?.monat_euro);
+  const { ohne, mit, grenze, zulagePizzen, kostenPizzen, kostenanteil } = foerdervergleich(kosten, anbieter?.aktion, aktienquote, anbieter?.monat_euro);
+  bild.querySelector('#grenz-vergleich').hidden = bild.querySelector('#grenz-tipp').hidden = grenze === null;
+  bild.querySelector('#grenz-fehlt').hidden = grenze !== null;
+  if (grenze !== null) text('foerder-grenze', prozent(grenze));
+  text('grenz-rendite', prozent(portfolio(aktienquote).mu));
   text('beispiel-quote', zahl.format(aktienquote * 100) + ' % Aktien');
   text('beispiel-rendite', prozent(portfolio(aktienquote).mu) + ' erwartete Jahresrendite vor Kosten und Steuern');
   const vorteil = dezimal.format(Math.abs(ohne - mit) * 100);
