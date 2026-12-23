@@ -94,7 +94,7 @@ function bedingungen(a) {
 }
 
 function anbieterHinweis(a) {
-  const link = (url, text) => `<a href="${maskiere(url)}" aria-label="${text} für ${maskiere(a.name)}">${text}</a>`;
+  const link = (url, text) => `<a href="${maskiere(url)}" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis" aria-label="${text} für ${maskiere(a.name)}">${text}</a>`;
   return `<span class="a-hinweis">${maskiere(a.hinweis)} ${maskiere(bedingungen(a))}
     ${link(a.quelle, 'Quelle')} ${a.zweitquelle ? link(a.zweitquelle, 'Weitere Quelle') : ''}</span>`;
 }
@@ -508,7 +508,7 @@ async function ladeAnbieter() {
     if (fehler.length) throw new Error(fehler[0]);
     anbieterDaten = daten;
     $('.quellenliste').innerHTML = daten.anbieter.map(a =>
-      `<li><a href="${maskiere(a.quelle)}" rel="noopener">${maskiere(a.name)}</a></li>`).join('');
+      `<li><a href="${maskiere(a.quelle)}" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">${maskiere(a.name)}</a></li>`).join('');
     $('#anbieterquellen').hidden = false;
     const s = stand(daten.anbieter);
     standText.textContent = `Stand der Anbieterdaten: ${s.datum.toLocaleDateString('de-DE')}.`;
