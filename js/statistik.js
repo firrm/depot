@@ -1,85 +1,85 @@
 const kapitel = document.querySelector('#kapitel-freigeben');
 const rechnungen = document.querySelector('#rechnungen-freigeben');
+const matomoUrl = 'https://matomo.firrm.posch.org/matomo.php';
+const { matomoId } = document.querySelector('script[data-matomo-id]').dataset;
 const produktiv = location.origin === 'https://firrm.github.io' &&
   ['/depot/', '/depot/index.html'].includes(location.pathname);
 const widerspruch = navigator.doNotTrack === '1' || navigator.globalPrivacyControl;
-let zaehlen = false;
-let auswerten = false;
-let geladen = false;
-let skript, zuletzt, letzteRechnung;
+const basis = 'https://firrm.github.io/depot/';
+let zaehlen, auswerten, zuletzt, letzteRechnung;
 
 function widerrufeAlles() {
-  zaehlen = kapitel.checked = false;
-  auswerten = rechnungen.checked = false;
-  zuletzt = letzteRechnung = undefined;
+  zaehlen?.abort();
+  auswerten?.abort();
+  kapitel.checked = rechnungen.checked = false;
+  zaehlen = auswerten = zuletzt = letzteRechnung = undefined;
 }
 
-function deaktiviere(text) {
+async function sende(freigabe, daten) {
+  const body = new URLSearchParams({
+    idsite: matomoId, rec: '1', apiv: '1', send_image: '0', ...daten,
+  });
+  try {
+    const antwort = await fetch(matomoUrl, {
+      method: 'POST', body, mode: 'cors', credentials: 'omit',
+      referrerPolicy: 'no-referrer', redirect: 'error', signal: freigabe.signal,
+    });
+    if (antwort.ok) return;
+  } catch {
+    // Widerruf und Netzwerkfehler getrennt behandeln.
+  }
+  if (freigabe.signal.aborted) return;
   widerrufeAlles();
   kapitel.disabled = rechnungen.disabled = true;
   for (const status of document.querySelectorAll('.statistik [role=status]')) {
-    status.textContent = text;
+    status.textContent = 'Matomo ist nicht erreichbar. Die Statistik bleibt aus.';
   }
 }
 
 function zaehleKapitel() {
-  if (!geladen || !zaehlen) return;
+  if (!zaehlen) return;
   const seite = document.querySelector('.seite:not([hidden])');
-  const url = '/depot/' + (seite ? '#' + seite.id : '');
+  const url = basis + (seite ? '#' + seite.id : '');
   if (url === zuletzt) return;
-  window.umami.track(({ website, hostname, title }) => ({
-    website, hostname, title, url, referrer: zuletzt ?? '',
-  }));
+  const daten = { url, action_name: document.title };
+  if (zuletzt) daten.urlref = zuletzt;
+  sende(zaehlen, daten);
   zuletzt = url;
 }
 
-function meldeRechnung({ detail }) {
-  if (!geladen || !auswerten || document.querySelector('#rechner').hidden) return;
-  const schluessel = JSON.stringify(detail);
-  if (letzteRechnung === schluessel) return;
-  window.umami.track(({ website, hostname, title }) => ({
-    website, hostname, title, url: '/depot/#rechner', name: 'rechnung', data: detail,
-  }));
-  letzteRechnung = schluessel;
+// Feste Reihenfolge für den Matomo-Export.
+function rechenprofil(d) {
+  return [
+    'v1', d.sparrate, d.laufzeit, d.aktienProzent, d.inflationProzent,
+    d.kostenBasispunkte, d.kinder, d.steuerHeute, d.steuerAlter,
+    d.anbieter.replaceAll('|', '/'), d.nettoMonat, d.abweichend,
+  ].join('|');
 }
 
-function ladeUmami() {
-  if (skript) return;
-  skript = document.createElement('script');
-  skript.src = 'https://stats.pnp.tf/app.js';
-  skript.referrerPolicy = 'no-referrer';
-  skript.dataset.websiteId = '6de79adb-eddd-41b1-bd97-8b47e49116ea';
-  skript.dataset.domains = 'firrm.github.io';
-  skript.dataset.doNotTrack = 'true';
-  skript.dataset.autoTrack = 'false';
-  skript.onerror = () => deaktiviere('Umami ist nicht verfügbar. Die Statistik bleibt aus.');
-  skript.onload = () => {
-    if (!window.umami?.track) return skript.onerror();
-    geladen = true;
-    zaehleKapitel();
-  };
-  document.head.append(skript);
+function meldeRechnung({ detail }) {
+  if (!auswerten || document.querySelector('#rechner').hidden) return;
+  const profil = rechenprofil(detail);
+  if (letzteRechnung === profil) return;
+  sende(auswerten, {
+    url: basis + '#rechner', ca: '1', e_c: 'Vorsorgedepot', e_a: 'Rechnung', e_n: profil,
+  });
+  letzteRechnung = profil;
 }
 
 widerrufeAlles();
-if (!produktiv || widerspruch) {
-  deaktiviere(widerspruch
-    ? 'Dein Browser widerspricht der Statistik. Sie bleibt ausgeschaltet.'
-    : 'In der Vorschau bleibt die Statistik ausgeschaltet.');
-} else {
+if (produktiv && !widerspruch && /^[1-9]\d*$/.test(matomoId)) {
+  for (const element of document.querySelectorAll('[data-statistik]')) element.hidden = false;
   kapitel.disabled = rechnungen.disabled = false;
   kapitel.addEventListener('change', () => {
-    zaehlen = kapitel.checked;
+    zaehlen?.abort();
+    zaehlen = kapitel.checked ? new AbortController() : undefined;
     zuletzt = undefined;
-    if (zaehlen) {
-      ladeUmami();
-      zaehleKapitel();
-    }
+    zaehleKapitel();
   });
   rechnungen.addEventListener('change', () => {
-    auswerten = rechnungen.checked;
+    auswerten?.abort();
+    auswerten = rechnungen.checked ? new AbortController() : undefined;
     letzteRechnung = undefined;
-    if (auswerten) ladeUmami();
   });
   window.addEventListener('pagehide', widerrufeAlles);
   window.addEventListener('hashchange', zaehleKapitel);

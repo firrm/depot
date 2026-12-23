@@ -23,8 +23,8 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=23"></script>
-<script type="module" src="js/statistik.js?v=3"></script>
+<script type="module" src="js/app.js?v=24"></script>
+<script type="module" src="js/statistik.js?v=4" data-matomo-id=""></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -519,7 +519,7 @@
     <button type="button" id="beispiel-reset" hidden>Zurücksetzen</button>
   </div>
   <noscript><p class="hinweis">Der Rechner braucht JavaScript. Die Erklärungen funktionieren auch ohne.</p></noscript>
-  <div class="statistik anm" id="rechner-statistik">
+  <div class="statistik anm" id="rechner-statistik" data-statistik hidden>
     <label class="haken">
       <input type="checkbox" id="rechnungen-freigeben" autocomplete="off" disabled>
       Meine Beispielrechnungen freiwillig zur Auswertung freigeben
@@ -527,8 +527,8 @@
     <details>
       <summary>Welche Daten teilen wir?</summary>
       <p>Der Lehrstuhl FiRRM untersucht, welche Vorsorgeszenarien du ausprobierst. So können wir die Lehrseite verbessern. Der Rechner funktioniert auch ohne Freigabe.</p>
-      <p>Erst nach deiner nächsten Änderung senden wir die Beispielrechnung an Umami auf stats.pnp.tf. Wir warten fünf Sekunden nach der letzten Änderung. Sparrate, Laufzeit, Kinderzahl, Steuersätze und monatliche Nettoauszahlung gruppieren wir vorab. Aktienquote, Inflation, reguläre Kosten und Anbieterwahl übermitteln wir wie eingestellt. Wir kennzeichnen Abweichungen von den Vorgaben.</p>
-      <p>Umami ordnet Rechnungen deinem Besuch zu, ohne Cookies zu setzen. Entferne den Haken, um die Freigabe jederzeit zu widerrufen. Beim Neuladen endet sie automatisch.</p>
+      <p>Nach deiner nächsten Änderung senden wir die Beispielrechnung an Matomo auf matomo.firrm.posch.org. Wir warten fünf Sekunden nach der letzten Änderung. Sparrate, Laufzeit, Kinderzahl, Steuersätze und monatliche Nettoauszahlung gruppieren wir vorab. Aktienquote, Inflation, reguläre Kosten und Anbieterwahl übermitteln wir wie eingestellt. Wir kennzeichnen Abweichungen von den Vorgaben.</p>
+      <p>Matomo kann Rechnungen deinem Besuch zuordnen. Wir verwenden dafür keine Cookies. Entferne den Haken, um die Freigabe jederzeit zu widerrufen. Beim Neuladen endet sie automatisch.</p>
     </details>
     <span role="status"></span>
   </div>
@@ -821,19 +821,19 @@
         <a href="https://www.tu-dortmund.de/datenschutz/" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">Datenschutz</a>
       </nav>
       <p>Diese Seite erklärt und rechnet mit vereinfachten Annahmen. Sie ist keine Anlageberatung.</p>
-      <div class="statistik">
+      <div class="statistik" data-statistik hidden>
         <label class="haken">
           <input type="checkbox" id="kapitel-freigeben" autocomplete="off" disabled>
           Meine Kapitelaufrufe freiwillig zählen lassen
         </label>
         <details>
           <summary>Wie funktioniert die Statistik?</summary>
-          <p>Wir möchten wissen, welche Kapitel du nutzt. So können wir die Lehrseite verbessern. Umami auf stats.pnp.tf erfasst ab deiner Freigabe die aktuelle Seite und weitere Kapitelwechsel. Es ordnet sie deinem Besuch zu, ohne Cookies zu setzen.</p>
+          <p>Wir möchten wissen, welche Kapitel du nutzt. So können wir die Lehrseite verbessern. Matomo auf matomo.firrm.posch.org erfasst ab deiner Freigabe die aktuelle Seite und weitere Kapitelwechsel. Matomo kann sie deinem Besuch zuordnen. Wir verwenden dafür keine Cookies.</p>
           <p>Entferne den Haken, um die Freigabe jederzeit zu widerrufen. Beim Neuladen endet sie automatisch.</p>
         </details>
         <span role="status"></span>
       </div>
-      <p><a href="#rechner-statistik">Freigabe für Beispielrechnungen ändern</a></p>
+      <p data-statistik hidden><a href="#rechner-statistik">Freigabe für Beispielrechnungen ändern</a></p>
     </div>
     <div>
       <p><b>Quellen</b> · <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">BMF zur Reform der privaten Altersvorsorge</a> · Altersvorsorgereformgesetz, BGBl. 2026 I Nr. 156 · <a href="https://www.gesetze-im-internet.de/invstg_2018/__2.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 2</a> und <a href="https://www.gesetze-im-internet.de/invstg_2018/__20.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 20 InvStG</a> · <a href="#quellen">Quellen im Anbietervergleich</a></p>

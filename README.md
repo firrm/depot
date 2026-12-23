@@ -14,18 +14,34 @@ GitHub Pages veröffentlicht das Stammverzeichnis von `main` unter `/depot/`. Di
 
 Die Projektgeschichte stammt aus [firrm/firrm.github.io bis PR 19](https://github.com/firrm/firrm.github.io/pull/19). Beim Herauslösen des Unterordners `vorsorgedepot/` haben sich die Commit-IDs geändert.
 
-## Besucherstatistik
+## Matomo auf dem TU-Server
 
-`js/statistik.js` lädt das selbst gehostete Umami auf stats.pnp.tf erst nach einer aktiven Freigabe auf der veröffentlichten Depotseite. Es gibt zwei unabhängige, anfangs ausgeschaltete Optionen.
+Die Website sendet freiwillige Statistik über die [Matomo Tracking HTTP API](https://developer.matomo.org/api-reference/tracking-api) an `https://matomo.firrm.posch.org/matomo.php`. Sie lädt kein externes Skript. Der Browser sendet die Daten per POST ohne Cookies, HTTP-Referrer oder eigene Besucherkennung. Er folgt keinen Weiterleitungen. Matomo erhält technisch bedingt die Verbindung vom Browser einschließlich IP-Adresse und Browserkennung.
+
+### Inbetriebnahme
+
+1. In Matomo eine eigene Website für `https://firrm.github.io/depot/` anlegen. Für getrennte Kapitel im URL-Bericht [URL-Fragmente beibehalten](https://matomo.org/faq/how-to/faq_188/). Die Seitentitel unterscheiden die Kapitel auch ohne diese Einstellung.
+2. Zertifikat und direkten Zugriff auf `/matomo.php` prüfen. Der Proxy muss die Matomo-Antwort einschließlich der CORS-Freigabe für `https://firrm.github.io` durchreichen. Die Verwaltungsoberfläche braucht keine zusätzliche Freigabe.
+3. Mit der [TU-Datenschutzerklärung, Abschnitt IV](https://www.tu-dortmund.de/datenschutz/) abgleichen, wo Matomo, Protokolle und Sicherungen liegen, wie IP-Adressen gekürzt werden, wie lange Sitzungen zugeordnet werden und welche Löschfristen gelten. Die gesonderte Auswertung von Beispielrechnungen ist dort nicht beschrieben.
+4. Die positive numerische Website-ID in `index.html` am Modul `js/statistik.js` als `data-matomo-id` eintragen. Im HTML stehen keine Zugangsdaten. Eine leere oder ungültige ID deaktiviert die Statistik und blendet die Freigabefelder aus.
+5. Nach Veröffentlichung im Netzwerkprotokoll des Browsers prüfen, dass vor der Freigabe keine Matomo-Anfrage erscheint. Für einen freigegebenen Kapitelwechsel einen POST und für eine geänderte, freigegebene Rechnung ein Ereignis im Matomo-Besuchsprotokoll prüfen. Bei `send_image=0` antwortet Matomo normalerweise mit HTTP 204.
+
+### Freigaben
 
 - Im Rechner erlaubt die Freigabe die Auswertung künftiger Änderungen. Das Setzen des Hakens löst keine Meldung der bereits angezeigten Rechnung aus.
 - Im Footer erlaubt die Freigabe das Zählen der aktuell sichtbaren Seite und künftiger Kapitelwechsel. Als Verweisquelle zählt nur das zuvor mit Freigabe erfasste Kapitel. Sprünge innerhalb eines Kapitels erzeugen keine weiteren Aufrufe.
 
-Entfernen des jeweiligen Hakens stoppt die betreffende Auswertung. Der Widerruf im Rechner verwirft auch die noch ausstehende Meldung. Die Freigaben gelten bis zum Verlassen oder Neuladen der Seite. Wir speichern sie weder in Cookies noch im Web Storage. „Do Not Track“, Global Privacy Control und lokale Vorschauen deaktivieren beide Optionen. Bei blockiertem Umami funktioniert der Rechner weiterhin.
+Entfernen des jeweiligen Hakens stoppt die betreffende Auswertung. Der Widerruf im Rechner verwirft auch die noch ausstehende Meldung. Die Freigaben gelten bis zum Verlassen oder Neuladen der Seite. Wir speichern sie weder in Cookies noch im Web Storage. „Do Not Track“, Global Privacy Control und lokale Vorschauen deaktivieren beide Optionen. Bei blockiertem Matomo funktioniert der Rechner weiterhin.
 
 ### Beispielrechnungen auswerten
 
-Unter „Events“ → „Properties“ zeigt Umami die Merkmale des Ereignisses `rechnung`. Nach einer Änderung der Modellannahmen oder der Anbieterwahl warten wir fünf Sekunden. Eine weitere Änderung startet die Wartezeit neu. Beim Versand muss der Rechner sichtbar sein. Zurücksetzen und Verlassen des Kapitels verwerfen die ausstehende Meldung. Das Laden der Seite, der Szenariowechsel und die Pizzaansicht lösen keine Meldung aus. Direkt aufeinanderfolgende identische Merkmalskombinationen zählen einmal.
+Matomo erfasst pro Beispielrechnung ein Ereignis der Kategorie `Vorsorgedepot` mit der Aktion `Rechnung`. Nach einer Änderung der Modellannahmen oder der Anbieterwahl warten wir fünf Sekunden. Eine weitere Änderung startet die Wartezeit neu. Beim Versand muss der Rechner sichtbar sein. Zurücksetzen und Verlassen des Kapitels verwerfen die ausstehende Meldung. Das Laden der Seite, der Szenariowechsel und die Pizzaansicht lösen keine Meldung aus. Direkt aufeinanderfolgende identische Merkmalskombinationen zählen einmal.
+
+Für die Auswertung unter „Verhalten“ → „Ereignisse“ die Ereignisnamen exportieren. Der Name enthält die Version und elf durch `|` getrennte Felder in fester Reihenfolge. Das Format benötigt keine zusätzlichen Dimensionen. Die Reihenfolge für Version 1 lautet
+
+```text
+v1|sparrate|laufzeit|aktienProzent|inflationProzent|kostenBasispunkte|kinder|steuerHeute|steuerAlter|anbieter|nettoMonat|abweichend
+```
 
 | Merkmal | Bedeutung |
 |---|---|
@@ -36,7 +52,7 @@ Unter „Events“ → „Properties“ zeigt Umami die Merkmale des Ereignisses
 | `anbieter`, `kostenBasispunkte` | Gewählter Anbieter oder „Eigene Kosten“ und regulärer jährlicher Kostensatz in Basispunkten, ohne fixe Entgelte und Aktionen |
 | `abweichend` | Erfasste Eingaben, die beim Vergleich mit den Startwerten vor der Gruppierung abweichen |
 
-Die Auswertung beschreibt ausprobierte Szenarien. Ein Besuch kann mehrere Rechnungen umfassen. Umami kann Ereignisse einer Sitzung zuordnen. Wir senden keine eigene Nutzerkennung, Kindergeldrestjahre oder Altersangabe. Die Gruppierung erfolgt in `js/rechenklassen.js` im Browser.
+Die Auswertung beschreibt ausprobierte Szenarien. Ein Besuch kann mehrere Rechnungen umfassen. Matomo kann Ereignisse einer Sitzung zuordnen. Wir senden keine eigene Nutzerkennung, Kindergeldrestjahre oder Altersangabe. Die Gruppierung erfolgt in `js/rechenklassen.js` im Browser.
 
 ## Anbieter prüfen
 
