@@ -237,6 +237,37 @@ h1 { font-size: clamp(2.35rem, 12.5vw, 4rem); line-height: .99; letter-spacing: 
 #vor, .knopf { background: var(--tinte); color: var(--papier); padding: .8rem 1rem; font-weight: 700; text-decoration: none; }
 #vor:hover, .knopf:hover { background: var(--blau); }
 #zurueck:hover { text-decoration: underline; }
+#vor strong:empty { display: none; }
+#vor:has(strong:not(:empty)) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .55rem 1rem;
+  width: min(100%, 46rem);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+#vor strong {
+  font: 700 clamp(1.25rem, 2.2vw, 1.65rem)/1.2 var(--titel);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+#vor:not(:hover) strong:not(:empty) + span { color: var(--marker); }
+#vor strong:not(:empty) ~ svg { grid-area: 1 / 2 / 3; width: 2rem; height: 2rem; }
+#vor:is(:hover, :focus-visible) span { text-decoration: underline; }
+@media screen {
+  main:has(.weiter:not([hidden])) .bruecke { display: none; }
+}
+@media (min-width: 60rem) {
+  #zurueck { flex-shrink: 0; }
+}
+@media (max-width: 60rem) {
+  .weiter:has(strong:not(:empty)) { flex-direction: column; align-items: start; gap: .5rem; padding-top: .5rem; }
+  #vor:has(strong:not(:empty)) { width: 100%; }
+}
+@media (max-width: 26rem) {
+  #vor strong:not(:empty) + span { grid-column: 1 / -1; font-size: .9375rem; }
+  #vor strong:not(:empty) ~ svg { grid-row: 1; }
+}
 
 /* Lesetext und Beispiele */
 .seite {

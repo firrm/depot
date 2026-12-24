@@ -552,9 +552,14 @@ function starteNavigation() {
     });
   }
 
-  function setzeZiel(link, ziel) {
+  function setzeZiel(link, ziel, frage = '') {
     link.href = ziel?.hash ?? '#start';
-    $('span', link).textContent = ziel ? $('span', ziel).textContent : 'Zur Startseite';
+    const titel = ziel ? $('span', ziel).textContent : 'Zur Startseite';
+    const uebergang = $('strong', link);
+    if (uebergang) uebergang.textContent = frage;
+    $('span', link).textContent = frage
+      ? `Antwort in Kapitel ${$('b', ziel).textContent} · ${titel}`
+      : titel;
   }
 
   function zeigeSeite() {
@@ -586,7 +591,7 @@ function starteNavigation() {
         seiten.findIndex(kapitel => '#' + kapitel.id === link.hash) <= index);
       bereich.setAttribute('aria-current', 'location');
       setzeZiel($('#zurueck'), links[index - 1]);
-      setzeZiel($('#vor'), links[index + 1]);
+      setzeZiel($('#vor'), links[index + 1], $('.bruecke', seite)?.textContent);
     }
 
     const kopf = seite ? $('h2', seite) : $('#frage');
