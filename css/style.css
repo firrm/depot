@@ -270,7 +270,9 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.625rem); }
   line-height: 1.45;
   font-weight: 400;
 }
-.merkposten { margin: 1.5rem 0 0; padding-left: 1.6rem; }
+.bruecke { font-size: 1.25rem; line-height: 1.42; font-weight: 700; }
+#achten h3, #warum-pizza { font-size: 1.375rem; letter-spacing: -.02em; margin-top: 2rem; }
+.merkposten { margin: .75rem 0 0; padding-left: 1.6rem; }
 .merkposten li { padding: .9rem 0 .9rem .5rem; border-top: 1px solid var(--linie); }
 .merkposten li::marker { color: var(--blau); font-weight: 700; }
 figcaption { font-size: 1.125rem; font-weight: 700; line-height: 1.35; margin-bottom: 1rem; }
@@ -285,7 +287,7 @@ figure .anm, #zeit-ergebnis, #konsum-fazit { margin-top: .8rem; }
   .seite > *, .zeitvergleich, .studi { grid-column: 1 / -1; }
   .seite:has(.rechts) > .lesespalte { grid-column: 1; }
   .seite > .rechts { grid-column: 2; grid-row: 1 / 3; }
-  #inflation .lesespalte { grid-row: 1 / 3; }
+  #inflation > .lesespalte { grid-row: 1 / 3; }
   .auftakt, #risiko, #steuern, #zulage { grid-template-rows: auto 1fr auto; }
   #risiko .studi > div:has(#mischung:not([hidden])) {
     display: grid;
@@ -970,7 +972,6 @@ select { border: 1px solid var(--tinte); padding: .55rem; background: var(--papi
 .anbieterpreise { overflow-wrap: anywhere; }
 .a-hinweis a + a { margin-left: .55rem; }
 #zum-minimum { border: 0; background: transparent; padding: 0; color: var(--blau); text-decoration: underline; min-height: 2.75rem; }
-.vergleich .quelle { max-width: 72ch; }
 .a-hinweis a { display: inline-block; padding-block: .2rem; }
 #quellen { scroll-margin-top: 1rem; }
 .vergleich h3 { font-size: 1.125rem; }

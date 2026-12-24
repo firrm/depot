@@ -315,20 +315,18 @@ function zeigeSzenario(r, ansagen = false) {
   setze('brutto', euro(brutto));
 
   const erklaerung = {
-    p10: 'Etwa 1 von 10 Ergebnissen liegt noch niedriger.',
-    p50: 'Die Hälfte der Ergebnisse liegt darunter, die andere Hälfte darüber.',
-    p90: 'Etwa 1 von 10 Ergebnissen liegt noch höher.',
+    p10: 'Rund 10 % der Ergebnisse liegen noch niedriger.',
+    p50: 'Die Hälfte der Ergebnisse liegt darunter.',
+    p90: 'Rund 10 % der Ergebnisse liegen noch höher.',
   }[q];
   const beschreibung = { p10: 'schlechten', p50: 'mittleren', p90: 'guten' }[q];
-  const satz = `Im ${beschreibung} Verlauf bekommst du <b>${geld.format(monat)} pro Monat bis ${r.bisAlter}</b>.`;
-  const bezug = q === 'p50' ? '' : ` Im mittleren Verlauf sind es ${geld.format(renteEuroProMonat(r.ende.mit.p50, r.bisAlter))} pro Monat.`;
-  $('#rangtext').innerHTML = erklaerung + ' ' + satz + bezug;
+  $('#rangtext').innerHTML = `Im ${beschreibung} Verlauf bekommst du <b>${geld.format(monat)} monatlich bis ${r.bisAlter}</b>. ${erklaerung}`;
   if (ansagen) $('#rechner-status').textContent = `${euro(netto)} nach Steuer. ${$('#rangtext').textContent}`;
 
   markiereSzenario($('#szenarien .ergebnistabelle'), q);
   setze('differenz', Math.abs(differenz) < 0.5
     ? `Im ${beschreibung} Verlauf ergeben beide Sparpläne gleich viel.`
-    : `Im ${beschreibung} Verlauf bringt das Depot <b>${euro(Math.abs(differenz))} ${differenz > 0 ? 'mehr' : 'weniger'}</b> als das normale Depot.`);
+    : `Das Vorsorgedepot bringt hier <b>${euro(Math.abs(differenz))} ${differenz > 0 ? 'mehr' : 'weniger'}</b> als das normale Depot.`);
 }
 
 function rechne() {
@@ -404,6 +402,7 @@ function zeigeVergleich(e) {
     .sort((x, y) => x.k.pizzen - y.k.pizzen);
   const offen = liste.filter((a) => a.status !== 'bestaetigt');
   const zeigeBest = freigegeben(liste);
+  $('#vergleichsmethode').hidden = !zeigeBest;
 
   if (zeigeBest) {
     const legende = document.createElement('p');
@@ -413,7 +412,7 @@ function zeigeVergleich(e) {
     const einheit = best.some(({ k }) => k.euroReal < PIZZA)
       ? 'Beträge unter einer Pizza zeigen wir in Euro. ' : '';
     legende.innerHTML = `<b>1 Pizza = ${euro(PIZZA)}</b> in heutiger Kaufkraft. <b>Der grüne Balken</b> zeigt Gebühren und entgangene Erträge vor Steuer. `
-      + einheit + marke + 'Übernimm nur die Kosten. Deine Modellmischung bleibt gleich und kann vom Produkt abweichen.';
+      + einheit + marke + 'Du übernimmst nur die Kosten. Deine Mischung kann vom Produkt abweichen.';
     ziel.append(legende);
   } else {
     const p = document.createElement('p');
@@ -467,16 +466,6 @@ function zeigeVergleich(e) {
     tabelle.append(tbody);
   }
   ziel.append(tabelle);
-
-  if (!zeigeBest) return;
-  const methodik = document.createElement('p');
-  methodik.className = 'quelle';
-  methodik.innerHTML = '<b>So rechnen wir.</b> Wir starten im Januar 2027 und gewichten die Fondskosten jedes Jahr nach deiner Modellmischung. '
-    + 'Die TER erfasst laufende Fondskosten. Ein Entgelt kann einzelne Leistungen betreffen. Nur Effektivkosten bilden die Kosten der Ansparphase nach einheitlicher Methode ab. '
-    + '„Kostet dich“ umfasst laufende Gebühren und entgangene Erträge. '
-    + 'Wir rechnen mit erwarteter Rendite in heutiger Kaufkraft vor Steuer. '
-    + 'Aktionen setzen erfüllte Bedingungen voraus. Wir verrechnen Erstattungen im Depot im selben Jahr und feste Monatsgebühren gesammelt am Jahresende. Freiwillige und externe Erstattungen bleiben außen vor. Zusätzliche Transaktionskosten, Wechselgebühren und Kosten der Auszahlung rechnen wir nicht gesondert ein.';
-  ziel.append(methodik);
 }
 
 $('#abwahl').addEventListener('click', () => waehle(gewaehlt, true));

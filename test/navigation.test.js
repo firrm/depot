@@ -47,3 +47,10 @@ test('Nur externe Links öffnen ein neues Fenster', () => {
   }
   assert.match(html, /id="extern-hinweis"/);
 });
+
+test('Der Footer nennt die aktuelle Website-Version', () => {
+  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)[1];
+  assert.match(version, /^\d+\.\d+\.\d+$/);
+  assert.equal(footer.match(/id="version">([^<]+)</)[1], version);
+});

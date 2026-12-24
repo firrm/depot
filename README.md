@@ -18,6 +18,8 @@ Im Projektverzeichnis `python3 -m http.server 8000` ausführen und [localhost:80
 
 GitHub Pages veröffentlicht das Stammverzeichnis von `main` unter `/depot/`. Die Pfade zu Skripten, Schriften und Daten bleiben relativ. Die Datei `_config.yml` schließt Tests und Projektdokumentation von der Website aus.
 
+Die Website-Version steht im Footer von `index.html` und in `package.json`. Bei einer Veröffentlichung beide Angaben gemeinsam erhöhen. `npm test` prüft die Übereinstimmung. Das Gültigkeitsdatum der Reform und der Stand der Anbieterdaten sind davon unabhängig.
+
 Die Projektgeschichte stammt aus [firrm/firrm.github.io bis PR 19](https://github.com/firrm/firrm.github.io/pull/19). Beim Herauslösen des Unterordners `vorsorgedepot/` haben sich die Commit-IDs geändert.
 
 ## Besucherstatistik
