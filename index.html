@@ -76,7 +76,7 @@
   <section id="start" aria-labelledby="frage">
     <div class="einstieg">
       <h1 id="frage">Heute sparen.<br>Morgen Pizza?</h1>
-      <p>Wie viel kannst du dir im Alter leisten? Entdecke das Altersvorsorgedepot in Pizzen zu heutigen Preisen.</p>
+      <p>Was bleibt im Alter von deiner Pizza? Inflation, Steuern und Kosten nehmen etwas weg, Rendite und Zulage geben etwas dazu. Das Altersvorsorgedepot in Pizzen zu heutigen Preisen.</p>
     </div>
     <nav class="linienplan" aria-label="Einstiege">
       <svg viewBox="0 0 390 156" aria-hidden="true">
@@ -233,18 +233,40 @@
     <p id="konsum-fazit" aria-live="polite" aria-atomic="true">Du gibst heute alles aus. Morgen bleibt die halbe Pizza aus der Rente.</p>
   </figure>
   <div class="lesespalte">
-    <p>Eine Pizza kostet heute 10 €. Von deinen 20 € kannst du zwei kaufen. In der <b>Ansparphase</b> legst du einen Teil für später zurück. In der <b>Auszahlungsphase</b> kannst du das Geld ausgeben.</p>
-    <p><b>Beispiel mit 5 € Sparbetrag.</b> Du verzichtest heute auf eine halbe Pizza. Damit du morgen eine ganze davon kaufen kannst, muss sich die Kaufkraft deiner Anlage <b>verdoppeln</b>.</p>
-    <p>Gelingt das, kommt zur halben Pizza aus der Rente eine ganze dazu. So kannst du dir heute und morgen je <b>1½ Pizzen</b> leisten. Das nennt man <b>Konsumglättung</b>.</p>
+    <p>Du verzichtest heute auf eine halbe Pizza und legst 5 € an. <b>Verdoppelt</b> sich die Kaufkraft deiner Anlage, bekommst du morgen eine ganze dazu. Dann kannst du dir heute und morgen je <b>1½ Pizzen</b> leisten. Das nennt man <b>Konsumglättung</b>.</p>
     <p class="aktionen"><a class="knopf" href="#rechner">Zum Vorsorgerechner</a> <a class="leise" href="#sparbeginn">Welche Rendite brauche ich?</a></p>
   </div>
+  <details class="studi">
+    <summary>Weitere Details · Konsum glätten</summary>
+    <div>
+      <p>Deine Anfangsausstattung (englisch <em>endowment</em>) beträgt in heutigen Pizzen <var>Y₀</var> = 2 und <var>Y₁</var> = 0,5. Du sparst <var>S</var> und konsumierst den Rest. Im Ruhestand verbrauchst du die Rente und die gesamte Anlage. Mit nominaler Nettorendite <var>r</var>, Inflation <var>π</var> und <var>T</var> Jahren gilt:</p>
+      <p class="formel"><var>C₀</var> = <var>Y₀</var> − <var>S</var><br><var>C₁</var> = <var>Y₁</var> + <var>S</var> · ((1 + <var>r</var>) / (1 + <var>π</var>))<sup><var>T</var></sup></p>
+      <p>Entspricht die Nettorendite der Inflation, behält die Anlage ihre Kaufkraft. Dann brauchst du für gleichmäßigen Konsum 7,50 € Ersparnis. Du konsumierst jeweils 1,25 Pizzen.</p>
+      <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc).</p>
+    </div>
+  </details>
+  <p class="bruecke">Sparen verschiebt Pizza nach morgen. Doch morgen kostet sie mehr.</p>
+</section>
+
+<section class="seite" id="inflation" aria-labelledby="inflation-t">
+  <div class="lesespalte">
+    <h2 id="inflation-t">Was nimmt die Inflation?</h2>
+    <p>Bei 2,5 % Inflation im Jahr bekommst du für 10 € in 30 Jahren nur noch <b>knapp eine halbe Pizza</b>.</p>
+    <p>Dein Geld muss also mindestens so schnell wachsen wie die Preise. Erst was darüber liegt, ist echter Gewinn: die <b>reale Rendite</b>.</p>
+  </div>
+  <figure class="schwund rechts" aria-label="Kaufkraft von 10 Euro bei 2,5 Prozent Inflation: heute eine Pizza, nach 30 Jahren 0,48 Pizzen">
+    <ol>
+      <li><svg class="pz" aria-hidden="true"><use href="#pizza"/></svg><span>heute<br><b>1,00</b></span></li>
+      <li><svg class="pz" aria-hidden="true" style="--anteil: 78%"><use href="#pizza"/></svg><span>in 10 Jahren<br><b>0,78</b></span></li>
+      <li><svg class="pz" aria-hidden="true" style="--anteil: 61%"><use href="#pizza"/></svg><span>in 20 Jahren<br><b>0,61</b></span></li>
+      <li><svg class="pz" aria-hidden="true" style="--anteil: 48%"><use href="#pizza"/></svg><span>in 30 Jahren<br><b>0,48</b></span></li>
+    </ol>
+  </figure>
   <div class="zeitvergleich" id="sparbeginn">
     <div class="lesespalte">
       <h3>Was bringt ein früher Start?</h3>
       <p class="vorspann">Je früher du die 5 € anlegst, desto weniger Rendite brauchst du für eine ganze Pizza im Ruhestand.</p>
-      <p>Du legst die 5 € nur einmal an. Bei <b>10 Jahren</b> muss ihre Kaufkraft jährlich um <b>7,18 %</b> wachsen. Bei <b>40 Jahren</b> genügen <b>1,75 %</b>. Denn jedes Jahr bringen auch die bisherigen Erträge neue Erträge. Das ist der Zinseszinseffekt.</p>
-      <p>Die Kurve zeigt den nötigen Zuwachs an Kaufkraft, also die <b>reale Rendite</b>. Du gewinnst nur Kaufkraft, wenn dein Geld schneller wächst als die Preise. Liegt die Rendite nach Kosten und Steuern unter der Inflation, verzichtest du heute auf mehr, als du später dafür bekommst.</p>
-      <p class="anm">Die Rechnung zeigt, welche Rendite du brauchst. Ob du sie erreichst, ist offen.</p>
+      <p>Bei <b>10 Jahren</b> brauchst du <b>7,18 %</b> reale Rendite im Jahr, bei <b>40 Jahren</b> nur <b>1,75 %</b>. Denn auch Erträge bringen Erträge: der <b>Zinseszinseffekt</b>. Ob du die Rendite erreichst, ist offen.</p>
     </div>
     <figure class="laufzeit">
       <figcaption>Von einer halben zur ganzen Pizza <span>Nötige reale Rendite pro Jahr</span></figcaption>
@@ -273,57 +295,33 @@
         <div class="feld">
           <div class="feld-kopf">
             <label for="zeitraum">Zeit bis zur Rente</label>
-            <output id="zeit-jahre" for="zeitraum">30 Jahre</output>
+            <output id="zeit-jahre" for="zeitraum">30 Jahre</output>
           </div>
           <input type="range" id="zeitraum" min="10" max="40" step="1" value="30">
         </div>
       </div>
       <p id="zeit-ergebnis" aria-live="polite" aria-atomic="true">Bei <span id="zeit-dauer">30</span> Jahren brauchst du jährlich <b id="zeit-real">2,34 %</b> reale Rendite. Bei 2,5 % Inflation entspricht das <b id="zeit-nominal">4,90 %</b> nominal nach Kosten und Steuern.</p>
     </figure>
-    <details class="studi">
-      <summary>Weitere Details · Konsum und Rendite</summary>
-      <div>
-        <p>Deine Anfangsausstattung (englisch <em>endowment</em>) beträgt in heutigen Pizzen <var>Y₀</var> = 2 und <var>Y₁</var> = 0,5. Du sparst <var>S</var> und konsumierst den Rest. Im Ruhestand verbrauchst du die Rente und die gesamte Anlage.</p>
-        <p class="formel"><var>C₀</var> = <var>Y₀</var> − <var>S</var><br><var>C₁</var> = <var>Y₁</var> + <var>S</var> · ((1 + <var>r</var>) / (1 + <var>π</var>))<sup><var>T</var></sup></p>
-        <p>Für <var>S</var> = 0,5 und <var>C₀</var> = <var>C₁</var> = 1,5 muss die Anlage nach <var>T</var> Jahren eine ganze Pizza finanzieren. Damit gilt für die jährliche Realrendite und die nominale Nettorendite bei Inflation <var>π</var>:</p>
-        <p class="formel"><var>r</var><sub>real</sub> = 2<sup>1/<var>T</var></sup> − 1<br><var>r</var> = (1 + <var>π</var>) · 2<sup>1/<var>T</var></sup> − 1</p>
-        <p>Entspricht die Nettorendite der Inflation, behält die Anlage ihre Kaufkraft. Dann brauchst du für gleichmäßigen Konsum 7,50 € Ersparnis. Du konsumierst jeweils 1,25 Pizzen.</p>
-        <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc).</p>
-      </div>
-    </details>
   </div>
-</section>
-
-<section class="seite" id="inflation" aria-labelledby="inflation-t">
-  <div class="lesespalte">
-    <h2 id="inflation-t">Die Inflation isst mit</h2>
-    <p>Preise steigen. Bei 2,5 % Inflation im Jahr kosten Pizzen in 30 Jahren etwa doppelt so viel. Wer seine 10 € unters Kopfkissen legt, bekommt dafür nur noch <b>knapp eine halbe Pizza</b>.</p>
-    <p>Deshalb muss dein Geld mindestens so schnell wachsen wie die Preise, sonst verlierst du Kaufkraft. Alles darüber ist dein echter Gewinn – Fachleute sagen <em>reale Rendite</em>.</p>
-  </div>
-  <figure class="schwund rechts" aria-label="Kaufkraft von 10 Euro bei 2,5 Prozent Inflation: heute eine Pizza, nach 30 Jahren 0,48 Pizzen">
-    <ol>
-      <li><svg class="pz" aria-hidden="true"><use href="#pizza"/></svg><span>heute<br><b>1,00</b></span></li>
-      <li><svg class="pz" aria-hidden="true" style="--anteil: 78%"><use href="#pizza"/></svg><span>in 10 Jahren<br><b>0,78</b></span></li>
-      <li><svg class="pz" aria-hidden="true" style="--anteil: 61%"><use href="#pizza"/></svg><span>in 20 Jahren<br><b>0,61</b></span></li>
-      <li><svg class="pz" aria-hidden="true" style="--anteil: 48%"><use href="#pizza"/></svg><span>in 30 Jahren<br><b>0,48</b></span></li>
-    </ol>
-  </figure>
   <details class="studi">
     <summary>Weitere Details · Nominale und reale Werte</summary>
     <div>
       <p>Die Fisher-Gleichung verbindet nominale Rendite <var>r</var>, Inflation <var>π</var> und reale Rendite <var>r</var><sub>real</sub>:</p>
       <p class="formel">(1 + <var>r</var>) = (1 + <var>r</var><sub>real</sub>) · (1 + <var>π</var>) &nbsp;⇒&nbsp; <var>r</var><sub>real</sub> ≈ <var>r</var> − <var>π</var></p>
       <p>Einen nominalen Betrag <var>K</var><sub>T</sub> in <var>T</var> Jahren rechnest du in heutige Kaufkraft um mit <var>K</var><sub>T</sub> / (1 + <var>π</var>)<sup><var>T</var></sup>. Die Seite macht das bei jeder Zahl, deshalb stehen dort Pizzen zu heutigen Preisen.</p>
+      <p>Soll sich die Kaufkraft in <var>T</var> Jahren verdoppeln, brauchst du nach Kosten und Steuern:</p>
+      <p class="formel"><var>r</var><sub>real</sub> = 2<sup>1/<var>T</var></sup> − 1<br><var>r</var> = (1 + <var>π</var>) · 2<sup>1/<var>T</var></sup> − 1</p>
       <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc), Teil Finanzmathematik.</p>
     </div>
   </details>
+  <p class="bruecke">Dein Geld muss schneller wachsen als die Preise. Das geht nicht ohne Risiko.</p>
 </section>
 
 <section class="seite" id="risiko" aria-labelledby="risiko-t">
   <div class="lesespalte">
     <h2 id="risiko-t">Wie viel Risiko willst du eingehen?</h2>
     <p class="vorspann">Du sparst 30 Jahre lang 150 € im Monat. Wie stark schwankt deine Kaufkraft je nach Anlage?</p>
-    <p>Alle Beiträge zusammen ergeben 54.000 €. Heute könntest du dafür 5.400 Pizzen kaufen. Du zahlst das Geld aber nach und nach ein. Bei 2,5 % Inflation kauft jeder spätere Beitrag weniger. Zusammen entsprechen deine Beiträge heute <b>3.862 Pizzen</b>.</p>
+    <p>Du zahlst insgesamt 54.000 € ein. Weil spätere Beiträge durch die Inflation weniger kaufen, entspricht das heute nicht 5.400 Pizzen, sondern <b>3.862 Pizzen</b>.</p>
   </div>
   <div class="rechts risikovergleich">
     <figure id="spannweiten" hidden>
@@ -350,7 +348,7 @@
         </template>
       </div>
       <div class="risiko-achse" aria-hidden="true"></div>
-      <p class="anm">Die blaue Linie umfasst die mittleren 80 % der Ergebnisse. Je 10 % liegen darunter und darüber. Der volle Punkt zeigt den mittleren Wert. Die Pizza zeigt dein Szenario.</p>
+      <p class="anm">Blaue Linie: mittlere 80 % der Ergebnisse, je 10 % liegen darunter und darüber. Punkt: mittlerer Wert. Pizza: dein Szenario.</p>
       <p id="risiko-fazit" aria-live="polite" aria-atomic="true"></p>
     </figure>
     <p class="anm">2.000 Simulationen je Anlage · 2,5 % Inflation pro Jahr · 0,20 % Kosten pro Jahr · vor persönlichen Steuern · ohne Zulage · in heutigen Pizzen</p>
@@ -364,13 +362,11 @@
           <tr><th scope="row">nur Aktien</th><td class="rot">3.197<small>Verlust</small></td><td>6.784</td><td>15.465</td></tr>
         </tbody>
       </table>
-      <p class="anm">„Verlust“ bedeutet weniger Kaufkraft als eingezahlt. 10 % der Ergebnisse liegen unter dem schlechten Verlauf. Weitere 10 % liegen über dem guten.</p>
+      <p class="anm">„Verlust“ bedeutet weniger Kaufkraft als eingezahlt.</p>
     </details>
   </div>
   <div class="lesespalte">
-    <p><b>Was bedeutet Risiko hier?</b> Bei Aktien liegen der schlechte und der gute Verlauf besonders weit auseinander. Du hast Aussicht auf mehr Kaufkraft. Bei einem schlechten Verlauf kannst du aber auch Kaufkraft verlieren.</p>
-    <p><b>Und die Inflation?</b> Anleihen schwanken in diesem Beispiel weniger. Im mittleren Verlauf bleiben dir nach Kosten 132 Pizzen mehr als eingezahlt. Wie viel davon nach Steuern bleibt, hängt vom <a href="#steuern">Depot</a> ab.</p>
-    <p><b>Was bringt die Mischung?</b> Im schlechten Verlauf bleiben dir mit je 50 % Aktien und Anleihen mehr Pizzen als mit einer der beiden Anlagen allein. Aktien und Anleihen entwickeln sich im Modell unterschiedlich. So kannst du Risiken streuen. Fachleute nennen das <b>Diversifikation</b>.</p>
+    <p><b>Aktien</b> bieten die größte Chance, können aber Kaufkraft kosten. <b>Anleihen</b> schwanken weniger, bringen im mittleren Verlauf nach Kosten aber kaum mehr als die Inflation. Die <b>Mischung</b> schneidet im schlechten Verlauf am besten ab. Diese Streuung heißt <b>Diversifikation</b>.</p>
   </div>
   <details class="studi" id="risiko-details">
     <summary>Weitere Details · Rendite und Risiko im μ-σ-Diagramm</summary>
@@ -408,13 +404,14 @@
       </div>
     </div>
   </details>
+  <p class="bruecke">Mehr Aktien, mehr Chance, mehr Schwankung. Vom Gewinn will auch der Staat etwas.</p>
 </section>
 
 <section class="seite" id="steuern" aria-labelledby="steuern-t">
   <div class="lesespalte">
     <h2 id="steuern-t">Wann zahlst du Steuern?</h2>
     <p class="vorspann">Du verzichtest heute einmal auf eine Pizza für 10 €. In welchem Depot bekommst du dafür später mehr Pizzen?</p>
-    <p>Du kaufst in beiden Depots dieselbe Anlage. Im ersten Beispiel kannst du den ganzen Vorsorgebeitrag von der Steuer absetzen. Kosten und Zulagen lassen wir zunächst weg.</p>
+    <p>Beide Depots enthalten dieselbe Anlage. Den Vorsorgebeitrag setzt du hier ganz von der Steuer ab. Kosten und Zulagen lassen wir noch weg.</p>
     <div class="steuerwege">
       <svg viewBox="0 0 320 60" aria-hidden="true">
         <path d="M160 20L138 42H80V60" fill="none" stroke="var(--blau)" stroke-width="4"/>
@@ -455,8 +452,7 @@
     <p class="anm">Einmalanlage · feste nominale Rendite · 2,5 % Inflation pro Jahr</p>
   </figure>
   <div class="lesespalte">
-    <p><b>Warum darf der Steuersatz im Alter höher sein?</b> Bleibt dein Steuersatz gleich, heben sich der heutige Abzug und die spätere Steuer genau auf. Im normalen Depot geht zusätzlich ein Teil des Gewinns an den Staat. Je größer der Gewinn, desto weiter verschiebt sich der Schnittpunkt nach rechts.</p>
-    <p>Wie verändert sich die Rechnung mit einem <a href="#zulage">Sparplan mit Zulage und Kosten</a>?</p>
+    <p><b>Warum darf der Steuersatz im Alter höher sein?</b> Bei gleichem Steuersatz heben sich der Abzug heute und die Steuer später genau auf. Im normalen Depot geht zusätzlich ein Teil des Gewinns an den Staat. Je größer der Gewinn, desto höher liegt die Grenze.</p>
   </div>
   <details class="studi" id="steuer-details">
     <summary>Weitere Details · Den Break-even berechnen</summary>
@@ -471,14 +467,15 @@
       <p>Im <a href="#rechner-details">Rechner</a> berücksichtigen wir auch Solidaritätszuschlag, Teilfreistellung und eine vereinfachte Günstigerprüfung. Ausschüttungen, Vorabpauschale und Sparer-Pauschbetrag bleiben außen vor.</p>
     </div>
   </details>
+  <p class="bruecke">Steuern später zu zahlen kann sich lohnen. Im Vorsorgedepot kommt die Zulage dazu.</p>
 </section>
 
 <section class="seite" id="zulage" aria-labelledby="zulage-t">
   <div class="lesespalte" id="was">
-    <h2 id="zulage-t">Wie hilft dir die Zulage?</h2>
-    <p class="vorspann">Im Alters&shy;vorsorge&shy;depot spart der Staat mit. Wie viel Rendite brauchst du jetzt, um deine Kaufkraft zu halten?</p>
-    <p>Ab 2027 zahlst du aus deinem Nettoeinkommen ein. Die Zulage fließt ins Depot. Eine zusätzliche Steuererstattung bekommst du aufs Konto.</p>
-    <p><b>Beispiel</b> · Du zahlst 30 Jahre lang 150 € im Monat ein. Ohne Kinder und Berufseinsteigerbonus ergibt sich bei 30 % Grenzsteuersatz folgende Jahresrechnung.</p>
+    <h2 id="zulage-t">Was bringt die Zulage, was nehmen die Kosten?</h2>
+    <p class="vorspann">Im Alters&shy;vorsorge&shy;depot spart der Staat mit. Wie viel Rendite brauchst du dann noch, um deine Kaufkraft zu halten?</p>
+    <p>Ab 2027 zahlst du aus deinem Nettoeinkommen ein. Die Zulage fließt ins Depot, eine zusätzliche Steuererstattung auf dein Konto.</p>
+    <p><b>Beispiel</b> · 30 Jahre lang 150 € im Monat, 30 % Grenzsteuersatz, ohne Kinder und Berufseinsteigerbonus. Das ergibt pro Jahr:</p>
     <dl class="kennzahlen">
       <div><dt>Dein Eigenbeitrag</dt><dd>1.800 €</dd></div>
       <div><dt>Grundzulage</dt><dd>+ 540 €</dd></div>
@@ -486,7 +483,7 @@
       <div><dt>Zusätzliche Steuererstattung</dt><dd>162 €</dd></div>
       <div><dt>Dein Konsumverzicht</dt><dd>1.638 €</dd></div>
     </dl>
-    <p>Du verzichtest also auf <b>136,50 € im Monat</b>. Genau diesen Betrag legst du zum Vergleich im normalen Depot an. Über 30 Jahre entspricht dein Verzicht <b>3.514 Pizzen</b> zu heutigen Preisen.</p>
+    <p>Du verzichtest also auf <b>136,50 € im Monat</b>. So viel legst du zum Vergleich im normalen Depot an. Über 30 Jahre sind das <b>3.514 Pizzen</b> zu heutigen Preisen.</p>
   </div>
   <div class="rechts foerdervergleich">
     <figure class="huerde">
@@ -519,7 +516,7 @@
       <p class="zinsvorteil" aria-live="polite" aria-atomic="true">Du brauchst <b id="zins-differenz">1,38 Prozentpunkte</b> <span id="zins-richtung">weniger</span> Rendite pro Jahr.</p>
       <p class="anm">Das normale Depot kostet 0,20 % im Jahr. Wir rechnen mit 2,5 % Inflation und 15 % Steuer im Alter.</p>
       <p class="zinsvorteil" aria-live="polite" aria-atomic="true"><span id="grenz-vergleich">Bei jährlich <span id="grenz-rendite">6,00 %</span> Rendite vor Kosten und Steuern sind beide Depots bei <b id="foerder-grenze">37,32 %</b> Steuer im Alter gleich viel wert.</span><span id="grenz-fehlt" hidden>Das normale Depot liegt schon bei 0 % Steuer vorn.</span></p>
-      <p class="anm" id="grenz-tipp">Unter dieser Grenze liegt das Vorsorgedepot vorn. Erhöhe die Kosten und beobachte, wie die Grenze sinkt.</p>
+      <p class="anm" id="grenz-tipp">Darunter liegt das Vorsorgedepot vorn. Höhere Kosten senken die Grenze.</p>
     </figure>
     <figure class="gebuehrenbild">
       <figcaption>Wie viel fressen die Kosten auf?
@@ -533,15 +530,11 @@
         <p>Von 10 € Zulagenwert bleiben rechnerisch <b id="zulage-rest">8,28 €</b></p>
       </div>
       <p class="anm">Bis zur Rente sind die Zulagen samt Erträgen <b id="zulage-pizzen">2.035</b> Pizzen wert. Gebühren auf das gesamte Depot und entgangene Erträge kosten dich <b id="kosten-pizzen">351 Pizzen</b>, also <b id="kosten-anteil">17 %</b> davon. Alle Werte in heutiger Kaufkraft vor Steuer.</p>
-      <p class="anm">Wir vergleichen hier mit demselben Depot ohne Gebühren. Das normale Depot im Rechner kostet 0,20 % jährlich.</p>
     </figure>
   </div>
   <div class="lesespalte">
-    <p><b>Woher kommen die 162 €?</b> Im Beispiel sparst du durch den Sonderausgabenabzug 30 % von 2.340 €, also 702 €. Davon stecken schon 540 € als Zulage im Depot. Das Finanzamt erstattet die übrigen 162 €.</p>
-    <p><b>Wann gibt es mehr als die Zulage?</b> Im Beispiel muss die Steuerersparnis die Zulage von 540 € übersteigen. Das passiert oberhalb von 540 € geteilt durch 2.340 €, also rund 23,08 %. Darunter bleibt dir die volle Zulage. Kinder und andere Beiträge verschieben diese Grenze.</p>
-    <p><b>Warum ändert sich der Schnittpunkt?</b> In <a href="#steuern">Kapitel 4</a> hast du einmal Geld angelegt. Jetzt kommen jedes Jahr Beiträge und Zulagen dazu. Außerdem berücksichtigen wir Gebühren und die Besteuerung des Fonds wie im Rechner.</p>
-    <p><b>Warum zählen die Kosten?</b> Jährlich zieht der Anbieter Gebühren vom gesamten Depot ab. Auf dieses Geld bekommst du keine Erträge mehr. Höhere Gebühren verlangen mehr Rendite.</p>
-    <p>Bei geringerer nötiger Rendite kannst du weniger Risiko eingehen. Auch im Vorsorgedepot sind Verluste möglich. Der <a href="#anbieter">Vergleich</a> zeigt dir die Gebühren in Pizzen.</p>
+    <p><b>Warum zählen die Kosten?</b> Der Anbieter zieht sie jedes Jahr vom gesamten Depot ab. Auf dieses Geld bekommst du keine Erträge mehr.</p>
+    <p><b>Und das Risiko?</b> Brauchst du weniger Rendite, kannst du weniger Risiko eingehen. Verluste sind auch im Vorsorgedepot möglich.</p>
     <details class="einstellung" id="anspruch">
       <summary>Wer bekommt wie viel Zulage?</summary>
       <p>Wer bisher Riester-Förderung bekommen konnte, bleibt förderberechtigt. Dazu zählen vor allem rentenversicherte Beschäftigte und Beamte. Neu sind viele Selbstständige und Mitglieder berufsständischer Versorgungswerke dabei.</p>
@@ -580,6 +573,9 @@
   <details class="studi">
     <summary>Weitere Details · Zulage, Kosten und Rendite</summary>
     <div>
+      <p><b>Woher kommen die 162 €?</b> Im Beispiel sparst du durch den Sonderausgabenabzug 30 % von 2.340 €, also 702 €. Davon stecken schon 540 € als Zulage im Depot. Das Finanzamt erstattet die übrigen 162 €.</p>
+      <p><b>Wann gibt es mehr als die Zulage?</b> Im Beispiel muss die Steuerersparnis die Zulage von 540 € übersteigen. Das passiert oberhalb von 540 € geteilt durch 2.340 €, also rund 23,08 %. Darunter bleibt dir die volle Zulage. Kinder und andere Beiträge verschieben diese Grenze.</p>
+      <p><b>Warum ändert sich der Schnittpunkt?</b> In <a href="#steuern">Kapitel 4</a> hast du einmal Geld angelegt. Jetzt kommen jedes Jahr Beiträge und Zulagen dazu. Außerdem berücksichtigen wir Gebühren und die Besteuerung des Fonds wie im Rechner.</p>
       <p><b>Kaufkraft halten.</b> Wir suchen für beide Sparpläne die jährliche Bruttorendite, bei der der reale Endwert nach Steuer dem realen Konsumverzicht entspricht. Im Beispiel verrechnen wir die Erstattung zum Jahresanfang. Die Zulage kommt am Jahresende hinzu.</p>
       <p><b>Schnittpunkt.</b> Beispiel und Rechner teilen sich Aktienquote und Kostenplan. Die übrigen Annahmen des Beispiels bleiben fest. Beim normalen Depot besteuern wir die Gewinne wie im <a href="#rechner">Rechner</a>. Für den Schnittpunkt halten wir die Jahresrendite der gewählten Mischung fest und verändern den Steuersatz im Alter, bis beide Nettoendwerte übereinstimmen.</p>
       <p><b>Kosten vergleichen.</b> Die Aktienquote bestimmt die erwartete Rendite und je nach Anbieter die Gebühren. Bei dieser Rendite vergleichen wir den Depotwert vor Steuer mit und ohne Gebühren. Als Bezugsgröße dient der Endwert der Zulagen ohne Gebühren. Die Kosten fallen auf das gesamte Guthaben an.</p>
@@ -589,6 +585,7 @@
       <p class="vorlesung">Vorlesung: Investition und Finanzierung (BSc), Investitionsrechnung (interner Zinsfuß).</p>
     </div>
   </details>
+  <p class="bruecke">Die Zulage hilft, Kosten zehren daran. Rechne es für dich durch.</p>
 </section>
 
 <section class="seite" id="rechner" aria-labelledby="rechner-t">
@@ -661,12 +658,12 @@
           <div class="feld">
             <div class="feld-kopf"><label for="e-heute">Grenzsteuersatz heute</label><span data-zeige="heute">30 %</span></div>
             <input type="range" id="e-heute" name="heute" min="0" max="45" value="30" aria-describedby="heute-hilfe">
-            <p class="feldhilfe" id="heute-hilfe">Wie viel Steuer sparst du beim letzten absetzbaren Euro? Daraus schätzen wir die zusätzliche Erstattung.</p>
+            <p class="feldhilfe" id="heute-hilfe">Dein Steuersatz auf den letzten verdienten Euro. Daraus schätzen wir die Erstattung.</p>
           </div>
           <div class="feld">
             <div class="feld-kopf"><label for="e-steuer">Steuersatz im Alter</label><span data-zeige="steuer">15 %</span></div>
             <input type="range" id="e-steuer" name="steuer" min="0" max="42" step="1" value="15" aria-describedby="steuerhilfe">
-            <p class="feldhilfe" id="steuerhilfe">Schätze den Steuersatz auf die zusätzliche Auszahlung im Alter. Für das normale Depot nutzen wir den günstigeren Steuersatz.</p>
+            <p class="feldhilfe" id="steuerhilfe">Schätze den Satz auf die zusätzliche Auszahlung. Beim normalen Depot gilt der günstigere Steuersatz.</p>
           </div>
           <div class="feld">
             <div class="feld-kopf"><label for="e-inflation">Erwartete Inflation pro Jahr</label><span data-zeige="inflation">2,5 %</span></div>
@@ -682,7 +679,7 @@
               <label for="e-kinder">Kinder mit Kindergeld</label>
               <select id="e-kinder" name="kinder"><option value="0">keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
             </div>
-            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Wie viele Kindergeldjahre bleiben ab 2027? Gib alle Restjahre an. Wir zählen nur Jahre innerhalb deiner Sparzeit. Über 25 Jahre kommen nur in Sonderfällen infrage. <a href="https://www.arbeitsagentur.de/familie-und-kinder/kindergeld-fuer-kinder-mit-behinderung" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">Hinweise der Familienkasse</a></p>
+            <p class="feldhilfe" id="kindergeld-hilfe" hidden>Gib die Kindergeldjahre ab 2027 an. Es zählen nur Jahre innerhalb deiner Sparzeit, mehr als 25 nur in Sonderfällen. <a href="https://www.arbeitsagentur.de/familie-und-kinder/kindergeld-fuer-kinder-mit-behinderung" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">Hinweise der Familienkasse</a></p>
           </div>
           <div class="feld">
             <label class="haken"><input type="checkbox" id="e-unter25" name="unter25" aria-describedby="bonus-hilfe"> Anfang 2027 bin ich unter 25.</label>
@@ -712,8 +709,8 @@
         <p id="nettovergleich"></p>
         <p class="einheit">Anfangs zahlst du monatlich <b data-e="eigenrate">–</b> ins Vorsorgedepot ein. Im normalen Depot sparst du bei gleichem Verzicht <b data-e="normalrate">–</b>.</p>
         <p class="erstattung"><b>Steuererstattung beim Sparen</b> <strong data-e="erstattung">–</strong></p>
-        <p class="einheit">Schätzung über die Sparzeit in heutiger Kaufkraft. Die Erstattung senkt deinen Konsumverzicht. Sie bleibt außerhalb des Depots.</p>
-        <p class="feldhilfe">Über dein normales Depot kannst du jederzeit verfügen. Das Vorsorgedepot bleibt in der Regel <a href="#bindung">bis zur Rente gebunden</a>.</p>
+        <p class="einheit">Geschätzt über die Sparzeit in heutiger Kaufkraft. Sie senkt deinen Konsumverzicht und fließt nicht ins Depot.</p>
+        <p class="feldhilfe">Das Vorsorgedepot ist in der Regel <a href="#bindung">bis zur Rente gebunden</a>, das normale Depot jederzeit verfügbar.</p>
         <figure class="grafik">
           <figcaption>Depot vor Steuer <span>in heutigen Euro</span></figcaption>
           <p class="einheit" id="jahreswechsel"></p>
@@ -721,7 +718,7 @@
           <p id="grafik-text" class="unsichtbar"></p>
           <p id="gleichlauf" class="anm" hidden>Beide Sparpläne verlaufen vor Steuer gleich.</p>
           <p class="legende"><span class="l-mit">Vorsorgedepot</span> <span class="l-ohne">Normales Depot</span> <span class="l-ein">Konsumverzicht</span></p>
-          <p class="anm">Die durchgezogene und die gestrichelte Linie zeigen den mittleren Verlauf. Die Flächen umfassen jährlich die mittleren 80 % der 2.000 Simulationen. Je 10 % liegen darunter und darüber.</p>
+          <p class="anm">Linien: mittlerer Verlauf. Flächen: mittlere 80 % der 2.000 Simulationen.</p>
         </figure>
       </div>
       <figure class="tagesbild" id="konsumvergleich">
@@ -753,13 +750,13 @@
           <text class="phase" x="240" y="426">Konsum</text>
           <text class="summe" x="387" y="428" id="morgen-summe"></text>
         </svg>
-        <p class="fazit">Du verzichtest anfangs auf <b data-e="verzicht">–</b>. Nach <span data-e="spardauer">–</span> bekommst du <span data-e="dauer">18</span> Jahre lang <b data-e="ausgabe">–</b> aus dem Depot. Danach ist das Depot aufgebraucht. Das ist der mittlere Verlauf nach Steuer.</p>
-        <p class="tagesannahme">Wie in <a href="#verschieben">Kapitel 1</a> reicht das Gehalt für zwei Pizzen am Tag, die Rente für eine halbe. Wir rechnen mit 30 Tagen pro Monat.</p>
+        <p class="fazit">Du verzichtest anfangs auf <b data-e="verzicht">–</b>. Nach <span data-e="spardauer">–</span> bekommst du <span data-e="dauer">18</span> Jahre lang <b data-e="ausgabe">–</b> aus dem Depot, danach ist es aufgebraucht. Mittlerer Verlauf nach Steuer.</p>
+        <p class="tagesannahme">Wie in <a href="#verschieben">Kapitel 1</a> reicht das Gehalt für zwei Pizzen am Tag, die Rente für eine halbe. 30 Tage pro Monat.</p>
       </figure>
     </div>
     <section class="szenarien" id="szenarien" aria-labelledby="szenarien-t">
       <h3 id="szenarien-t">Bei Rentenbeginn nach Steuer</h3>
-      <p class="feldhilfe">Kapital in heutiger Kaufkraft. Die Auswahl gilt für Grafik und Tabelle in diesem Abschnitt.</p>
+      <p class="feldhilfe">Kapital in heutiger Kaufkraft. Die Auswahl gilt für Grafik und Tabelle.</p>
       <fieldset class="feld szenariowahl">
         <legend class="unsichtbar">Szenario für diese Grafik und Tabelle</legend>
         <div class="stufenwahl">
@@ -857,14 +854,21 @@
 <section class="seite" id="achten" aria-labelledby="achten-t">
   <div class="lesespalte">
     <h2 id="achten-t">Worauf du achten solltest</h2>
+    <h3>Kosten</h3>
     <ol class="merkposten">
-      <li><b>Kosten nach der Aktion.</b> Viele Anbieter werben mit „0 %“, aber nur für ein, zwei Jahre oder bis zu einem Betrag. Entscheidend sind die Kosten danach – über 30 Jahre zählen sie fast allein.</li>
-      <li><b>Bedingungen im Kleingedruckten.</b> Manche Preise gelten nur, wenn du in Werbung einwilligst oder ein Konto beim Anbieter führst.</li>
+      <li><b>Kosten nach der Aktion.</b> „0 %“ gilt oft nur ein, zwei Jahre oder bis zu einem Betrag. Entscheidend ist der Preis danach.</li>
+      <li><b>Bedingungen im Kleingedruckten.</b> Manche Preise setzen Werbeeinwilligung oder ein Konto beim Anbieter voraus.</li>
       <li><b>Alle laufenden Kosten zusammen.</b> Servicegebühr und Fondskosten addieren sich. Der Deckel von 1 % gilt für das Standardprodukt, nicht für frei gewählte Anlagen.</li>
-      <li id="bindung"><b>Bindung bis zur Rente.</b> Die Auszahlung beginnt in der Regel frühestens mit 65. Bei einer förderschädlichen Entnahme zahlst du Zulagen und Steuervorteile zurück. Eine Ausnahme kann selbst genutztes Wohneigentum sein. <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">BMF zur Verwendung des Guthabens</a> · §§ 92a, 93 EStG</li>
-      <li><b>Wechselkosten.</b> Beim Anbieterwechsel darf der bisherige Anbieter in den ersten fünf Jahren bis zu 150 € verlangen, danach nichts. Bei einer Kostenänderung nach § 7c ist der Wechsel dort kostenlos. Der neue Anbieter darf einmalig bis zu 150 € Verwaltungspauschale berechnen. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=12" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 1 Abs. 1 AltZertG</a></li>
-      <li><b>Höchstens zwei geförderte Neuverträge.</b> Ab dem dritten nach 2026 abgeschlossenen Vertrag entfällt die Förderung für diesen und weitere Verträge. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=4" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 82 Abs. 5 EStG</a></li>
-      <li><b>Wenn du länger lebst.</b> Mit dem Auszahlplan endet auch die Depotzahlung. Eine Leibrente zahlt lebenslang. <a href="#anspruch">Auszahlungsoptionen vergleichen</a></li>
+    </ol>
+    <h3>Bindung und Wechsel</h3>
+    <ol class="merkposten" start="4">
+      <li id="bindung"><b>Bindung bis zur Rente.</b> Die Auszahlung beginnt in der Regel frühestens mit 65. Entnimmst du vorher Geld, zahlst du Zulagen und Steuervorteile in der Regel zurück. Eine Ausnahme kann selbst genutztes Wohneigentum sein. <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">BMF zur Verwendung des Guthabens</a> · §§ 92a, 93 EStG</li>
+      <li><b>Wechselkosten.</b> Der bisherige Anbieter darf in den ersten fünf Jahren bis zu 150 € verlangen, danach und bei einer Kostenänderung nach § 7c nichts. Der neue darf einmalig bis zu 150 € berechnen. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=12" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 1 Abs. 1 AltZertG</a></li>
+      <li><b>Höchstens zwei geförderte Neuverträge.</b> Ab dem dritten nach 2026 abgeschlossenen Vertrag entfällt die Förderung für diesen und alle weiteren. <a href="https://www.recht.bund.de/bgbl/1/2026/156/regelungstext.pdf?__blob=publicationFile#page=4" target="_blank" rel="noopener noreferrer" aria-describedby="extern-hinweis">§ 82 Abs. 5 EStG</a></li>
+    </ol>
+    <h3>Auszahlung</h3>
+    <ol class="merkposten" start="7">
+      <li><b>Wenn du länger lebst.</b> Ein Auszahlplan endet, eine Leibrente zahlt lebenslang. <a href="#anspruch">Auszahlungsoptionen vergleichen</a></li>
     </ol>
   </div>
 </section>
