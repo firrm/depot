@@ -972,7 +972,6 @@ select { border: 1px solid var(--tinte); padding: .55rem; background: var(--papi
 .anbieterpreise { overflow-wrap: anywhere; }
 .a-hinweis a + a { margin-left: .55rem; }
 #zum-minimum { border: 0; background: transparent; padding: 0; color: var(--blau); text-decoration: underline; min-height: 2.75rem; }
-.vergleich .quelle { max-width: 72ch; }
 .a-hinweis a { display: inline-block; padding-block: .2rem; }
 #quellen { scroll-margin-top: 1rem; }
 .vergleich h3 { font-size: 1.125rem; }

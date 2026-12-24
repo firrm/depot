@@ -121,7 +121,7 @@ test('statische Beispiele entsprechen der Simulation', async () => {
   }));
   const risiko = html.split('id="risiko"')[1].split('</table>')[0];
   const summe = VORGABEN.sparrateMonat * 12 * VORGABEN.jahre;
-  assert.ok(risiko.includes(pizzen(summe) + ' Pizzen'));
+  assert.ok(risiko.includes(summe.toLocaleString('de-DE') + ' €'));
   assert.ok(risiko.includes(pizzen(r.eingezahltReal) + ' Pizzen'));
   assert.deepEqual(zellen(risiko), [0, 0.5, 1].map(aktienquote =>
     Object.values(simuliere({ aktienquote, steuerHeute: 0, steuerAlter: 0 }).ende.ohne).map(wert =>
