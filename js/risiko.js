@@ -6,8 +6,8 @@ const prozent = new Intl.NumberFormat('de-DE', { style: 'percent', maximumFracti
 const namen = ['Nur Anleihen', 'Halb und halb', 'Nur Aktien'];
 const fazit = {
   p10: 'Alle drei Anlagen verlieren Kaufkraft. Die Mischung verliert am wenigsten.',
-  p50: 'Im mittleren Verlauf bringen Aktien die meisten Pizzen. Doch ihre Ergebnisse liegen auch am weitesten auseinander.',
-  p90: 'Im guten Verlauf liefern Aktien mehr als das Dreifache deiner eingezahlten Kaufkraft. Wie sieht es im schlechten Verlauf aus?',
+  p50: 'Aktien bringen hier die meisten Pizzen. Anleihen gleichen die Inflation knapp aus.',
+  p90: 'Aktien bringen fast viermal so viel Kaufkraft wie eingezahlt. Sie schwanken auch am stärksten.',
 };
 
 // Gleiches Beispiel wie in der Tabelle

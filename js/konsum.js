@@ -174,7 +174,7 @@ export function starteKonsum() {
       regler.valueAsNumber = PIZZA / 2;
       doppelt.checked = true;
       zeichne(bild, konsum(PIZZA / 2, ziel.nominal));
-      ergebnis.textContent = `Heute und morgen je 1,5 Pizzen. Dafür müssen deine 5 € jährlich ${prozent.format(ziel.real)} % an Kaufkraft gewinnen.`;
+      ergebnis.textContent = `Für je 1½ Pizzen brauchst du jährlich ${prozent.format(ziel.real)} % reale Rendite.`;
     } else if (variante === 'ohne') {
       const r = konsum(0, 0);
       zeichne(bild, r);
