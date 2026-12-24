@@ -271,7 +271,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 2.625rem); }
   font-weight: 400;
 }
 .bruecke { font-size: 1.25rem; line-height: 1.42; font-weight: 700; }
-#achten h3 { font-size: 1.375rem; letter-spacing: -.02em; margin-top: 2rem; }
+#achten h3, #warum-pizza { font-size: 1.375rem; letter-spacing: -.02em; margin-top: 2rem; }
 .merkposten { margin: .75rem 0 0; padding-left: 1.6rem; }
 .merkposten li { padding: .9rem 0 .9rem .5rem; border-top: 1px solid var(--linie); }
 .merkposten li::marker { color: var(--blau); font-weight: 700; }
